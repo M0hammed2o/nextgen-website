@@ -1,14 +1,17 @@
 import Layout from "@/components/Layout";
+import { Seo } from "@/components/site/Seo";
+import { pageMeta } from "@/content/meta";
 
 const Privacy = () => {
   return (
     <Layout>
-      <section className="section-padding">
-        <div className="container-narrow max-w-3xl">
-          <h1 className="text-4xl font-extrabold mb-2">Privacy Policy</h1>
+      <Seo {...pageMeta["/privacy"]} />
+      <section className="section">
+        <div className="container-site max-w-3xl">
+          <h1 className="text-4xl font-semibold mb-2">Privacy Policy</h1>
           <p className="text-muted-foreground mb-10">Last updated: 1 March 2025</p>
 
-          <div className="prose prose-invert prose-sm max-w-none space-y-6 text-muted-foreground">
+          <div className="prose prose-sm max-w-none space-y-6 text-muted-foreground">
 
             <h2 className="text-xl font-bold text-foreground mt-8">1. Introduction</h2>
             <p>
@@ -21,7 +24,7 @@ const Privacy = () => {
             <p>
               This Privacy Policy explains what information we collect, how we use it, how we protect it,
               and what rights you have in relation to your personal data. It applies to all users of our
-              website (<a href="https://nextgenintelligence.co.za" className="text-primary hover:underline">nextgenintelligence.co.za</a>),
+              website (<a href="https://nextgenintelligence.co.za" className="text-emerald-ink hover:underline">nextgenintelligence.co.za</a>),
               our business dashboards, staff applications, and our WhatsApp-integrated messaging services.
             </p>
             <p>
@@ -140,7 +143,7 @@ const Privacy = () => {
             <ul className="list-disc pl-5 space-y-1">
               <li>Request access to the personal information we hold about you</li>
               <li>Request correction of inaccurate or incomplete information</li>
-              <li>Request deletion of your personal information (see our <a href="/data-deletion" className="text-primary hover:underline">Data Deletion</a> page)</li>
+              <li>Request deletion of your personal information (see our <a href="/data-deletion" className="text-emerald-ink hover:underline">Data Deletion</a> page)</li>
               <li>Object to the processing of your personal information in certain circumstances</li>
               <li>Withdraw consent where processing is based on consent</li>
               <li>Lodge a complaint with the Information Regulator of South Africa</li>
@@ -175,8 +178,8 @@ const Privacy = () => {
             <p>For any privacy-related enquiries, data access requests, or complaints, please contact us at:</p>
             <p className="mt-2">
               <strong className="text-foreground">NextGen Intelligence (Pty) Ltd</strong><br />
-              Email: <a href="mailto:info@nextgenintelligence.co.za" className="text-primary hover:underline">info@nextgenintelligence.co.za</a><br />
-              Phone: <a href="tel:+27837866021" className="text-primary hover:underline">083 786 6021</a><br />
+              Email: <a href="mailto:info@nextgenintelligence.co.za" className="text-emerald-ink hover:underline">info@nextgenintelligence.co.za</a><br />
+              Phone: <a href="tel:+27837866021" className="text-emerald-ink hover:underline">083 786 6021</a><br />
               Location: Durban, KwaZulu-Natal, South Africa
             </p>
           </div>

@@ -1,14 +1,17 @@
 import Layout from "@/components/Layout";
+import { Seo } from "@/components/site/Seo";
+import { pageMeta } from "@/content/meta";
 
 const Terms = () => {
   return (
     <Layout>
-      <section className="section-padding">
-        <div className="container-narrow max-w-3xl">
-          <h1 className="text-4xl font-extrabold mb-2">Terms of Service</h1>
+      <Seo {...pageMeta["/terms"]} />
+      <section className="section">
+        <div className="container-site max-w-3xl">
+          <h1 className="text-4xl font-semibold mb-2">Terms of Service</h1>
           <p className="text-muted-foreground mb-10">Last updated: 1 March 2025</p>
 
-          <div className="prose prose-invert prose-sm max-w-none space-y-6 text-muted-foreground">
+          <div className="prose prose-sm max-w-none space-y-6 text-muted-foreground">
 
             <h2 className="text-xl font-bold text-foreground mt-8">1. Agreement to Terms</h2>
             <p>
@@ -159,7 +162,7 @@ const Terms = () => {
             </ul>
             <p>
               You may terminate your subscription by providing 30 days' written notice to
-              <a href="mailto:info@nextgenintelligence.co.za" className="text-primary hover:underline"> info@nextgenintelligence.co.za</a>.
+              <a href="mailto:info@nextgenintelligence.co.za" className="text-emerald-ink hover:underline"> info@nextgenintelligence.co.za</a>.
               Upon termination, your access to the Service will cease and your data will be handled
               in accordance with our Privacy Policy.
             </p>
@@ -194,8 +197,8 @@ const Terms = () => {
             <p>For questions about these Terms, please contact us at:</p>
             <p className="mt-2">
               <strong className="text-foreground">NextGen Intelligence (Pty) Ltd</strong><br />
-              Email: <a href="mailto:info@nextgenintelligence.co.za" className="text-primary hover:underline">info@nextgenintelligence.co.za</a><br />
-              Phone: <a href="tel:+27837866021" className="text-primary hover:underline">083 786 6021</a><br />
+              Email: <a href="mailto:info@nextgenintelligence.co.za" className="text-emerald-ink hover:underline">info@nextgenintelligence.co.za</a><br />
+              Phone: <a href="tel:+27837866021" className="text-emerald-ink hover:underline">083 786 6021</a><br />
               Location: Durban, KwaZulu-Natal, South Africa
             </p>
           </div>

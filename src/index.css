@@ -1,54 +1,51 @@
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap");
+@import "@fontsource-variable/geist";
+@import "@fontsource-variable/geist-mono";
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
+/*
+  NextGen Intelligence — brand tokens
+  Charcoal  #202426  · Emerald #10B981 · Warm off-white #F7F8F6 · Muted neutral #A7B0AC
+  Text-safe emerald (on light) #047857 · Text-safe muted (on light) #59625F
+*/
 @layer base {
   :root {
-    --background: 220 20% 6%;
-    --foreground: 210 20% 95%;
+    --background: 100 11% 97%; /* #F7F8F6 */
+    --foreground: 200 9% 14%; /* #202426 */
 
-    --card: 220 18% 10%;
-    --card-foreground: 210 20% 95%;
+    --card: 0 0% 100%;
+    --card-foreground: 200 9% 14%;
 
-    --popover: 220 18% 10%;
-    --popover-foreground: 210 20% 95%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 200 9% 14%;
 
-    --primary: 190 100% 50%;
-    --primary-foreground: 220 20% 6%;
+    --primary: 160 84% 39%; /* #10B981 */
+    --primary-foreground: 200 9% 14%;
 
-    --secondary: 220 15% 14%;
-    --secondary-foreground: 210 20% 90%;
+    --secondary: 100 8% 93%;
+    --secondary-foreground: 200 9% 14%;
 
-    --muted: 220 15% 16%;
-    --muted-foreground: 215 15% 55%;
+    --muted: 100 8% 93%;
+    --muted-foreground: 159 4% 37%; /* #59625F — 5.9:1 on off-white */
 
-    --accent: 160 80% 45%;
-    --accent-foreground: 220 20% 6%;
+    --accent: 152 76% 94%; /* soft emerald tint for hovers */
+    --accent-foreground: 163 94% 24%;
 
-    --destructive: 0 84% 60%;
-    --destructive-foreground: 210 40% 98%;
+    --emerald-ink: 163 94% 24%; /* #047857 — 5.4:1 on off-white */
+    --charcoal: 200 9% 14%;
+    --charcoal-deep: 204 10% 10%;
+    --neutral: 150 5% 67%; /* #A7B0AC — use on dark surfaces only */
 
-    --border: 220 15% 18%;
-    --input: 220 15% 18%;
-    --ring: 190 100% 50%;
+    --destructive: 0 72% 42%;
+    --destructive-foreground: 0 0% 100%;
 
-    --radius: 0.75rem;
+    --border: 110 6% 88%;
+    --input: 110 6% 82%;
+    --ring: 163 94% 24%;
 
-    --sidebar-background: 220 18% 8%;
-    --sidebar-foreground: 210 20% 90%;
-    --sidebar-primary: 190 100% 50%;
-    --sidebar-primary-foreground: 220 20% 6%;
-    --sidebar-accent: 220 15% 14%;
-    --sidebar-accent-foreground: 210 20% 90%;
-    --sidebar-border: 220 15% 18%;
-    --sidebar-ring: 190 100% 50%;
-
-    /* Custom tokens */
-    --glow-primary: 190 100% 50%;
-    --glow-accent: 160 80% 45%;
-    --surface-elevated: 220 18% 12%;
+    --radius: 0.625rem;
   }
 }
 
@@ -57,47 +54,157 @@
     @apply border-border;
   }
 
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 5rem;
+  }
+
   body {
     @apply bg-background text-foreground font-sans antialiased;
-    font-family: 'Inter', system-ui, sans-serif;
+    font-feature-settings: "ss01", "cv11";
   }
 
-  h1, h2, h3, h4, h5, h6 {
-    @apply font-bold tracking-tight;
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-semibold text-foreground;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
   }
 
-  code, pre {
-    font-family: 'JetBrains Mono', monospace;
+  p {
+    text-wrap: pretty;
+  }
+
+  code,
+  pre {
+    @apply font-mono;
+  }
+
+  ::selection {
+    background: hsl(var(--primary) / 0.25);
+  }
+
+  :focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  .dark-surface :focus-visible {
+    outline-color: hsl(var(--primary));
+  }
+}
+
+@layer components {
+  .container-site {
+    @apply mx-auto w-full max-w-[1200px] px-5 sm:px-8;
+  }
+
+  .section {
+    @apply py-20 md:py-28;
+  }
+
+  .eyebrow {
+    @apply font-mono text-xs font-medium uppercase tracking-[0.14em] text-[hsl(var(--emerald-ink))];
+  }
+
+  .dark-surface .eyebrow {
+    @apply text-primary;
+  }
+
+  .lead {
+    @apply text-lg leading-relaxed text-muted-foreground md:text-xl;
+  }
+
+  .link-ink {
+    @apply font-medium text-[hsl(var(--emerald-ink))] underline-offset-4 hover:underline;
+  }
+
+  .dark-surface {
+    @apply bg-[hsl(var(--charcoal))] text-[#E9ECEA];
+  }
+
+  .dark-surface h1,
+  .dark-surface h2,
+  .dark-surface h3,
+  .dark-surface h4 {
+    @apply text-white;
+  }
+
+  .dark-surface .text-muted-foreground {
+    @apply text-neutral;
+  }
+
+  .text-on-dark-muted {
+    @apply text-[hsl(var(--neutral))];
+  }
+
+  .card-quiet {
+    @apply rounded-xl border border-border bg-card;
+  }
+
+  .card-hover {
+    @apply transition-[border-color,box-shadow,transform] duration-200 hover:border-[hsl(var(--emerald-ink)/0.35)] hover:shadow-[0_8px_30px_-12px_rgba(32,36,38,0.18)];
+  }
+
+  .grid-hairline {
+    background-image:
+      linear-gradient(to right, hsl(var(--border)) 1px, transparent 1px),
+      linear-gradient(to bottom, hsl(var(--border)) 1px, transparent 1px);
+    background-size: 56px 56px;
+  }
+
+  .grid-hairline-dark {
+    background-image:
+      linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+    background-size: 56px 56px;
   }
 }
 
 @layer utilities {
-  .text-gradient-primary {
-    @apply bg-clip-text text-transparent;
-    background-image: linear-gradient(135deg, hsl(190 100% 50%), hsl(160 80% 45%));
+  .reveal {
+    animation: reveal 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
   }
 
-  .bg-gradient-hero {
-    background: linear-gradient(135deg, hsl(220 20% 6%) 0%, hsl(220 25% 10%) 50%, hsl(220 20% 6%) 100%);
+  @keyframes reveal {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
   }
 
-  .bg-gradient-card {
-    background: linear-gradient(145deg, hsl(220 18% 12%), hsl(220 18% 8%));
+  .reveal-on-scroll {
+    opacity: 0;
+    transform: translateY(14px);
+    transition:
+      opacity 0.6s cubic-bezier(0.2, 0.7, 0.2, 1),
+      transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .reveal-on-scroll.is-visible {
+    opacity: 1;
+    transform: none;
   }
 
-  .glow-border {
-    box-shadow: 0 0 20px -5px hsl(190 100% 50% / 0.15), inset 0 1px 0 0 hsl(190 100% 50% / 0.1);
-  }
-
-  .glow-text {
-    text-shadow: 0 0 30px hsl(190 100% 50% / 0.5);
-  }
-
-  .section-padding {
-    @apply py-20 md:py-28 px-4 md:px-8;
-  }
-
-  .container-narrow {
-    @apply max-w-6xl mx-auto;
+  @media (prefers-reduced-motion: reduce) {
+    .reveal-on-scroll {
+      opacity: 1;
+      transform: none;
+    }
+    .reveal {
+      animation: none;
+    }
+    *,
+    *::before,
+    *::after {
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
   }
 }

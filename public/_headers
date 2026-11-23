@@ -1,0 +1,24 @@
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: DENY
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), interest-cohort=()
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; frame-src https://challenges.cloudflare.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'
+
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Legacy static legal pages use inline scripts and Google Fonts — keep them working.
+/privacy
+  ! Content-Security-Policy
+/terms
+  ! Content-Security-Policy
+/data-deletion
+  ! Content-Security-Policy
+/privacy.html
+  ! Content-Security-Policy
+/terms.html
+  ! Content-Security-Policy
+/data-deletion.html
+  ! Content-Security-Policy

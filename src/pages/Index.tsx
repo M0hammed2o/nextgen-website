@@ -1,223 +1,326 @@
 import { Link } from "react-router-dom";
-import { motion } from "framer-motion";
-import { Bot, BarChart3, Users, ShoppingCart, Camera, ArrowRight, Zap, Shield, TrendingUp, Cpu } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import Layout from "@/components/Layout";
-import heroBg from "@/assets/hero-bg.jpg";
+import { Button } from "@/components/ui/button";
+import { Seo } from "@/components/site/Seo";
+import { SectionHeading } from "@/components/site/PageHeader";
+import { SolutionBadge, StatusBadge } from "@/components/site/StatusBadge";
+import { SolutionIcon } from "@/components/site/SolutionIcon";
+import { ProductVisual } from "@/components/site/ProductVisual";
+import { Reveal } from "@/components/site/Reveal";
+import { CtaBand } from "@/components/site/CtaBand";
+import { getSolution } from "@/content/solutions";
+import { groupedSolutions, orderedSolutions } from "@/content/navigation";
+import { projects } from "@/content/projects";
+import { pageMeta } from "@/content/meta";
+import { site, type Status } from "@/content/site";
 
-const fadeUp = {
-  hidden: { opacity: 0, y: 30 },
-  visible: (i: number) => ({
-    opacity: 1, y: 0,
-    transition: { delay: i * 0.1, duration: 0.6, ease: [0, 0, 0.2, 1] as const },
-  }),
-};
-
-const features = [
-  { icon: Bot, title: "WhatsApp AI Assistants", desc: "Automate orders, bookings, and customer support through WhatsApp-first AI." },
-  { icon: BarChart3, title: "Custom Dashboards", desc: "Real-time operational analytics and management dashboards built for your workflow." },
-  { icon: Users, title: "Staff Management", desc: "Attendance tracking, payroll support, and workforce management systems." },
-  { icon: ShoppingCart, title: "Retail Automation", desc: "Price checking, product lookup, and workflow automation for retail operations." },
-  { icon: Camera, title: "AI Vision Systems", desc: "Computer-vision monitoring and intelligent camera systems for security and operations.", badge: "In Development" },
-  { icon: Cpu, title: "Custom Integrations", desc: "Bespoke software connecting your existing tools into a unified, automated workflow." },
+const ledger: { sector: string; system: string; status: Status }[] = [
+  { sector: "Hospitality", system: "WhatsApp ordering + POS", status: "live" },
+  { sector: "Fitness", system: "Muscle Factory", status: "live" },
+  { sector: "Retail", system: "Midlands Builders Supply", status: "live" },
+  { sector: "Construction", system: "Mirai Construction · HMH Group", status: "live" },
+  { sector: "Workforce", system: "MNJ Systems", status: "live" },
+  { sector: "Delivery", system: "Uber Eats order integration", status: "testing" },
 ];
 
-const projects = [
-  { name: "Midlands Builders Supply", type: "Retail Support System", desc: "Custom-built retail support system for price checking, product lookup, and operational workflow automation." },
-  { name: "Muscle Factory Gym", type: "Gym Management System", desc: "Complete gym management platform handling memberships, check-ins, and member communications." },
-  { name: "MNJ Systems", type: "Attendance & Payroll Support", desc: "Staff attendance tracking and payroll-support tools streamlining workforce management." },
+const clientNames = ["Muscle Factory", "Midlands Builders Supply", "MNJ Systems", "Mirai Construction", "HMH Group"];
+
+const principles = [
+  { title: "Practical first", body: "We start from how your business actually runs and automate the repetitive work around it." },
+  { title: "Affordable by design", body: "Sophisticated software shouldn't be priced only for large enterprises." },
+  { title: "Built and supported by us", body: "We write the code, deploy it and support it in production — no hand-offs." },
+  { title: "Honest about status", body: "Every feature is labelled live, in testing or on the roadmap. No surprises after you sign." },
 ];
 
 const Index = () => {
+  const whatsapp = getSolution("whatsapp-ordering")!;
+  const featured = projects.filter((p) => p.status === "live").slice(0, 3);
+
   return (
     <Layout>
+      <Seo {...pageMeta["/"]} />
+
       {/* Hero */}
-      <section className="relative min-h-[90vh] flex items-center overflow-hidden">
-        <div className="absolute inset-0">
-          <img src={heroBg} alt="" className="w-full h-full object-cover opacity-30" />
-          <div className="absolute inset-0 bg-gradient-to-b from-background/60 via-background/80 to-background" />
-        </div>
-        <div className="relative container-narrow px-4 md:px-8 py-20">
-          <motion.div
-            initial="hidden"
-            animate="visible"
-            className="max-w-3xl space-y-6"
-          >
-            <motion.div variants={fadeUp} custom={0} className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-primary/30 bg-primary/5 text-primary text-xs font-medium">
-              <Zap size={12} />
-              AI-Powered Business Automation
-            </motion.div>
-            <motion.h1 variants={fadeUp} custom={1} className="text-4xl md:text-6xl lg:text-7xl font-extrabold leading-[1.1]">
-              Intelligent Systems for{" "}
-              <span className="text-gradient-primary">Real Businesses</span>
-            </motion.h1>
-            <motion.p variants={fadeUp} custom={2} className="text-lg md:text-xl text-muted-foreground max-w-2xl leading-relaxed">
-              We design and build custom automation, AI assistants, and operational software that solve real problems for businesses across South Africa.
-            </motion.p>
-            <motion.div variants={fadeUp} custom={3} className="flex flex-col sm:flex-row gap-3 pt-2">
-              <Link to="/contact">
-                <Button size="lg" className="gap-2 text-base px-8">
-                  Book a Demo <ArrowRight size={16} />
-                </Button>
-              </Link>
-              <Link to="/our-work">
-                <Button size="lg" variant="outline" className="text-base px-8 border-border hover:bg-secondary">
-                  View Our Work
-                </Button>
-              </Link>
-            </motion.div>
-          </motion.div>
-        </div>
-      </section>
-
-      {/* Stats */}
-      <section className="border-y border-border bg-card/50">
-        <div className="container-narrow px-4 md:px-8 py-12">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
-            {[
-              { value: "5+", label: "Systems Deployed" },
-              { value: "100%", label: "Custom Built" },
-              { value: "24/7", label: "System Uptime" },
-              { value: "ZA", label: "Based in South Africa" },
-            ].map((stat, i) => (
-              <motion.div
-                key={stat.label}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.1 }}
-                className="text-center"
-              >
-                <div className="text-3xl md:text-4xl font-extrabold text-primary">{stat.value}</div>
-                <div className="text-sm text-muted-foreground mt-1">{stat.label}</div>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Features */}
-      <section className="section-padding">
-        <div className="container-narrow">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="text-center mb-16"
-          >
-            <h2 className="text-3xl md:text-4xl font-extrabold mb-4">What We Build</h2>
-            <p className="text-muted-foreground max-w-2xl mx-auto">Practical, deployable systems that automate operations and drive efficiency.</p>
-          </motion.div>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {features.map((f, i) => (
-              <motion.div
-                key={f.title}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.08 }}
-                className="bg-gradient-card border border-border rounded-xl p-6 hover:border-primary/30 transition-all duration-300 glow-border group relative"
-              >
-                {f.badge && (
-                  <span className="absolute top-4 right-4 text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-accent/10 text-accent border border-accent/20">
-                    {f.badge}
-                  </span>
-                )}
-                <div className="h-10 w-10 rounded-lg bg-primary/10 flex items-center justify-center mb-4 group-hover:bg-primary/20 transition-colors">
-                  <f.icon size={20} className="text-primary" />
-                </div>
-                <h3 className="font-semibold text-lg mb-2">{f.title}</h3>
-                <p className="text-sm text-muted-foreground leading-relaxed">{f.desc}</p>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Why Us */}
-      <section className="section-padding bg-card/30 border-y border-border">
-        <div className="container-narrow">
-          <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-center mb-16">
-            <h2 className="text-3xl md:text-4xl font-extrabold mb-4">Why NextGen Intelligence</h2>
-            <p className="text-muted-foreground max-w-2xl mx-auto">We don't sell off-the-shelf software. We build systems tailored to how your business actually operates.</p>
-          </motion.div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {[
-              { icon: Zap, title: "Hands-On Builders", desc: "We write the code, deploy the systems, and support them in production. No outsourcing, no templates." },
-              { icon: Shield, title: "Reliable & Tested", desc: "Every system we build is tested in real-world conditions before deployment. We stand behind our work." },
-              { icon: TrendingUp, title: "Built to Scale", desc: "Our systems grow with your business. From single-location setups to multi-branch operations." },
-            ].map((item, i) => (
-              <motion.div key={item.title} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.1 }} className="text-center space-y-3">
-                <div className="h-12 w-12 rounded-xl bg-primary/10 flex items-center justify-center mx-auto">
-                  <item.icon size={24} className="text-primary" />
-                </div>
-                <h3 className="font-semibold text-lg">{item.title}</h3>
-                <p className="text-sm text-muted-foreground leading-relaxed">{item.desc}</p>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Our Work Preview */}
-      <section className="section-padding">
-        <div className="container-narrow">
-          <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-center mb-16">
-            <h2 className="text-3xl md:text-4xl font-extrabold mb-4">Systems We've Built</h2>
-            <p className="text-muted-foreground max-w-2xl mx-auto">Real projects deployed for real businesses.</p>
-          </motion.div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {projects.map((p, i) => (
-              <motion.div
-                key={p.name}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.1 }}
-                className="bg-gradient-card border border-border rounded-xl p-6 hover:border-primary/30 transition-all duration-300"
-              >
-                <span className="text-xs font-medium text-primary uppercase tracking-wider">{p.type}</span>
-                <h3 className="font-bold text-xl mt-2 mb-3">{p.name}</h3>
-                <p className="text-sm text-muted-foreground leading-relaxed">{p.desc}</p>
-              </motion.div>
-            ))}
-          </div>
-          <div className="text-center mt-10">
-            <Link to="/our-work">
-              <Button variant="outline" className="gap-2 border-border hover:bg-secondary">
-                View All Projects <ArrowRight size={14} />
+      <section className="relative overflow-hidden border-b border-border">
+        <div className="grid-hairline pointer-events-none absolute inset-0 opacity-60 [mask-image:linear-gradient(to_bottom,black,transparent_80%)]" aria-hidden="true" />
+        <div className="container-site relative grid items-center gap-12 pb-20 pt-12 md:pt-16 lg:grid-cols-[1.08fr_0.92fr] lg:gap-14 lg:pb-24">
+          <div className="reveal">
+            <p className="eyebrow mb-6">Business software · {site.city}, South Africa</p>
+            <h1 className="text-[2.6rem] leading-[1.03] sm:text-6xl lg:text-[3.7rem] xl:text-[4rem]">
+              Technology that moves businesses forward.
+            </h1>
+            <p className="lead mt-6 max-w-xl">
+              We build the software that runs restaurants, gyms, retailers, contractors and growing businesses — point of
+              sale, AI WhatsApp ordering, stock, payroll and custom systems that cut out manual admin.
+            </p>
+            <div className="mt-9 flex flex-wrap gap-3">
+              <Button asChild size="lg">
+                <Link to="/solutions">
+                  Explore our solutions <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
               </Button>
+              <Button asChild size="lg" variant="outline">
+                <Link to="/contact?topic=demo">Book a demo</Link>
+              </Button>
+            </div>
+            <nav aria-label="Solutions" className="mt-10 hidden sm:block">
+              <ul className="flex flex-wrap gap-2">
+                {orderedSolutions.map((s) => (
+                  <li key={s.slug}>
+                    <Link
+                      to={`/solutions/${s.slug}`}
+                      className="inline-flex min-h-[34px] items-center gap-2 rounded-full border border-border bg-card px-3 text-[12.5px] font-medium text-foreground transition-colors hover:border-foreground/30"
+                    >
+                      <SolutionIcon name={s.icon} className="h-3.5 w-3.5 text-emerald-ink" />
+                      {s.shortName}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          </div>
+
+          <div className="reveal [animation-delay:90ms]">
+            <ProductVisual solution={whatsapp} />
+            <p className="mt-4 text-center text-xs text-muted-foreground">
+              Real output from our ordering platform, using a demo menu.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Clients */}
+      <section aria-labelledby="clients-heading" className="border-b border-border bg-card">
+        <div className="container-site flex flex-col gap-5 py-8 md:flex-row md:items-center md:gap-10">
+          <h2 id="clients-heading" className="shrink-0 font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-muted-foreground">
+            Systems built for
+          </h2>
+          <ul className="flex flex-wrap gap-x-8 gap-y-3">
+            {clientNames.map((c) => (
+              <li key={c} className="text-[15px] font-semibold tracking-[-0.01em] text-charcoal/80">
+                {c}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* Solutions, grouped */}
+      <section className="section">
+        <div className="container-site">
+          <Reveal className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+            <SectionHeading
+              eyebrow="What we do"
+              title="One partner for the software your business runs on."
+              lead="Platforms that began as real builds for real clients — now available to businesses in the same industries."
+            />
+            <Link to="/solutions" className="link-ink inline-flex shrink-0 items-center gap-1 text-[15px]">
+              All solutions <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+          </Reveal>
+
+          <div className="mt-14 space-y-12">
+            {groupedSolutions.map((g) => (
+              <Reveal key={g.id}>
+                <h3 className="mb-4 font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-muted-foreground">{g.title}</h3>
+                <ul className={`grid gap-4 sm:grid-cols-2 ${g.items.length === 4 ? "lg:grid-cols-4" : g.items.length === 2 ? "lg:grid-cols-2" : "lg:grid-cols-3"}`}>
+                  {g.items.map((s) => (
+                    <li key={s.slug}>
+                      <Link to={`/solutions/${s.slug}`} className="card-quiet card-hover group flex h-full flex-col p-6">
+                        <div className="flex items-start justify-between gap-3">
+                          <span className="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-secondary text-charcoal">
+                            <SolutionIcon name={s.icon} className="h-5 w-5" />
+                          </span>
+                          <SolutionBadge solution={s} />
+                        </div>
+                        <h4 className="mt-6 text-lg font-semibold tracking-[-0.02em]">{s.shortName}</h4>
+                        <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{s.tagline}</p>
+                        <span className="mt-auto inline-flex items-center gap-1 pt-6 text-sm font-medium text-emerald-ink">
+                          Explore
+                          <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+                        </span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Restaurant spotlight */}
+      <section className="section border-y border-border bg-card">
+        <div className="container-site grid items-center gap-12 lg:grid-cols-[1fr_1fr] lg:gap-16">
+          <Reveal>
+            <SectionHeading
+              eyebrow="Featured platform"
+              title="Every order channel, one restaurant system."
+              lead="Counter sales, AI-assisted WhatsApp orders and online payments already run through one platform — backed by more than 3,800 automated tests."
+            />
+            <ul className="mt-8 divide-y divide-border border-y border-border">
+              {[
+                { name: "Point of sale", status: "live" as Status },
+                { name: "AI WhatsApp ordering", status: "live" as Status },
+                { name: "Online payment links", status: "live" as Status },
+                { name: "Stock, recipes and loyalty", status: "testing" as Status },
+                { name: "Uber Eats order integration", status: "testing" as Status },
+                { name: "Xero accounting sync", status: "roadmap" as Status },
+              ].map((c) => (
+                <li key={c.name} className="flex items-center justify-between gap-4 py-3.5 text-[15px]">
+                  {c.name}
+                  <StatusBadge status={c.status} />
+                </li>
+              ))}
+            </ul>
+            <div className="mt-7 flex flex-wrap gap-x-6 gap-y-2">
+              <Link to="/solutions/restaurant-pos" className="link-ink inline-flex items-center gap-1 text-[15px]">
+                Restaurant POS <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+              <Link to="/solutions/whatsapp-ordering" className="link-ink inline-flex items-center gap-1 text-[15px]">
+                WhatsApp ordering <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+            </div>
+          </Reveal>
+          <Reveal delay={80}>
+            <figure className="overflow-hidden rounded-2xl border border-border bg-[#E6EBE8] p-6 sm:p-8">
+              <div className="grid grid-cols-2 items-start gap-4 sm:gap-6">
+                <img
+                  src={`${import.meta.env.BASE_URL}screens/restaurant-digital-receipt.webp`}
+                  alt="Digital receipt for a demo delivery order with items, modifiers, delivery fee, VAT and total."
+                  width={840}
+                  height={1380}
+                  loading="lazy"
+                  decoding="async"
+                  className="w-full rounded-lg bg-white shadow-[0_18px_40px_-20px_rgba(32,36,38,0.45)]"
+                />
+                <img
+                  src={`${import.meta.env.BASE_URL}screens/restaurant-kitchen-ticket.webp`}
+                  alt="Kitchen ticket for the same demo order with options, removed ingredients and a customer note."
+                  width={1040}
+                  height={1600}
+                  loading="lazy"
+                  decoding="async"
+                  className="mt-10 w-full rounded-lg bg-white shadow-[0_18px_40px_-20px_rgba(32,36,38,0.45)]"
+                />
+              </div>
+              <figcaption className="mt-5 text-center text-xs text-muted-foreground">
+                Receipt and kitchen ticket generated by the platform for a demo order.
+              </figcaption>
+            </figure>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* Systems ledger + our work */}
+      <section className="section">
+        <div className="container-site grid gap-12 lg:grid-cols-[0.95fr_1.05fr]">
+          <Reveal>
+            <SectionHeading eyebrow="Our work" title="Real systems, running in real businesses." />
+            <div className="dark-surface mt-8 overflow-hidden rounded-2xl">
+              <table className="w-full text-left text-sm">
+                <caption className="sr-only">Systems NextGen Intelligence has built and their current status</caption>
+                <thead className="sr-only">
+                  <tr>
+                    <th scope="col">Sector</th>
+                    <th scope="col">System</th>
+                    <th scope="col">Status</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {ledger.map((row) => (
+                    <tr key={row.system} className="border-b border-white/[0.06] last:border-0">
+                      <td className="hidden w-[32%] py-4 pl-6 pr-2 font-mono text-[12px] text-neutral sm:table-cell">{row.sector}</td>
+                      <td className="py-4 pl-6 pr-2 text-[#F1F3F2] sm:pl-0">
+                        <span className="block font-mono text-[11px] text-neutral sm:hidden">{row.sector}</span>
+                        {row.system}
+                      </td>
+                      <td className="py-4 pr-6 text-right">
+                        <span className="inline-flex items-center gap-2 whitespace-nowrap text-[12px] text-[#D7DCD9]">
+                          <span className={row.status === "live" ? "h-1.5 w-1.5 rounded-full bg-[#10B981]" : "h-1.5 w-1.5 rounded-full bg-[#7C93B3]"} aria-hidden="true" />
+                          {row.status === "live" ? "Live" : "In testing"}
+                        </span>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </Reveal>
+          <div className="grid content-start gap-4 lg:pt-[92px]">
+            {featured.map((p, i) => (
+              <Reveal key={p.id} delay={i * 60} className="card-quiet p-6">
+                <div className="flex items-center justify-between gap-3">
+                  <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-muted-foreground">{p.industry}</span>
+                  <StatusBadge status={p.status} />
+                </div>
+                <h3 className="mt-4 text-lg">{p.name}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{p.solution}</p>
+              </Reveal>
+            ))}
+            <Link to="/our-work" className="link-ink inline-flex items-center gap-1 text-[15px]">
+              All projects <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </div>
         </div>
       </section>
 
-      {/* CTA */}
-      <section className="section-padding">
-        <div className="container-narrow">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="relative overflow-hidden rounded-2xl border border-primary/20 bg-gradient-card p-10 md:p-16 text-center glow-border"
-          >
-            <h2 className="text-3xl md:text-4xl font-extrabold mb-4">Ready to Automate Your Operations?</h2>
-            <p className="text-muted-foreground max-w-xl mx-auto mb-8">Let's discuss how custom-built systems can streamline your business.</p>
-            <div className="flex flex-col sm:flex-row gap-3 justify-center">
-              <Link to="/contact">
-                <Button size="lg" className="gap-2 px-8">
-                  Book a Demo <ArrowRight size={16} />
-                </Button>
-              </Link>
-              <Link to="/contact">
-                <Button size="lg" variant="outline" className="px-8 border-border hover:bg-secondary">
-                  Contact Us
-                </Button>
-              </Link>
-            </div>
-          </motion.div>
+      {/* Why NextGen */}
+      <section className="dark-surface section">
+        <div className="container-site grid gap-14 lg:grid-cols-[0.9fr_1.1fr]">
+          <Reveal>
+            <SectionHeading
+              eyebrow="Why NextGen"
+              title="Advanced software shouldn't be complicated or unaffordable."
+              lead="Our job is to build practical systems that automate repetitive tasks, give owners a clear view of their operations, and scale as the business grows."
+            />
+          </Reveal>
+          <Reveal delay={80}>
+            <ul className="grid gap-px overflow-hidden rounded-2xl bg-white/10 sm:grid-cols-2">
+              {principles.map((p, i) => (
+                <li key={p.title} className="bg-charcoal p-7">
+                  <span className="font-mono text-xs text-primary">0{i + 1}</span>
+                  <h3 className="mt-4 text-lg">{p.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-neutral">{p.body}</p>
+                </li>
+              ))}
+            </ul>
+          </Reveal>
         </div>
       </section>
+
+      {/* Vision + innovation */}
+      <section className="section">
+        <div className="container-site grid gap-6 lg:grid-cols-[1.3fr_1fr]">
+          <Reveal className="card-quiet p-8 md:p-10">
+            <p className="eyebrow mb-4">Our vision</p>
+            <h2 className="text-2xl leading-snug md:text-3xl">
+              A South African technology company building software for many industries — and, in time, for markets
+              beyond our borders.
+            </h2>
+            <Link to="/about" className="link-ink mt-6 inline-flex items-center gap-1 text-[15px]">
+              About NextGen <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+          </Reveal>
+          <Reveal delay={80}>
+            <Link to="/innovation" className="card-quiet card-hover group flex h-full flex-col justify-between p-8 md:p-10">
+              <div>
+                <p className="eyebrow mb-4">Research &amp; innovation</p>
+                <h2 className="text-2xl leading-snug">Beyond software. Building what's next.</h2>
+                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+                  Early-stage research into autonomous drone systems, starting with simulation and controlled demonstrations.
+                </p>
+              </div>
+              <span className="mt-6 inline-flex items-center gap-1 text-sm font-medium text-emerald-ink">
+                Read about our research <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              </span>
+            </Link>
+          </Reveal>
+        </div>
+      </section>
+
+      <CtaBand />
     </Layout>
   );
 };

@@ -1,14 +1,17 @@
 import Layout from "@/components/Layout";
+import { Seo } from "@/components/site/Seo";
+import { pageMeta } from "@/content/meta";
 
 const DataDeletion = () => {
   return (
     <Layout>
-      <section className="section-padding">
-        <div className="container-narrow max-w-3xl">
-          <h1 className="text-4xl font-extrabold mb-2">User Data Deletion</h1>
+      <Seo {...pageMeta["/data-deletion"]} />
+      <section className="section">
+        <div className="container-site max-w-3xl">
+          <h1 className="text-4xl font-semibold mb-2">User Data Deletion</h1>
           <p className="text-muted-foreground mb-10">Last updated: 1 March 2025</p>
 
-          <div className="prose prose-invert prose-sm max-w-none space-y-6 text-muted-foreground">
+          <div className="prose prose-sm max-w-none space-y-6 text-muted-foreground">
 
             <h2 className="text-xl font-bold text-foreground mt-8">Your Right to Data Deletion</h2>
             <p>
@@ -38,7 +41,7 @@ const DataDeletion = () => {
             <h3 className="text-lg font-semibold text-foreground mt-4">Option 2: Submit a Deletion Request</h3>
             <p>
               To request the complete deletion of your data from our systems, please email us at{" "}
-              <a href="mailto:info@nextgenintelligence.co.za" className="text-primary hover:underline">
+              <a href="mailto:info@nextgenintelligence.co.za" className="text-emerald-ink hover:underline">
                 info@nextgenintelligence.co.za
               </a>{" "}
               with the subject line <strong className="text-foreground">"Data Deletion Request"</strong> and include
@@ -84,7 +87,7 @@ const DataDeletion = () => {
               </li>
               <li>
                 <strong className="text-foreground">Business owners:</strong> Contact us at{" "}
-                <a href="mailto:info@nextgenintelligence.co.za" className="text-primary hover:underline">
+                <a href="mailto:info@nextgenintelligence.co.za" className="text-emerald-ink hover:underline">
                   info@nextgenintelligence.co.za
                 </a>{" "}
                 to request account closure and data deletion. We will export your data if requested and
@@ -119,8 +122,8 @@ const DataDeletion = () => {
             <p>For all data deletion requests and related enquiries:</p>
             <p className="mt-2">
               <strong className="text-foreground">NextGen Intelligence (Pty) Ltd</strong><br />
-              Email: <a href="mailto:info@nextgenintelligence.co.za" className="text-primary hover:underline">info@nextgenintelligence.co.za</a><br />
-              Phone: <a href="tel:+27837866021" className="text-primary hover:underline">083 786 6021</a><br />
+              Email: <a href="mailto:info@nextgenintelligence.co.za" className="text-emerald-ink hover:underline">info@nextgenintelligence.co.za</a><br />
+              Phone: <a href="tel:+27837866021" className="text-emerald-ink hover:underline">083 786 6021</a><br />
               Location: Durban, KwaZulu-Natal, South Africa
             </p>
             <p className="mt-4">
@@ -130,7 +133,7 @@ const DataDeletion = () => {
                 href="https://inforegulator.org.za"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-primary hover:underline"
+                className="text-emerald-ink hover:underline"
               >
                 Information Regulator of South Africa
               </a>.
