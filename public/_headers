@@ -9,16 +9,5 @@
 /assets/*
   Cache-Control: public, max-age=31536000, immutable
 
-# Legacy static legal pages use inline scripts and Google Fonts — keep them working.
-/privacy
-  ! Content-Security-Policy
-/terms
-  ! Content-Security-Policy
-/data-deletion
-  ! Content-Security-Policy
-/privacy.html
-  ! Content-Security-Policy
-/terms.html
-  ! Content-Security-Policy
-/data-deletion.html
-  ! Content-Security-Policy
+/.well-known/security.txt
+  Content-Type: text/plain; charset=utf-8
