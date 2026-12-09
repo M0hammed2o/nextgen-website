@@ -1,5 +1,8 @@
-import { Boxes, Building2, Cctv, Code2, Dumbbell, HardHat, MessageCircle, Radar, Truck, Users, UtensilsCrossed, type LucideProps } from "lucide-react";
-import type { SolutionIcon as IconName } from "@/content/solutions";
+import {
+  Bot, Box, Boxes, Building2, Cctv, ClipboardCheck, Code2, Compass, Droplets, Dumbbell, Factory, HardHat, Landmark,
+  Lightbulb, MessageCircle, Network, Plug, Radar, ShieldCheck, Truck, Users, UtensilsCrossed, type LucideProps,
+} from "lucide-react";
+import type { SolutionIconName } from "@/content/types";
 
 const map = {
   utensils: UtensilsCrossed,
@@ -13,9 +16,20 @@ const map = {
   code: Code2,
   cctv: Cctv,
   radar: Radar,
-} satisfies Record<IconName, unknown>;
+  bot: Bot,
+  factory: Factory,
+  droplets: Droplets,
+  landmark: Landmark,
+  clipboard: ClipboardCheck,
+  cube: Box,
+  shield: ShieldCheck,
+  network: Network,
+  compass: Compass,
+  plug: Plug,
+  lightbulb: Lightbulb,
+} satisfies Record<SolutionIconName, unknown>;
 
-export const SolutionIcon = ({ name, ...props }: { name: IconName } & LucideProps) => {
+export const SolutionIcon = ({ name, ...props }: { name: SolutionIconName } & LucideProps) => {
   const Icon = map[name];
   return <Icon aria-hidden="true" strokeWidth={1.75} {...props} />;
 };

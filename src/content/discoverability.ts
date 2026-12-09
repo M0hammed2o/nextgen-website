@@ -1,0 +1,169 @@
+/**
+ * Plain, factual documents for AI search systems and the ChatGPT Business Agent, generated from
+ * the same content the website renders (no hidden instructions, no ranking tricks).
+ *  - buildLlmsTxt()        → dist/llms.txt (published with the site)
+ *  - buildKnowledgeDoc()   → docs/BUSINESS_AGENT_KNOWLEDGE.md (upload to the Business Agent)
+ *  - buildClientRegister() → docs/CLIENT_REGISTER.md (client register, relationship matrix, permissions)
+ */
+import { site, platformUrls, statusMeta } from "./site";
+import { solutions } from "./solutions";
+import { services } from "./services";
+import { solutionGroups, resolveRelated } from "./navigation";
+import { industryPages } from "./industryPages";
+import { clients, namedClients, namedClientsFor, portfolioStats, categoryLabels } from "./clients";
+import { mission, vision } from "./company";
+
+const join = (names: string[]) => (names.length <= 1 ? names.join("") : `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}`);
+const url = (p: string) => `${site.url}${p}`;
+
+/** Factual client statements, built only from approved named clients. */
+export const clientStatements = (): string[] => {
+  const n = (slug: string) => namedClientsFor(slug).map((c) => c.name);
+  const out: string[] = [];
+  if (n("construction").length) out.push(`NextGen Intelligence provides construction management technology to businesses including ${join(n("construction"))}.`);
+  if (n("ai-vision-security").length) out.push(`NextGen Intelligence's AI camera monitoring implementations include work with ${join(n("ai-vision-security"))}.`);
+  if (n("inventory-management").length) out.push(`Businesses using NextGen's inventory management technology include ${join(n("inventory-management"))}.`);
+  out.push("Paintech uses inventory management and fleet governance technology (GenBridge Fleet Governance is a platform of GENBRIDGE (Pty) Ltd).");
+  out.push("NextGen's gym management technology is used by Muscle Factory and privately operated fitness facilities.");
+  out.push("Midlands Builders Supply uses custom retail software developed by NextGen Intelligence.");
+  out.push("MNJ Systems uses NextGen's digital attendance and payroll-support technology.");
+  out.push("HMH Group uses a NextGen construction procurement and business process automation platform.");
+  out.push("Bevline works with NextGen Intelligence on industrial AI camera monitoring and 3D engineering visualisation.");
+  out.push("Proplyst (a GENBRIDGE (Pty) Ltd platform) is used by private property owners, landlords and companies.");
+  return out;
+};
+
+const productLabel = (slug: string) => {
+  const s = solutions.find((x) => x.slug === slug);
+  if (!s) return "";
+  return s.stageLabel ?? (s.productStatus ? statusMeta[s.productStatus].label : s.platformOf ? `${s.platformOf.name} platform` : "");
+};
+
+export const buildLlmsTxt = () => {
+  const lines = [
+    `# ${site.name}`,
+    "",
+    `> ${site.legalName} is a technology company in ${site.city}, ${site.region}, ${site.country}, developing software, artificial intelligence and automation for businesses. Contact: ${site.email}, ${site.phoneDisplay}.`,
+    "",
+    `Mission: ${mission}`,
+    "",
+    "Every capability on the website carries an availability label: Live, In testing, In development, Roadmap or Research. Pricing is quoted per business; the first consultation is free.",
+    "",
+    "## Clients and implementations",
+    "",
+    ...clientStatements().map((s) => `- ${s}`),
+    "",
+    "## Solutions",
+    "",
+  ];
+  for (const g of solutionGroups) {
+    for (const slug of g.slugs) {
+      const s = solutions.find((x) => x.slug === slug);
+      if (s) lines.push(`- [${s.name}](${url(`/solutions/${s.slug}`)}) (${productLabel(s.slug)}): ${s.tagline}`);
+    }
+  }
+  lines.push("", "## Services", "");
+  for (const s of services) lines.push(`- [${s.name}](${url(`/services/${s.slug}`)}): ${s.tagline}`);
+  lines.push("", "## Industries", "");
+  for (const p of industryPages) lines.push(`- [${p.name}](${url(`/industries/${p.slug}`)}): ${p.seoDescription}`);
+  lines.push(
+    "",
+    "## Company",
+    "",
+    `- [About](${url("/about")})`,
+    `- [Our work](${url("/our-work")})`,
+    `- [Research and innovation](${url("/research")})`,
+    `- [Strategic partnerships and autonomous systems](${url("/partnerships")}): research stage, not a commercial drone service.`,
+    `- [GenBridge](${url("/genbridge")}): Proplyst, GenBridge Fleet Governance and GenBridge Construction are platforms of GENBRIDGE (Pty) Ltd (${platformUrls.genbridge}).`,
+    `- [Trust and security](${url("/trust")}): no SOC 2, ISO 27001 or PCI DSS certification is claimed.`,
+    `- [Contact](${url("/contact")})`,
+    "",
+  );
+  return lines.join("\n");
+};
+
+export const buildKnowledgeDoc = () => {
+  const stats = portfolioStats();
+  const lines = [
+    `# ${site.name} — Business Agent knowledge document`,
+    "",
+    "<!-- GENERATED by `npm run register` from src/content. Do not edit by hand. -->",
+    "",
+    "Use only the facts below. If a question is not answered here, say so and offer a consultation. Never quote prices, invent clients, results or statistics, or describe Roadmap, In development or Research items as available.",
+    "",
+    "## Company",
+    "",
+    `- Legal name: ${site.legalName}. Location: ${site.city}, ${site.region}, ${site.country}.`,
+    `- Contact: ${site.email} · ${site.phoneDisplay} · ${site.url}/contact`,
+    `- Mission: ${mission}`,
+    `- Vision: ${vision}`,
+    "- Pricing: quoted per business after a free, no-obligation consultation. Third-party fees (Meta messaging, payment providers, hardware) are separate.",
+    `- Restaurant POS login: ${site.appLoginUrl}. Proplyst: ${platformUrls.proplyst} (operated by GENBRIDGE (Pty) Ltd).`,
+    "",
+    "## Clients (approved for public reference)",
+    "",
+    ...clientStatements().map((s) => `- ${s}`),
+    `- Portfolio counts (each business counted once): ${stats.uniqueNamedBusinesses} named businesses; ${stats.construction} construction businesses; ${stats.cameraMonitoring} with AI camera monitoring; ${stats.inventory} using inventory management.`,
+    "- Do not describe any business as an active paying customer, and do not give details beyond these statements.",
+    "",
+    "## Solutions and availability",
+    "",
+  ];
+  for (const s of solutions) {
+    lines.push(`### ${s.name} — ${productLabel(s.slug)}`, "", s.heroLead, "", `Page: ${url(`/solutions/${s.slug}`)}`, "");
+    for (const g of s.groups) {
+      lines.push(`- ${g.title}: ${g.features.map((f) => `${f.name}${f.status ? ` (${statusMeta[f.status].label})` : ""}`).join("; ")}`);
+    }
+    lines.push(`- Status: ${s.deployment}`, "");
+  }
+  lines.push("## Services", "");
+  for (const s of services) lines.push(`- ${s.name}: ${s.heroLead} (${url(`/services/${s.slug}`)})`);
+  lines.push("");
+  return lines.join("\n");
+};
+
+const perm = (p: string) => (p === "approved" ? "Approved" : p === "pending" ? "Pending" : "Not requested");
+
+export const buildClientRegister = () => {
+  const products = Array.from(new Set(clients.flatMap((c) => c.implementations.map((i) => i.product))));
+  const name = (p: string) => resolveRelated(p)?.name ?? p;
+  const lines = [
+    "# Client and implementation register",
+    "",
+    "<!-- GENERATED by `npm run register` from src/content/clients.ts. Do not edit by hand. -->",
+    "",
+    "Source: owner-provided update, 2026-12-09. Names are published as text only. No logos, screenshots or detailed case studies are published until the matching permission is Approved.",
+    "",
+    "## Register",
+    "",
+    "| Business | Industry | Categories | Relationship | Name | Logo | Screenshots | Case study |",
+    "| --- | --- | --- | --- | --- | --- | --- | --- |",
+    ...clients.map(
+      (c) =>
+        `| ${c.name}${c.named ? "" : " (group, unnamed)"} | ${c.industry} | ${c.categories.map((k) => categoryLabels[k]).join(", ")} | ${c.relationship} | ${perm(c.permissions.name)} | ${perm(c.permissions.logo)} | ${perm(c.permissions.screenshots)} | ${perm(c.permissions.caseStudy)} |`,
+    ),
+    "",
+    "## Client-to-product matrix",
+    "",
+    `| Business | ${products.map(name).join(" | ")} |`,
+    `| --- | ${products.map(() => "---").join(" | ")} |`,
+    ...clients.map(
+      (c) =>
+        `| ${c.name} | ${products
+          .map((p) => {
+            const i = c.implementations.find((x) => x.product === p);
+            return i ? (i.status === "implemented" ? "Implemented" : "In progress") : "";
+          })
+          .join(" | ")} |`,
+    ),
+    "",
+    "## Owner notes and outstanding confirmations",
+    "",
+    ...clients.filter((c) => c.notes).map((c) => `- **${c.name}:** ${c.notes}`),
+    "- Logo permission has not been requested for any client; text names are used.",
+    "- Case-study permission is pending for HMH Group and Bevline; their profiles use capability-level descriptions only.",
+    `- Confirm each named business is content to appear on the public website (${namedClients.length} names).`,
+    "",
+  ];
+  return lines.join("\n");
+};

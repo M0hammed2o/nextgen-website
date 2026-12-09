@@ -1,91 +1,90 @@
-import type { Status } from "./site";
+import type { ClientCategory } from "./clients";
+
+/**
+ * Anonymised projects, proposals and demonstrations for Our Work. NAMED clients live only in
+ * src/content/clients.ts — never add a client name here.
+ * `stage` distinguishes deployed work from proposals, demonstrations and research — never upgrade
+ * a stage without the owner's confirmation. No invented outcomes, testimonials or figures.
+ */
+export type ProjectStage = "deployed" | "development" | "proposal" | "demonstration" | "research";
+
+export const stageMeta: Record<ProjectStage, { label: string; description: string }> = {
+  deployed: { label: "Deployed", description: "Built and in use by the client." },
+  development: { label: "In development", description: "Being built; not yet in use." },
+  proposal: { label: "Proposal", description: "A solution design prepared for a prospective client. Not built or deployed." },
+  demonstration: { label: "Demonstration", description: "A working demonstration or visualisation, not a production deployment." },
+  research: { label: "Research", description: "Research and development." },
+};
 
 export interface Project {
   id: string;
-  /** Public client or project name. Use a neutral description when a name is not approved. */
+  /** Public client name only when approved; otherwise a neutral description */
   name: string;
   nameIsClient: boolean;
-  industry: "Hospitality" | "Fitness" | "Construction" | "Retail & inventory" | "Workforce" | "Security";
+  industry: string;
+  categories: (ClientCategory | "hospitality")[];
   challenge: string;
   solution: string;
   capabilities: string[];
-  status: Status;
+  /** How the system works day to day */
+  workflow: string;
+  stage: ProjectStage;
   /** Only verified outcomes. Leave undefined until confirmed. */
   outcome?: string;
   solutionSlug?: string;
-  /** Logo under /public/clients — only with written approval */
-  logo?: string;
 }
 
 export const projects: Project[] = [
   {
     id: "restaurant",
-    name: "Restaurant & café deployment",
+    name: "Restaurant WhatsApp ordering and POS",
     nameIsClient: false,
     industry: "Hospitality",
-    challenge: "Orders arriving on WhatsApp were taken by hand, re-typed and hard to track.",
-    solution:
-      "An AI-assisted WhatsApp ordering assistant connected to a point-of-sale system, online payment links and an analytics dashboard.",
-    capabilities: ["WhatsApp Business API", "AI ordering", "Payment links", "POS", "Receipts", "Analytics"],
-    status: "live",
+    categories: ["hospitality"],
+    challenge: "Orders arriving on WhatsApp were taken by hand, re-typed into the till and hard to track or reconcile.",
+    solution: "An AI-assisted WhatsApp ordering assistant connected to point of sale, online payment links, kitchen tickets and a management dashboard.",
+    capabilities: ["WhatsApp Business Platform", "AI ordering", "Payment links", "POS", "Kitchen tickets", "Analytics"],
+    workflow: "Customer messages the restaurant's number → order built from the menu → payment link → order prints in the kitchen and appears on the dashboard.",
+    stage: "deployed",
+    solutionSlug: "whatsapp-ordering",
+  },
+  {
+    id: "event-pos",
+    name: "Event vendor point of sale",
+    nameIsClient: false,
+    industry: "Hospitality",
+    categories: ["hospitality"],
+    challenge: "Temporary food and retail vendors at events need fast, reliable checkout and stock control without permanent infrastructure.",
+    solution: "A configuration of the NextGen POS for multi-vendor events, with tablet tills, payment links and per-vendor reporting.",
+    capabilities: ["Tablet POS", "Payment links", "Per-vendor reporting"],
+    workflow: "Each vendor runs a till on a tablet → sales and payments are recorded per vendor → organisers see consolidated reporting.",
+    stage: "development",
     solutionSlug: "restaurant-pos",
   },
   {
-    id: "muscle-factory",
-    name: "Muscle Factory",
-    nameIsClient: true,
-    industry: "Fitness",
-    challenge: "Member check-ins and follow-ups were manual and time-consuming for front-desk staff.",
-    solution:
-      "A gym management system with member registration, fingerprint check-in, membership tracking and automated email communication.",
-    capabilities: ["Fingerprint check-in", "Membership tracking", "Automated email", "Reporting"],
-    status: "live",
-    solutionSlug: "gym-management",
-  },
-  {
-    id: "midlands",
-    name: "Midlands Builders Supply",
-    nameIsClient: true,
-    industry: "Retail & inventory",
-    challenge: "Price checks, product lookups and stock processes were slow and manual.",
-    solution:
-      "A barcode-based stock management and retail support system with instant price checking, product lookup and workflow automation.",
-    capabilities: ["Barcode scanning", "Product database", "Price lookup", "Workflow automation"],
-    status: "live",
-    solutionSlug: "inventory-management",
-  },
-  {
-    id: "mnj",
-    name: "MNJ Systems",
-    nameIsClient: true,
-    industry: "Workforce",
-    challenge: "Paper-based attendance made payroll slow and error-prone.",
-    solution: "Digital attendance tracking with shift records and payroll-ready data exports.",
-    capabilities: ["Digital attendance", "Shift tracking", "Payroll export", "Admin dashboard"],
-    status: "live",
-    solutionSlug: "workforce-payroll",
-  },
-  {
-    id: "hmh",
-    name: "Mirai Construction & HMH Group",
-    nameIsClient: true,
-    industry: "Construction",
-    challenge: "Procurement, labour, milestones and site losses were managed across disconnected processes.",
-    solution:
-      "A construction management platform with AI-assisted procurement, milestone tracking, face-recognition attendance for payroll and theft detection.",
-    capabilities: ["AI procurement", "Milestone tracking", "Face recognition", "Loss detection"],
-    status: "live",
-    solutionSlug: "construction",
-  },
-  {
-    id: "vision",
-    name: "AI camera & vision monitoring",
+    id: "smart-metering",
+    name: "Smart water metering for a residential development",
     nameIsClient: false,
-    industry: "Security",
-    challenge: "Security teams need faster, more reliable alerts across many camera feeds.",
-    solution: "Multi-camera computer-vision monitoring that detects activity and raises alerts.",
-    capabilities: ["Computer vision", "Object detection", "Alerting"],
-    status: "development",
-    solutionSlug: "ai-vision-security",
+    industry: "Property",
+    categories: ["property"],
+    challenge: "Unit water consumption was read manually, and communal or unaccounted-for usage was invisible.",
+    solution: "A proposed design connecting unit and main water meters to a property dashboard for consumption, billing and residual-usage estimates.",
+    capabilities: ["Connected meters", "Consumption dashboards", "Residual estimate"],
+    workflow: "Meters report readings → dashboard compares main and unit consumption → administrators investigate unusual residual usage.",
+    stage: "proposal",
+    solutionSlug: "smart-utility-metering",
+  },
+  {
+    id: "cemetery",
+    name: "Memorial park administration",
+    nameIsClient: false,
+    industry: "Property",
+    categories: ["property"],
+    challenge: "Plot records, reservations and family communication were managed on paper.",
+    solution: "A proposed digital cemetery administration system with plot mapping, reservations, burial scheduling and respectful family communication.",
+    capabilities: ["Plot mapping", "Reservations", "Burial scheduling", "Family communication"],
+    workflow: "Administrator views the plot map → reserves or allocates a plot → documents and receipts are generated → families receive updates.",
+    stage: "proposal",
+    solutionSlug: "cemetery-management",
   },
 ];

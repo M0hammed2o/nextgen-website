@@ -7,7 +7,9 @@ import { SolutionBadge, StatusLegend } from "@/components/site/StatusBadge";
 import { SolutionIcon } from "@/components/site/SolutionIcon";
 import { Reveal } from "@/components/site/Reveal";
 import { CtaBand } from "@/components/site/CtaBand";
-import { groupedSolutions } from "@/content/navigation";
+import { groupedSolutions, orderedServices } from "@/content/navigation";
+import { getSolution } from "@/content/solutions";
+import { industries } from "@/content/company";
 import { pageMeta } from "@/content/meta";
 
 const Solutions = () => (
@@ -16,7 +18,7 @@ const Solutions = () => (
     <PageHeader
       eyebrow="Solutions"
       title="Platforms for the industries we know."
-      lead="Each platform began as a system built for a real business. Features are labelled with their honest status, so you know exactly what's live today."
+      lead="Software for hospitality, retail, property, construction, industrial operations, fleet, workforce and security. Every capability is labelled Live, In testing, In development, Roadmap or Research, so you know exactly what is available today."
     />
 
     <section className="section pt-14 md:pt-16">
@@ -28,7 +30,7 @@ const Solutions = () => (
             </h2>
             <ul className="divide-y divide-border border-y border-border">
               {g.items.map((s) => {
-                const features = s.groups.flatMap((gr) => gr.features);
+                const features = (getSolution(s.slug)?.groups ?? []).flatMap((gr) => gr.features);
                 const live = features.filter((f) => f.status === "live").length;
                 const testing = features.filter((f) => f.status === "testing").length;
                 return (
@@ -76,6 +78,31 @@ const Solutions = () => (
         </div>
       </div>
     </section>
+    <section id="industries" aria-labelledby="industries-title" className="section scroll-mt-20 border-t border-border bg-card">
+      <div className="container-site">
+        <h2 id="industries-title" className="text-3xl md:text-[2.25rem]">Industries we serve</h2>
+        <ul className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+          {industries.map((ind) => (
+            <li key={ind.id} className="rounded-xl border border-border bg-background p-6">
+              <h3 className="text-lg">{ind.title}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{ind.problem}</p>
+              <p className="mt-2 text-sm leading-relaxed text-foreground">{ind.approach}</p>
+            </li>
+          ))}
+        </ul>
+        <h2 className="mt-20 text-2xl">Need something tailored?</h2>
+        <ul className="mt-6 flex flex-wrap gap-2">
+          {orderedServices.map((s) => (
+            <li key={s.slug}>
+              <Link to={`/services/${s.slug}`} className="inline-flex min-h-[40px] items-center rounded-full border border-border bg-background px-4 text-sm font-medium hover:border-foreground/30">
+                {s.shortName}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
     <CtaBand />
   </Layout>
 );

@@ -180,6 +180,20 @@
     }
   }
 
+  .eco-pulse {
+    animation: eco-pulse 2.4s ease-in-out infinite;
+  }
+  @keyframes eco-pulse {
+    0% { transform: translate(-50%, 0); opacity: 0; }
+    20% { opacity: 1; }
+    80% { opacity: 1; }
+    100% { transform: translate(-50%, 1.6rem); opacity: 0; }
+  }
+
+  .flow-in {
+    animation: reveal 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+
   .reveal-on-scroll {
     opacity: 0;
     transform: translateY(14px);
@@ -197,7 +211,9 @@
       opacity: 1;
       transform: none;
     }
-    .reveal {
+    .reveal,
+    .flow-in,
+    .eco-pulse {
       animation: none;
     }
     *,

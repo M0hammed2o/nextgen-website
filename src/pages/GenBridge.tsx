@@ -8,6 +8,7 @@ import { PageHeader } from "@/components/site/PageHeader";
 import { StatusBadge } from "@/components/site/StatusBadge";
 import { pageMeta } from "@/content/meta";
 import { genbridge, genbridgePlatforms } from "@/content/genbridge";
+import { platformUrls } from "@/content/site";
 
 const GenBridge = () => (
   <Layout>
@@ -20,6 +21,13 @@ const GenBridge = () => (
       <Button asChild size="lg" variant="dark">
         <a href={genbridge.url} target="_blank" rel="noopener noreferrer">
           Visit genbridge.co.za <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+          <span className="sr-only">(opens in a new tab)</span>
+        </a>
+      </Button>
+      <Button asChild size="lg" variant="outline">
+        <a href={platformUrls.proplyst} target="_blank" rel="noopener noreferrer">
+          Visit Proplyst <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+          <span className="sr-only">(opens in a new tab)</span>
         </a>
       </Button>
     </PageHeader>
@@ -60,6 +68,7 @@ const GenBridge = () => (
                 className="link-ink mt-6 inline-flex items-center gap-1"
               >
                 Visit {new URL(p.url).hostname.replace(/^www\./, "")} <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                <span className="sr-only">(opens in a new tab)</span>
               </a>
             </div>
             <figure className="overflow-hidden rounded-xl border border-border bg-card shadow-[0_24px_60px_-30px_rgba(32,36,38,0.45)]">

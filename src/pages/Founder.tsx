@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Seo } from "@/components/site/Seo";
 import { pageMeta } from "@/content/meta";
 import { LogoMark } from "@/components/brand/Logo";
-import { StatusBadge } from "@/components/site/StatusBadge";
+import { StageBadge } from "@/components/site/StatusBadge";
 import { caseStudies, founderIntro, skillGroups } from "@/content/founder";
 import { projects } from "@/content/projects";
 import { site } from "@/content/site";
@@ -169,11 +169,11 @@ const Founder = () => {
               private.
             </p>
             <ul className="mt-8 divide-y divide-border border-y border-border">
-              {projects.map((p) => (
+              {projects.filter((p) => p.stage !== "proposal").map((p) => (
                 <li key={p.id} className="grid gap-2 py-5 md:grid-cols-[220px_1fr_auto] md:items-center md:gap-6">
                   <span className="font-medium">{p.name}</span>
                   <span className="text-sm text-muted-foreground">{p.solution}</span>
-                  <StatusBadge status={p.status} />
+                  <StageBadge stage={p.stage} />
                 </li>
               ))}
             </ul>

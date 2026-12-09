@@ -5,11 +5,12 @@
  * Do not describe these platforms as NextGen Intelligence products.
  */
 import type { Status } from "./site";
+import { platformUrls } from "./site";
 
 export const genbridge = {
   name: "GenBridge",
   legalName: "GENBRIDGE (Pty) Ltd",
-  url: "https://genbridge.co.za",
+  url: platformUrls.genbridge,
   /** Relationship statement — keep factual. Update only once the legal relationship is confirmed in writing. */
   relationship:
     "GenBridge is a separate South African technology company. Our founder, Mohammed Moosa, is also involved in building GenBridge's platforms.",
@@ -34,8 +35,8 @@ export const genbridgePlatforms: GenbridgePlatform[] = [
     tagline: "Property intelligence simplified.",
     description:
       "A property-management platform for landlords, portfolios and property-management teams — properties, units, tenants, leases, payments and maintenance in one governed system.",
-    highlights: ["Properties and units", "Tenants and leases", "Payments", "Maintenance", "Web, Android and iOS"],
-    url: "https://proplyst.co.za",
+    highlights: ["Properties and units", "Tenants and leases", "Payments", "Maintenance", "Mobile-friendly access"],
+    url: platformUrls.proplyst,
     screenshot: { src: "/screens/genbridge-proplyst.webp", alt: "Proplyst page on the GenBridge website" },
   },
   {
@@ -45,7 +46,7 @@ export const genbridgePlatforms: GenbridgePlatform[] = [
     description:
       "An operational governance layer around a company's fleet: gate movements, driver verification, inspections, cargo, fuel and approvals become recorded events with evidence attached and a sealed audit trail.",
     highlights: ["Gate-out and gate-in", "Driver verification", "Inspections with evidence", "Fuel approvals", "Audit trail"],
-    url: "https://genbridge.co.za/platforms/fleet-governance",
+    url: platformUrls.genbridgeFleet,
     screenshot: { src: "/screens/genbridge-fleet.webp", alt: "GenBridge Fleet Governance page on the GenBridge website" },
   },
   {
@@ -55,7 +56,7 @@ export const genbridgePlatforms: GenbridgePlatform[] = [
     description:
       "A construction operating platform for civil and mechanical environments. Its first module — traceable estimating and BOQ costing — is being tested by estimators against their existing spreadsheet process.",
     highlights: ["Estimating and BOQ costing", "Tender revisions", "“How calculated?” trace", "Excel export"],
-    url: "https://genbridge.co.za/platforms/construction",
+    url: platformUrls.genbridgeConstruction,
     verifiedStatus: { status: "testing", label: "Estimating module in testing" },
     screenshot: { src: "/screens/genbridge-construction.webp", alt: "GenBridge Construction page on the GenBridge website" },
   },

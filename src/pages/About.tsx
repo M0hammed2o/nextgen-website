@@ -6,31 +6,16 @@ import { pageMeta } from "@/content/meta";
 import { PageHeader, SectionHeading } from "@/components/site/PageHeader";
 import { CtaBand } from "@/components/site/CtaBand";
 import { site } from "@/content/site";
-
-const steps = [
-  {
-    title: "Discovery",
-    body: "We start by understanding your business, operations and pain points. No sales pitch — a real conversation about what you need and whether we're the right fit.",
-  },
-  {
-    title: "Build",
-    body: "We design and develop the system, showing progress throughout so you can give feedback while it takes shape.",
-  },
-  {
-    title: "Deploy",
-    body: "We put it into production, handle the setup and make sure it works in your real environment before handing over.",
-  },
-  {
-    title: "Improve",
-    body: "After launch we support, maintain and improve the system. As your business grows, your tools grow with it.",
-  },
-];
+import { methodology, mission, vision } from "@/content/company";
+import { StepList } from "@/components/site/Blocks";
 
 const values = [
-  { title: "Practical technology", body: "Automation that removes real work — not features for their own sake." },
-  { title: "Affordability", body: "Sophisticated software priced so independent businesses can use it." },
-  { title: "Honesty", body: "We label what's live, what's in testing and what's still being built." },
-  { title: "Long-term thinking", body: "Architecture designed to scale from one site to many." },
+  { title: "Engineering philosophy", body: "Simple, well-tested systems with clear data ownership and tenant isolation — built to be maintained for years, not demos." },
+  { title: "Practical outcomes", body: "We measure success by less administration, clearer information and better decisions — not by the number of features." },
+  { title: "Responsible AI", body: "AI works within defined permissions, with human review for financial, engineering, security and operational decisions." },
+  { title: "Honest status", body: "Every capability is labelled Live, In testing, In development, Roadmap or Research. We'd rather under-promise." },
+  { title: "Client relationships", body: "We stay involved after go-live and grow systems with the business, rather than handing over and disappearing." },
+  { title: "Long-term innovation", body: "We invest in computer vision, edge AI and autonomous systems — and keep that research clearly separate from what we sell." },
 ];
 
 const About = () => (
@@ -38,9 +23,22 @@ const About = () => (
     <Seo {...pageMeta["/about"]} />
     <PageHeader
       eyebrow="About"
-      title="A software company built around real businesses."
-      lead={`NextGen Intelligence is a ${site.city}-based software engineering company. We build business software, automation and AI-assisted systems for restaurants, gyms, property managers, contractors, retailers and growing businesses across South Africa.`}
+      title="A South African technology company built around real operations."
+      lead={`NextGen Intelligence is a ${site.city}-based technology company combining software engineering, artificial intelligence and practical business transformation. We work with organisations to understand how they operate, remove unnecessary administration and cost, and build technology that improves visibility, accountability and decision-making.`}
     />
+
+    <section className="border-b border-border bg-card">
+      <div className="container-site grid gap-6 py-14 md:grid-cols-2 md:py-16">
+        <div className="rounded-2xl border border-border bg-background p-7 md:p-9">
+          <p className="eyebrow mb-3">Mission</p>
+          <p className="text-xl leading-snug text-foreground md:text-2xl">{mission}</p>
+        </div>
+        <div className="rounded-2xl border border-border bg-background p-7 md:p-9">
+          <p className="eyebrow mb-3">Vision</p>
+          <p className="text-xl leading-snug text-foreground md:text-2xl">{vision}</p>
+        </div>
+      </div>
+    </section>
 
     <section className="section">
       <div className="container-site grid gap-14 lg:grid-cols-2">
@@ -48,8 +46,8 @@ const About = () => (
           <SectionHeading eyebrow="Why we started" title="Good software shouldn't be out of reach." />
           <div className="mt-6 space-y-4 text-[17px] leading-relaxed text-muted-foreground">
             <p>
-              Too many businesses still run on paper registers, spreadsheets and orders re-typed from WhatsApp. The
-              software that could help is often built for large enterprises — expensive, complex and slow to adapt.
+              Too many organisations still run critical processes on paper, spreadsheets and messages re-typed from WhatsApp. The
+              software that could help is often generic, expensive or slow to adapt to how the business actually works.
             </p>
             <p>
               NextGen was founded to close that gap: to build practical systems that automate repetitive work, give
@@ -58,7 +56,7 @@ const About = () => (
             <p>
               Most of our products began as custom builds for a single client. When the same problem appeared in other
               businesses, we turned those systems into platforms — which is how our portfolio has grown across
-              hospitality, fitness, property, fleet, construction and retail.
+              hospitality, fitness, retail, workforce and construction — with industrial AI, security and property technology following.
             </p>
           </div>
         </div>
@@ -78,16 +76,14 @@ const About = () => (
 
     <section id="approach" className="dark-surface section scroll-mt-16">
       <div className="container-site">
-        <SectionHeading eyebrow="Our approach" title="From first conversation to long-term support." />
-        <ol className="mt-12 grid gap-px overflow-hidden rounded-xl bg-white/10 md:grid-cols-2 lg:grid-cols-4">
-          {steps.map((s, i) => (
-            <li key={s.title} className="bg-charcoal p-7">
-              <span className="font-mono text-xs text-primary">Step 0{i + 1}</span>
-              <h3 className="mt-4 text-lg">{s.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-neutral">{s.body}</p>
-            </li>
-          ))}
-        </ol>
+        <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+          <SectionHeading
+            eyebrow="Our approach"
+            title="From first conversation to long-term support."
+            lead="The same seven steps apply whether the answer is a small automation or a full platform. The first consultation is free."
+          />
+          <StepList steps={methodology} dark />
+        </div>
       </div>
     </section>
 
@@ -96,14 +92,14 @@ const About = () => (
         <div>
           <SectionHeading
             eyebrow="Where we're going"
-            title="Growing a portfolio of platforms."
-            lead="We're expanding our SaaS products industry by industry, deepening integrations such as delivery platforms and accounting, and investing in longer-term research. Our ambition is to build from South Africa for markets beyond it."
+            title="Building for the long term."
+            lead="We're expanding our platforms industry by industry, deepening integrations, and investing in industrial AI, computer vision and autonomous systems. Our ambition is to build from South Africa for markets beyond it."
           />
           <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2">
             <Link to="/solutions" className="link-ink inline-flex items-center gap-1">
               Our solutions <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
-            <Link to="/solutions/drone-systems" className="link-ink inline-flex items-center gap-1">
+            <Link to="/research" className="link-ink inline-flex items-center gap-1">
               Research &amp; innovation <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </div>

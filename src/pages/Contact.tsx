@@ -5,11 +5,11 @@ import Layout from "@/components/Layout";
 import { Button } from "@/components/ui/button";
 import { Seo } from "@/components/site/Seo";
 import { pageMeta } from "@/content/meta";
-import { contactSchema, contactTopics, type ContactTopic } from "@/lib/contact-schema";
+import { contactIndustries, contactSchema, contactTopics, preferredContactOptions, type ContactTopic } from "@/lib/contact-schema";
 import { site } from "@/content/site";
 import { cn } from "@/lib/utils";
 
-type Fields = { name: string; email: string; phone: string; company: string; topic: ContactTopic | ""; message: string };
+type Fields = { name: string; email: string; phone: string; company: string; topic: ContactTopic | ""; industry: string; preferredContact: string; message: string };
 type Errors = Partial<Record<keyof Fields | "form", string>>;
 type State = "idle" | "submitting" | "success" | "error";
 
@@ -36,6 +36,8 @@ const Contact = () => {
     phone: "",
     company: "",
     topic: isTopic(initialTopic) ? initialTopic : "",
+    industry: "",
+    preferredContact: "",
     message: wantsPricing ? "I'd like pricing information for " : "",
   });
   const [honeypot, setHoneypot] = useState("");
@@ -279,13 +281,56 @@ const Contact = () => {
                     <option value="" disabled>
                       Choose a topic
                     </option>
-                    {contactTopics.map((t) => (
-                      <option key={t.value} value={t.value}>
-                        {t.label}
-                      </option>
+                    {Array.from(new Set(contactTopics.map((t) => t.group))).map((g) => (
+                      <optgroup key={g} label={g}>
+                        {contactTopics
+                          .filter((t) => t.group === g)
+                          .map((t) => (
+                            <option key={t.value} value={t.value}>
+                              {t.label}
+                            </option>
+                          ))}
+                      </optgroup>
                     ))}
                   </select>
                 </Field>
+
+                <div className="grid gap-5 sm:grid-cols-2">
+                  <Field id="industry" label="Industry" error={errors.industry} optional>
+                    <select
+                      id="contact-industry"
+                      name="industry"
+                      value={fields.industry}
+                      onChange={(e) => update("industry", e.target.value)}
+                      {...aria("industry", errors.industry)}
+                      className={cn(inputClass(errors.industry), "appearance-none pr-10")}
+                    >
+                      <option value="">Select (optional)</option>
+                      {contactIndustries.map((i) => (
+                        <option key={i} value={i}>
+                          {i}
+                        </option>
+                      ))}
+                    </select>
+                  </Field>
+                  <Field id="preferredContact" label="Preferred contact method" error={errors.preferredContact} optional>
+                    <select
+                      id="contact-preferredContact"
+                      name="preferredContact"
+                      value={fields.preferredContact}
+                      onChange={(e) => update("preferredContact", e.target.value)}
+                      {...aria("preferredContact", errors.preferredContact)}
+                      className={cn(inputClass(errors.preferredContact), "appearance-none pr-10")}
+                    >
+                      <option value="">No preference</option>
+                      {preferredContactOptions.map((o) => (
+                        <option key={o} value={o}>
+                          {o === "email" ? "Email" : "Phone"}
+                        </option>
+                      ))}
+                    </select>
+                  </Field>
+                </div>
 
                 <Field id="message" label="Message" error={errors.message} required>
                   <textarea

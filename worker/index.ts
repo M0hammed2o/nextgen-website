@@ -1,13 +1,7 @@
 import { handleContact, type Env } from "./contact";
+import { redirects } from "../src/content/redirects";
 
-/** Legacy URLs from the previous site → permanent redirects. */
-export const redirects: Record<string, string> = {
-  "/industries": "/solutions",
-  "/innovation": "/solutions/drone-systems",
-  "/how-it-works": "/about#approach",
-  "/solutions/property-management": "/solutions/proplyst",
-  "/solutions/fleet-management": "/solutions/fleet-governance",
-};
+export { redirects };
 
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
