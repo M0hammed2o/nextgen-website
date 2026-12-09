@@ -46,10 +46,19 @@ export const SolutionBadge = ({
   solution,
   className,
 }: {
-  solution: { productStatus?: Status; platformOf?: { name: string } };
+  solution: { productStatus?: Status; platformOf?: { name: string }; stageLabel?: string };
   className?: string;
 }) =>
-  solution.platformOf ? (
+  solution.stageLabel ? (
+    <span
+      className={cn(
+        "inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-medium text-[#4A524F] ring-1 ring-inset ring-[#59625F]/30",
+        className,
+      )}
+    >
+      {solution.stageLabel}
+    </span>
+  ) : solution.platformOf ? (
     <PartnerBadge name={solution.platformOf.name} className={className} />
   ) : (
     <StatusBadge status={solution.productStatus} className={className} />

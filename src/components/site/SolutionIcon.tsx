@@ -1,4 +1,4 @@
-import { Boxes, Building2, Code2, Dumbbell, HardHat, MessageCircle, Truck, Users, UtensilsCrossed, type LucideProps } from "lucide-react";
+import { Boxes, Building2, Cctv, Code2, Dumbbell, HardHat, MessageCircle, Radar, Truck, Users, UtensilsCrossed, type LucideProps } from "lucide-react";
 import type { SolutionIcon as IconName } from "@/content/solutions";
 
 const map = {
@@ -11,6 +11,8 @@ const map = {
   boxes: Boxes,
   users: Users,
   code: Code2,
+  cctv: Cctv,
+  radar: Radar,
 } satisfies Record<IconName, unknown>;
 
 export const SolutionIcon = ({ name, ...props }: { name: IconName } & LucideProps) => {

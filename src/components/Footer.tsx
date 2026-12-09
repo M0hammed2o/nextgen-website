@@ -7,7 +7,6 @@ const company = [
   { label: "About", to: "/about" },
   { label: "Our Work", to: "/our-work" },
   { label: "GenBridge", to: "/genbridge" },
-  { label: "Research & Innovation", to: "/innovation" },
   { label: "Pricing approach", to: "/pricing" },
   { label: "Contact", to: "/contact" },
 ];

@@ -167,6 +167,11 @@ describe("worker routing", () => {
     expect(res.headers.get("location")).toBe(`${ORIGIN}/solutions/proplyst`);
   });
 
+  it("redirects /innovation to the drone systems page", async () => {
+    const res = await worker.fetch(new Request(`${ORIGIN}/innovation`), baseEnv());
+    expect(res.headers.get("location")).toBe(`${ORIGIN}/solutions/drone-systems`);
+  });
+
   it("301-redirects legacy URLs", async () => {
     const res = await worker.fetch(new Request(`${ORIGIN}/industries`), baseEnv());
     expect(res.status).toBe(301);

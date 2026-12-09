@@ -25,7 +25,7 @@ export interface FeatureGroup {
   features: Feature[];
 }
 
-export type SolutionIcon = "utensils" | "message" | "dumbbell" | "building" | "truck" | "hardhat" | "boxes" | "users" | "code";
+export type SolutionIcon = "utensils" | "message" | "dumbbell" | "building" | "truck" | "hardhat" | "boxes" | "users" | "code" | "cctv" | "radar";
 
 export interface Screenshot {
   src: string;
@@ -49,7 +49,9 @@ export interface Solution {
   heroTitle: string;
   heroLead: string;
   productStatus?: Status;
-  verification: "source" | "reported" | "partner";
+  verification: "source" | "reported" | "partner" | "research";
+  /** For research initiatives that are not products — shown instead of a status (e.g. "Research & development") */
+  stageLabel?: string;
   /** Set for platforms owned by another company — shown as "A GenBridge platform" */
   platformOf?: { name: string; legalName: string; url: string; productUrl?: string };
   /** Short proof points shown under the hero (only verifiable facts) */
@@ -622,6 +624,91 @@ export const solutions: Solution[] = [
     seoTitle: "Custom Software Development in Durban — NextGen Intelligence",
     seoDescription:
       "Custom software development in Durban: business automation, dashboards, integrations, multi-tenant SaaS and AI-assisted workflows for South African businesses.",
+  },
+  {
+    slug: "ai-vision-security",
+    name: "AI Vision Security Monitoring",
+    shortName: "AI Camera Security",
+    icon: "cctv",
+    tagline: "Many camera feeds, one platform, and AI that alerts when someone enters a property.",
+    benefit: "Faster, more reliable intrusion alerts for security teams.",
+    heroTitle: "AI that watches every camera, so your team doesn't have to.",
+    heroLead:
+      "We're building an AI camera monitoring platform with South African security companies. Multiple camera feeds come into one system, computer vision detects people entering protected areas, and alerts reach the people who respond — designed to be leased by security providers to their clients.",
+    productStatus: "development",
+    verification: "reported",
+    audience: ["Security companies", "Armed response providers", "Business premises", "Estates and sites"],
+    problems: [
+      "Control rooms can't watch dozens of camera feeds at once.",
+      "Motion alarms trigger on wind, animals and headlights — so real alerts get ignored.",
+      "Footage is only reviewed after an incident, when it's too late.",
+    ],
+    groups: [
+      {
+        id: "monitoring",
+        title: "Monitoring and detection",
+        intro: "The core of the platform, currently in development with security-company partners.",
+        features: [
+          { name: "Multiple camera feeds in one platform", status: "development" },
+          { name: "AI person and intruder detection", status: "development" },
+          { name: "Real-time intrusion alerts", status: "development" },
+          { name: "Protected zones per site", status: "development" },
+        ],
+      },
+      {
+        id: "operations",
+        title: "For security operations",
+        features: [
+          { name: "Alert snapshots and event history", status: "roadmap" },
+          { name: "Control-room dashboard across client sites", status: "roadmap" },
+          { name: "Leasing model for security providers", status: "roadmap" },
+        ],
+      },
+    ],
+    screenshots: [],
+    seoTitle: "AI Camera Security Monitoring for Security Companies — South Africa",
+    seoDescription:
+      "AI camera monitoring in development with South African security companies: multiple feeds in one platform, AI intruder detection and real-time alerts. Built by NextGen Intelligence.",
+  },
+  {
+    slug: "drone-systems",
+    name: "Autonomous Drone Systems",
+    shortName: "Drone Systems",
+    icon: "radar",
+    tagline: "Research into AI-assisted drone delivery, aerial monitoring and fleet coordination.",
+    benefit: "Long-term research — not a commercial service today.",
+    heroTitle: "Beyond software. Building what's next.",
+    heroLead:
+      "Alongside our business software, NextGen is researching autonomous drone systems for delivery and aerial security monitoring. This is a long-term research and development initiative — not a product or service we offer today.",
+    stageLabel: "Research & development",
+    verification: "research",
+    audience: ["Logistics and delivery", "Security providers", "Aviation partners", "Research partners"],
+    problems: [
+      "Last-mile delivery is slow and expensive for small, urgent orders.",
+      "Large properties are hard to patrol on foot or by vehicle.",
+      "Autonomous aircraft need planning and coordination software before they can scale safely.",
+    ],
+    groups: [
+      {
+        id: "research",
+        title: "Areas of research",
+        intro:
+          "We're starting where a software company should: with simulation, technical development and controlled demonstrations of the planning, coordination and integration software autonomous systems need.",
+        features: [
+          { name: "Autonomous drone delivery" },
+          { name: "AI-assisted mission and route planning" },
+          { name: "Multi-drone fleet coordination" },
+          { name: "Logistics optimisation and business-system integration" },
+          { name: "Aerial security monitoring, extending our computer-vision work" },
+          { name: "Simulation-first testing" },
+        ],
+        note: "Real-world flight operations require the appropriate aviation approvals and qualified operating partners, and we will only operate within those requirements. We do not currently offer commercial drone delivery or monitoring, and we have not announced pricing or launch dates.",
+      },
+    ],
+    screenshots: [],
+    seoTitle: "Autonomous Drone Systems Research — NextGen Intelligence",
+    seoDescription:
+      "NextGen Intelligence's long-term research into autonomous drone systems: AI mission planning, fleet coordination, delivery and aerial monitoring. Research only — not a commercial service.",
   },
 ];
 

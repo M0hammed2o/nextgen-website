@@ -103,7 +103,7 @@ const About = () => (
             <Link to="/solutions" className="link-ink inline-flex items-center gap-1">
               Our solutions <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
-            <Link to="/innovation" className="link-ink inline-flex items-center gap-1">
+            <Link to="/solutions/drone-systems" className="link-ink inline-flex items-center gap-1">
               Research &amp; innovation <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </div>

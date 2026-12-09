@@ -6,7 +6,6 @@ const Solutions = lazy(() => import("./pages/Solutions"));
 const SolutionDetail = lazy(() => import("./pages/SolutionDetail"));
 const OurWork = lazy(() => import("./pages/OurWork"));
 const About = lazy(() => import("./pages/About"));
-const Innovation = lazy(() => import("./pages/Innovation"));
 const Founder = lazy(() => import("./pages/Founder"));
 const GenBridge = lazy(() => import("./pages/GenBridge"));
 const Pricing = lazy(() => import("./pages/Pricing"));
@@ -29,7 +28,6 @@ export const AppRoutes = () => (
       <Route path="/solutions/:slug" element={<SolutionDetail />} />
       <Route path="/our-work" element={<OurWork />} />
       <Route path="/about" element={<About />} />
-      <Route path="/innovation" element={<Innovation />} />
       <Route path="/founder" element={<Founder />} />
       <Route path="/genbridge" element={<GenBridge />} />
       <Route path="/pricing" element={<Pricing />} />
@@ -41,6 +39,7 @@ export const AppRoutes = () => (
       <Route path="/payment/cancelled" element={<PaymentCancelled />} />
       {/* Legacy URLs (also 301-redirected by the Worker in production) */}
       <Route path="/industries" element={<Navigate to="/solutions" replace />} />
+      <Route path="/innovation" element={<Navigate to="/solutions/drone-systems" replace />} />
       <Route path="/how-it-works" element={<Navigate to="/about#approach" replace />} />
       <Route path="/solutions/property-management" element={<Navigate to="/solutions/proplyst" replace />} />
       <Route path="/solutions/fleet-management" element={<Navigate to="/solutions/fleet-governance" replace />} />

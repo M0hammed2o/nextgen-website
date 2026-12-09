@@ -20,6 +20,10 @@ const SolutionDetail = () => {
   const others = [1, 2, 3].map((n) => orderedSolutions[(idx + n) % orderedSolutions.length]);
   const hasStatuses = solution.groups.some((g) => g.features.some((f) => f.status));
   const partner = solution.platformOf;
+  // Research initiatives and products still in development get "register interest" CTAs and no pricing.
+  const preRelease = Boolean(solution.stageLabel) || solution.productStatus === "development";
+  const primaryCta = solution.stageLabel ? "Talk to us about partnering" : preRelease ? "Register interest" : "Book a demo";
+  const ctaTopic = solution.stageLabel ? "partnership" : solution.slug;
   const showToc = solution.groups.length > 3;
 
   return (
@@ -50,8 +54,8 @@ const SolutionDetail = () => {
             <p className="lead mt-6 max-w-xl">{solution.heroLead}</p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Button asChild size="lg">
-                <Link to={`/contact?topic=${solution.slug}`}>
-                  Book a demo <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                <Link to={`/contact?topic=${ctaTopic}`}>
+                  {primaryCta} <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
               </Button>
               {partner?.productUrl ? (
@@ -61,7 +65,7 @@ const SolutionDetail = () => {
                     <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                   </a>
                 </Button>
-              ) : (
+              ) : preRelease ? null : (
                 <Button asChild size="lg" variant="outline">
                   <Link to={`/contact?topic=${solution.slug}&type=pricing`}>Request pricing</Link>
                 </Button>
@@ -202,13 +206,16 @@ const SolutionDetail = () => {
               <h2 className="mb-4 text-sm font-semibold">Status labels</h2>
               <StatusLegend />
               <p className="mt-5 border-t border-border pt-4 text-sm text-muted-foreground">
-                {solution.verification === "source"
+                {solution.verification === "research"
+                  ? "This is a research initiative, not a commercial product."
+                  : solution.verification === "source"
                   ? "Feature statuses on this page were checked against the product's source code and automated test suite."
                   : "Feature statuses on this page reflect systems deployed for our clients."}
               </p>
             </div>
             )}
 
+            {!preRelease && (
             <div className="rounded-xl border border-border p-6 md:p-8">
               <h2 className="text-xl">Pricing</h2>
               <p className="mt-3 max-w-2xl leading-relaxed text-muted-foreground">
@@ -219,6 +226,7 @@ const SolutionDetail = () => {
                 Request pricing <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
             </div>
+            )}
           </div>
         </div>
       </section>
@@ -240,7 +248,15 @@ const SolutionDetail = () => {
         </div>
       </section>
 
-      <CtaBand topic={solution.slug} />
+      {solution.stageLabel ? (
+        <CtaBand
+          title="Interested in partnering on research?"
+          lead="We welcome conversations with aviation, logistics, security and academic partners."
+          topic="partnership"
+        />
+      ) : (
+        <CtaBand topic={solution.slug} />
+      )}
     </Layout>
   );
 };

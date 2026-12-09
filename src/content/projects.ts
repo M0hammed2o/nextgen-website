@@ -86,6 +86,6 @@ export const projects: Project[] = [
     solution: "Multi-camera computer-vision monitoring that detects activity and raises alerts.",
     capabilities: ["Computer vision", "Object detection", "Alerting"],
     status: "development",
-    solutionSlug: "custom-software",
+    solutionSlug: "ai-vision-security",
   },
 ];

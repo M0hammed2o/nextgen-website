@@ -8,7 +8,7 @@ export interface PageMeta {
 export const pageMeta: Record<string, PageMeta> = {
   "/": {
     "title": "NextGen Intelligence — Business Software & Automation, Durban",
-    "description": "NextGen Intelligence builds practical business software in Durban, South Africa: restaurant POS and AI WhatsApp ordering, gym, inventory, payroll, property, fleet, construction and custom systems."
+    "description": "NextGen Intelligence builds practical business software in Durban, South Africa: restaurant POS and AI WhatsApp ordering, gym, inventory, payroll, property, fleet, construction, AI camera security and custom systems."
   },
   "/solutions": {
     "title": "Software Solutions",
@@ -21,10 +21,6 @@ export const pageMeta: Record<string, PageMeta> = {
   "/about": {
     "title": "About NextGen Intelligence",
     "description": "NextGen Intelligence is a Durban-based software engineering company building practical, affordable business software and automation for South African businesses."
-  },
-  "/innovation": {
-    "title": "Research & Innovation — Autonomous Drone Systems",
-    "description": "NextGen Intelligence's long-term research into autonomous drone systems: simulation, AI mission planning and fleet coordination. Research only — not a commercial service."
   },
   "/pricing": {
     "title": "Pricing Approach",

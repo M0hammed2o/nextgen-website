@@ -220,7 +220,7 @@ const Navbar = () => {
             <Link to="/solutions" className="link-ink inline-block border-b border-border py-3.5 text-[15px]">
               All solutions
             </Link>
-            {[...links, { label: "Research & Innovation", to: "/innovation" }].map((l) => (
+            {links.map((l) => (
               <NavLink key={l.to} to={l.to} className="border-b border-border py-3.5 text-base font-medium">
                 {l.label}
               </NavLink>

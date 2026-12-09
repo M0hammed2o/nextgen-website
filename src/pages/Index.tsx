@@ -66,7 +66,7 @@ const Index = () => {
             </div>
             <nav aria-label="Solutions" className="mt-10 hidden sm:block">
               <ul className="flex flex-wrap gap-2">
-                {orderedSolutions.map((s) => (
+                {orderedSolutions.filter((s) => !s.stageLabel).map((s) => (
                   <li key={s.slug}>
                     <Link
                       to={`/solutions/${s.slug}`}
@@ -304,7 +304,7 @@ const Index = () => {
             </Link>
           </Reveal>
           <Reveal delay={80}>
-            <Link to="/innovation" className="card-quiet card-hover group flex h-full flex-col justify-between p-8 md:p-10">
+            <Link to="/solutions/drone-systems" className="card-quiet card-hover group flex h-full flex-col justify-between p-8 md:p-10">
               <div>
                 <p className="eyebrow mb-4">Research &amp; innovation</p>
                 <h2 className="text-2xl leading-snug">Beyond software. Building what's next.</h2>

@@ -52,10 +52,8 @@ export const ProductVisual = ({ solution, className, compact = false }: { soluti
 
   // Placeholder panel (no screenshot supplied yet)
   const features = solution.groups.flatMap((g) => g.features);
-  const highlights = (features.some((f) => f.status) ? features.filter((f) => f.status === "live" || f.status === "testing") : features).slice(
-    0,
-    compact ? 3 : 4,
-  );
+  const shipped = features.filter((f) => f.status === "live" || f.status === "testing");
+  const highlights = (shipped.length > 0 ? shipped : features).slice(0, compact ? 3 : 4);
 
   return (
     <div

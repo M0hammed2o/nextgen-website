@@ -11,6 +11,7 @@ export const contactTopics = [
   { value: "inventory-management", label: "Inventory management" },
   { value: "workforce-payroll", label: "Workforce & payroll" },
   { value: "custom-software", label: "Custom software development" },
+  { value: "ai-vision-security", label: "AI camera security monitoring" },
   { value: "partnership", label: "Business partnership" },
   { value: "demo", label: "General demo request" },
   { value: "other", label: "Something else" },

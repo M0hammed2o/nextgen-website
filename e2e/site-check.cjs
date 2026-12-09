@@ -13,7 +13,7 @@ fs.mkdirSync(OUT, { recursive: true });
 const routes = ["/", "/solutions", "/solutions/restaurant-pos", "/solutions/gym-management", "/solutions/construction",
   "/solutions/inventory-management", "/solutions/workforce-payroll", "/solutions/custom-software", "/solutions/whatsapp-ordering",
   "/solutions/proplyst", "/solutions/fleet-governance", "/genbridge",
-  "/our-work", "/about", "/innovation", "/pricing", "/contact", "/founder",
+  "/solutions/ai-vision-security", "/solutions/drone-systems", "/our-work", "/about", "/pricing", "/contact", "/founder",
   "/payment/success?m_payment_id=test", "/payment/cancelled?ref=test", "/no-such-page"];
 const widths = [390, 768, 1440];
 

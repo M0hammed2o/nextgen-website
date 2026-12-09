@@ -3,6 +3,7 @@ import { handleContact, type Env } from "./contact";
 /** Legacy URLs from the previous site → permanent redirects. */
 export const redirects: Record<string, string> = {
   "/industries": "/solutions",
+  "/innovation": "/solutions/drone-systems",
   "/how-it-works": "/about#approach",
   "/solutions/property-management": "/solutions/proplyst",
   "/solutions/fleet-management": "/solutions/fleet-governance",

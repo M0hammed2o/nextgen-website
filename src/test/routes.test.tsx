@@ -13,7 +13,7 @@ const knownPath = (href: string) => {
   const path = href.split(/[?#]/)[0].replace(/\/$/, "") || "/";
   return (
     allRoutes.includes(path) ||
-    ["/industries", "/how-it-works", "/solutions/property-management", "/solutions/fleet-management"].includes(path)
+    ["/industries", "/how-it-works", "/innovation", "/solutions/property-management", "/solutions/fleet-management"].includes(path)
   );
 };
 
@@ -82,6 +82,15 @@ describe("content honesty guards", () => {
     expect(container.textContent).toMatch(/GenBridge Construction is a platform of GENBRIDGE/);
   });
 
+  it("never marks the AI camera system or drone research as live", () => {
+    const cam = solutions.find((s) => s.slug === "ai-vision-security")!;
+    const drone = solutions.find((s) => s.slug === "drone-systems")!;
+    expect(cam.productStatus).toBe("development");
+    cam.groups.flatMap((g) => g.features).forEach((f) => expect(["development", "roadmap"]).toContain(f.status));
+    expect(drone.stageLabel).toBe("Research & development");
+    expect(drone.productStatus).toBeUndefined();
+  });
+
   it("never claims Mr D direct integration or Xero is built", () => {
     const features = solutions.flatMap((s) => s.groups.flatMap((g) => g.features));
     const mrd = features.find((f) => /mr d direct/i.test(f.name))!;
@@ -99,7 +108,7 @@ describe("content honesty guards", () => {
   });
 
   it("describes drone work as research, not a service", async () => {
-    const { container } = renderAt("/innovation");
+    const { container } = renderAt("/solutions/drone-systems");
     await waitFor(() => expect(container.querySelector("h1")).not.toBeNull());
     expect(container.textContent).toMatch(/not a product or service we offer today/i);
   });

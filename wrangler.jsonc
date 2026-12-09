@@ -10,7 +10,7 @@
     "not_found_handling": "single-page-application",
     "html_handling": "auto-trailing-slash",
     // Only these paths run the Worker; everything else is served straight from static assets.
-    "run_worker_first": ["/api/*", "/industries", "/how-it-works", "/solutions/property-management", "/solutions/fleet-management"]
+    "run_worker_first": ["/api/*", "/industries", "/innovation", "/how-it-works", "/solutions/property-management", "/solutions/fleet-management"]
   },
   "vars": {
     "CONTACT_TO": "info@nextgenintelligence.co.za",
