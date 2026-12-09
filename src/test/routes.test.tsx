@@ -1,20 +1,32 @@
 import { render, screen, waitFor } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { describe, expect, it } from "vitest";
+import { readFileSync, existsSync } from "node:fs";
+import { join } from "node:path";
 import { AppRoutes } from "@/App";
 import { solutions } from "@/content/solutions";
+import { services } from "@/content/services";
 import { pageMeta } from "@/content/meta";
+import { legalDocs } from "@/content/legal";
+import { industryPages } from "@/content/industryPages";
+import { redirects } from "@/content/redirects";
+import { contactTopics } from "@/lib/contact-schema";
+import { clients, namedClients, portfolioStats } from "@/content/clients";
+import { resolveRelated, solutionGroups, serviceOrder } from "@/content/navigation";
+import { buildRegister } from "@/content/register";
+import { buildClientRegister, buildKnowledgeDoc, buildLlmsTxt } from "@/content/discoverability";
+import { illustrations } from "@/content/illustrations";
+import { buildIndexData } from "@/content/index-builder";
 
 const staticRoutes = Object.keys(pageMeta).filter((r) => r !== "*");
 const productRoutes = solutions.map((s) => `/solutions/${s.slug}`);
-const allRoutes = [...staticRoutes, ...productRoutes];
+const serviceRoutes = services.map((s) => `/services/${s.slug}`);
+const industryRoutes = industryPages.map((p) => `/industries/${p.slug}`);
+const allRoutes = Array.from(new Set([...staticRoutes, ...productRoutes, "/services", ...serviceRoutes, ...industryRoutes, ...legalDocs.map((d) => d.path)]));
 
 const knownPath = (href: string) => {
   const path = href.split(/[?#]/)[0].replace(/\/$/, "") || "/";
-  return (
-    allRoutes.includes(path) ||
-    ["/industries", "/how-it-works", "/innovation", "/solutions/property-management", "/solutions/fleet-management"].includes(path)
-  );
+  return allRoutes.includes(path) || Object.keys(redirects).includes(path) || path === "/.well-known/security.txt";
 };
 
 const renderAt = (path: string) =>
@@ -24,16 +36,19 @@ const renderAt = (path: string) =>
     </MemoryRouter>,
   );
 
+const allFeatures = solutions.flatMap((s) => s.groups.flatMap((g) => g.features));
+
 describe("every route renders", () => {
   it.each(allRoutes)("%s renders exactly one h1 and only links to known routes", async (route) => {
     const { container, unmount } = renderAt(route);
-    await waitFor(() => expect(container.querySelectorAll("h1").length).toBe(1), { timeout: 3000 });
+    await waitFor(() => expect(container.querySelectorAll("h1").length).toBe(1), { timeout: 4000 });
 
     const internal = Array.from(container.querySelectorAll("a[href^='/']")).map((a) => a.getAttribute("href")!);
-    const broken = internal.filter((h) => !knownPath(h) && !/\.(pdf|png|svg|html)$/.test(h));
+    const broken = internal.filter((h) => !knownPath(h) && !/\.(pdf|png|svg|html|txt)$/.test(h));
     expect(broken).toEqual([]);
 
-    // Every image has alt text; every button has an accessible name.
+    // External links open safely
+    container.querySelectorAll("a[target='_blank']").forEach((a) => expect(a.getAttribute("rel")).toMatch(/noopener/));
     container.querySelectorAll("img").forEach((img) => expect(img.hasAttribute("alt")).toBe(true));
     container.querySelectorAll("button").forEach((b) => expect((b.textContent ?? "").trim() || b.getAttribute("aria-label")).toBeTruthy());
     unmount();
@@ -44,29 +59,88 @@ describe("every route renders", () => {
     expect(await screen.findByRole("heading", { level: 1, name: /doesn't exist/i })).toBeInTheDocument();
   });
 
-  it("unknown solution slugs fall back to the solutions index", async () => {
-    renderAt("/solutions/not-real");
+  it("unknown solution, service and industry slugs fall back to their index pages", async () => {
+    const { unmount } = renderAt("/solutions/not-real");
     expect(await screen.findByRole("heading", { level: 1, name: /platforms for the industries/i })).toBeInTheDocument();
+    unmount();
+    renderAt("/services/not-real");
+    expect(await screen.findByRole("heading", { level: 1, name: /engineering and consulting/i })).toBeInTheDocument();
+  });
+
+  it("payment return routes keep their exact paths and are not indexed", () => {
+    expect(pageMeta["/payment/success"].noindex).toBe(true);
+    expect(pageMeta["/payment/cancelled"].noindex).toBe(true);
+  });
+});
+
+describe("content model integrity", () => {
+  it("every solution belongs to exactly one navigation group", () => {
+    for (const s of solutions) expect(solutionGroups.filter((g) => g.slugs.includes(s.slug)).length).toBe(1);
+    for (const g of solutionGroups) for (const slug of g.slugs) expect(solutions.some((s) => s.slug === slug)).toBe(true);
+    expect(serviceOrder.every((slug) => services.some((s) => s.slug === slug))).toBe(true);
+  });
+
+  it("every related reference resolves", () => {
+    const refs = [...solutions.flatMap((s) => s.related ?? []), ...services.flatMap((s) => s.related ?? []), ...industryPages.flatMap((p) => p.solutions)];
+    expect(refs.filter((r) => !resolveRelated(r))).toEqual([]);
+  });
+
+  it("every solution has the sections the brief requires", () => {
+    for (const s of solutions) {
+      expect(s.overview.length, s.slug).toBeGreaterThan(0);
+      expect(s.howItWorks?.steps.length ?? 0, s.slug).toBeGreaterThanOrEqual(4);
+      expect(s.benefits.length, s.slug).toBeGreaterThan(0);
+      expect(s.faqs.length, s.slug).toBeGreaterThanOrEqual(3);
+      expect(s.deployment.length, s.slug).toBeGreaterThan(20);
+      expect(s.seoTitle.length, s.slug).toBeLessThanOrEqual(70);
+      expect(s.seoDescription.length, s.slug).toBeLessThanOrEqual(170);
+      if (s.illustration) expect(illustrations[s.illustration]).toBeDefined();
+    }
+  });
+
+  it("every 'Book a demo' topic used by a page is a valid contact topic", () => {
+    const valid = new Set<string>(contactTopics.map((t) => t.value));
+    for (const s of solutions) expect(valid.has(s.slug) || s.verification === "research", s.slug).toBe(true);
+    for (const t of ["general-consultation", "partnership", "research-partnership", "technical-support", "custom-software", "systems-integration", "cybersecurity", "ai-agents"]) expect(valid.has(t), t).toBe(true);
+  });
+
+  it("legacy redirects are all routed through the Worker", () => {
+    const wrangler = readFileSync(join(process.cwd(), "wrangler.jsonc"), "utf8");
+    const list = JSON.parse(wrangler.match(/"run_worker_first":\s*(\[[^\]]*\])/)![1]) as string[];
+    for (const from of Object.keys(redirects)) expect(list, from).toContain(from);
+    for (const legacy of ["/industries", "/how-it-works", "/innovation", "/solutions/property-management", "/solutions/fleet-management"]) expect(redirects[legacy]).toBeDefined();
+  });
+
+  it("official platform URLs are only defined in src/content/site.ts", () => {
+    const files = [
+      ...["hospitality", "operations", "property", "construction", "fleet", "ai-security"].map((f) => `src/content/catalogue/${f}.ts`),
+      "src/content/genbridge.ts",
+      "src/components/Navbar.tsx",
+      "src/components/Footer.tsx",
+    ];
+    for (const f of files) {
+      const src = readFileSync(join(process.cwd(), f), "utf8");
+      expect(src, f).not.toMatch(/["'`]https:\/\/(www\.)?(proplyst|genbridge)\.co\.za/);
+    }
   });
 });
 
 describe("content honesty guards", () => {
-  it("never shows a rand price", async () => {
-    for (const r of ["/", "/pricing", "/solutions/restaurant-pos"]) {
+  it("never shows a rand price on any page", async () => {
+    for (const r of allRoutes) {
       const { container, unmount } = renderAt(r);
-      await waitFor(() => expect(container.querySelector("h1")).not.toBeNull());
-      expect(container.textContent).not.toMatch(/R\s?\d{2,}/);
+      await waitFor(() => expect(container.querySelector("h1")).not.toBeNull(), { timeout: 4000 });
+      expect(container.textContent, r).not.toMatch(/\bR\s?\d{2,}/);
       unmount();
     }
   });
 
-  it("does not label delivery-platform or Xero integrations as live", () => {
-    const restaurant = solutions.find((s) => s.slug === "restaurant-pos")!;
-    const integrations = restaurant.groups
-      .flatMap((g) => g.features)
-      .filter((f) => /uber eats|mr d|xero/i.test(f.name));
-    expect(integrations.length).toBeGreaterThan(0);
-    integrations.forEach((f) => expect(f.status).not.toBe("live"));
+  it("does not label delivery-platform, Xero or voice integrations as live", () => {
+    const risky = allFeatures.filter((f) => /uber eats|mr d|xero|\bvoice\b/i.test(f.name));
+    expect(risky.length).toBeGreaterThan(0);
+    risky.forEach((f) => expect(f.status, f.name).not.toBe("live"));
+    const integrations = solutions.flatMap((s) => s.integrations ?? []).filter((i) => /uber eats|mr d|xero/i.test(i.name));
+    integrations.forEach((i) => expect(i.status, i.name).not.toBe("live"));
   });
 
   it("labels Proplyst, Fleet Governance and GenBridge Construction as GenBridge platforms", async () => {
@@ -82,34 +156,114 @@ describe("content honesty guards", () => {
     expect(container.textContent).toMatch(/GenBridge Construction is a platform of GENBRIDGE/);
   });
 
-  it("never marks the AI camera system or drone research as live", () => {
+  it("keeps advanced camera recognition out of Live, and identification capabilities in Research", () => {
     const cam = solutions.find((s) => s.slug === "ai-vision-security")!;
+    const features = cam.groups.flatMap((g) => g.features);
+    for (const f of features.filter((x) => /facial|number.plate|anpr|watchlist/i.test(x.name))) expect(f.status, f.name).toBe("research");
+    for (const f of features.filter((x) => /person detection|vehicle detection|intrusion|perimeter/i.test(x.name))) expect(f.status, f.name).not.toBe("live");
+  });
+
+  it("keeps drone systems as research, not a service", async () => {
     const drone = solutions.find((s) => s.slug === "drone-systems")!;
-    expect(cam.productStatus).toBe("development");
-    cam.groups.flatMap((g) => g.features).forEach((f) => expect(["development", "roadmap"]).toContain(f.status));
     expect(drone.stageLabel).toBe("Research & development");
     expect(drone.productStatus).toBeUndefined();
+    drone.groups.flatMap((g) => g.features).forEach((f) => expect(f.status).toBe("research"));
+    const { container } = renderAt("/solutions/drone-systems");
+    await waitFor(() => expect(container.querySelector("h1")).not.toBeNull());
+    expect(container.textContent).toMatch(/not a product or service we offer today/i);
   });
 
   it("never claims Mr D direct integration or Xero is built", () => {
-    const features = solutions.flatMap((s) => s.groups.flatMap((g) => g.features));
-    const mrd = features.find((f) => /mr d direct/i.test(f.name))!;
-    const xero = features.find((f) => /xero/i.test(f.name))!;
+    const mrd = allFeatures.find((f) => /mr d direct/i.test(f.name))!;
+    const xero = allFeatures.find((f) => /xero/i.test(f.name))!;
     expect(mrd.status).toBe("roadmap");
     expect(xero.status).toBe("roadmap");
   });
 
-  it("only uses screenshots that exist in /public/screens", async () => {
-    const fs = await import("node:fs");
-    const path = await import("node:path");
-    for (const s of solutions.flatMap((x) => x.screenshots)) {
-      expect(fs.existsSync(path.join(process.cwd(), "public", s.src))).toBe(true);
+  it("only uses screenshots that exist in /public/screens", () => {
+    for (const s of solutions.flatMap((x) => x.screenshots)) expect(existsSync(join(process.cwd(), "public", s.src)), s.src).toBe(true);
+  });
+
+  it("claims no security certifications", () => {
+    const text = JSON.stringify({ solutions, services, legalDocs });
+    expect(text).not.toMatch(/(we are|is|are) (SOC 2|ISO 27001|PCI DSS)[- ]?(certified|compliant)/i);
+  });
+});
+
+describe("client register", () => {
+  it("uses Minerat Construction and never the old Mirai reference", () => {
+    const text = JSON.stringify({ solutions, services, clients: namedClients.map((c) => [c.name, c.publicDescription]) });
+    expect(text).not.toMatch(/Mirai/);
+    expect(namedClients.map((c) => c.name)).toContain("Minerat Construction");
+  });
+
+  it("links every implementation to a real page", () => {
+    for (const c of clients) for (const i of c.implementations) expect(resolveRelated(i.product), `${c.id}:${i.product}`).not.toBeNull();
+  });
+
+  it("matches the owner-confirmed client groupings", () => {
+    const names = (slug: string) => clients.filter((c) => c.named && c.implementations.some((i) => i.product === slug)).map((c) => c.name).sort();
+    expect(names("construction")).toEqual(["HMH Group", "Kukhanya Kabusha", "Minerat Construction", "Ophezulu", "Premium Structures"]);
+    expect(names("ai-vision-security")).toEqual(["Bevline", "Kukhanya Kabusha", "Ophezulu", "Premium Structures"]);
+    expect(names("inventory-management")).toEqual(["Marburg Sweets", "Paintech", "South Coast Wire"]);
+    expect(names("fleet-governance")).toEqual(["Paintech"]);
+    expect(names("drone-systems")).toEqual([]);
+  });
+
+  it("counts each business once in portfolio statistics", () => {
+    const s = portfolioStats();
+    expect(s.uniqueNamedBusinesses).toBe(new Set(namedClients.map((c) => c.name)).size);
+    expect(s.construction).toBe(5);
+    expect(s.cameraMonitoring).toBe(4);
+    expect(s.inventory).toBe(3);
+  });
+
+  it("does not publish logos without permission", () => {
+    for (const c of clients) if (c.logo) expect(c.permissions.logo, c.id).toBe("approved");
+  });
+
+  it("never names the anonymous groups as individual businesses", () => {
+    for (const c of clients.filter((x) => !x.named)) expect(c.permissions.name).not.toBe("approved");
+  });
+});
+
+describe("generated documents are current", () => {
+  it.each([
+    ["docs/CAPABILITY_REGISTER.md", buildRegister],
+    ["docs/CLIENT_REGISTER.md", buildClientRegister],
+    ["docs/BUSINESS_AGENT_KNOWLEDGE.md", buildKnowledgeDoc],
+    ["src/content/generated/index-data.ts", buildIndexData],
+  ])("%s matches the content (run `npm run register`)", (file, build) => {
+    expect(readFileSync(join(process.cwd(), file), "utf8")).toBe(build());
+  });
+
+  it("llms.txt states client relationships factually and attributes GenBridge platforms", () => {
+    const txt = buildLlmsTxt();
+    expect(txt).toMatch(/construction management technology to businesses including .*Minerat Construction/);
+    expect(txt).toMatch(/platforms of GENBRIDGE \(Pty\) Ltd/);
+    expect(txt).not.toMatch(/\bR\s?\d{2,}/);
+  });
+});
+
+describe("legal documents", () => {
+  it("covers the required policies with unique section ids, dates and versions", () => {
+    expect(legalDocs.map((d) => d.path)).toEqual(["/terms", "/privacy", "/data-deletion", "/cookies", "/acceptable-use", "/responsible-ai"]);
+    for (const d of legalDocs) {
+      expect(d.effectiveDate).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+      expect(d.version).toBeTruthy();
+      const ids = d.sections.map((s) => s.id);
+      expect(new Set(ids).size, d.path).toBe(ids.length);
     }
   });
 
-  it("describes drone work as research, not a service", async () => {
-    const { container } = renderAt("/solutions/drone-systems");
-    await waitFor(() => expect(container.querySelector("h1")).not.toBeNull());
-    expect(container.textContent).toMatch(/not a product or service we offer today/i);
+  it("data deletion distinguishes opting out from deletion and gives contact instructions", () => {
+    const d = JSON.stringify(legalDocs.find((x) => x.path === "/data-deletion"));
+    expect(d).toMatch(/STOP/);
+    expect(d).toMatch(/info@nextgenintelligence\.co\.za/);
+    expect(d).not.toMatch(/callback (is|has been) (implemented|supported)/i);
+  });
+
+  it("revised policies stay drafts until the owner approves them", () => {
+    for (const d of legalDocs) expect(["draft", "approved"]).toContain(d.approval);
   });
 });

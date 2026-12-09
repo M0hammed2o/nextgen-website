@@ -22,7 +22,7 @@ Do **not** merge into `main` yet. If Cloudflare Workers Builds is connected to t
 npm ci
 npx wrangler login                      # your Cloudflare account
 npx wrangler secret put RESEND_API_KEY --env staging   # after CONTACT_FORM_SETUP.md steps 1–3
-npm run deploy:staging                  # builds and deploys worker "nextgen-intelligence-site-staging"
+npm run deploy:staging                  # noindex staging build (robots Disallow, meta noindex, X-Robots-Tag) + deploys worker "nextgen-intelligence-site-staging"
 ```
 Wrangler prints the staging URL (`https://nextgen-intelligence-site-staging.<subdomain>.workers.dev`). It has its own secrets and rate-limit namespace, and no custom domain.
 
@@ -33,7 +33,7 @@ npm run check                           # typecheck, lint, unit tests, build
 node e2e/site-check.cjs https://nextgen-intelligence-site-staging.<subdomain>.workers.dev
 node scripts/smoke-contact.mjs https://nextgen-intelligence-site-staging.<subdomain>.workers.dev
 ```
-Manually check `/payment/success` and `/payment/cancelled` (the backend's `PAYMENT_RETURN_URL` / `PAYMENT_CANCEL_URL` point to these exact paths), plus `/privacy`, `/terms` and `/data-deletion` (the static Meta-review pages).
+Manually check `/payment/success` and `/payment/cancelled` (the backend's `PAYMENT_RETURN_URL` / `PAYMENT_CANCEL_URL` point to these exact paths), plus `/privacy`, `/terms` and `/data-deletion` (static no-JS pages generated from `src/content/legal`).
 
 ## 4. Production (only after your explicit approval)
 
@@ -41,4 +41,4 @@ Manually check `/payment/success` and `/payment/cancelled` (the backend's `PAYME
 npx wrangler secret put RESEND_API_KEY
 npm run deploy:production
 ```
-Then repeat step 3 against https://nextgenintelligence.co.za. Rollback: `npx wrangler rollback` (or redeploy `main`).
+`deploy:production` refuses to build while any legal document in `src/content/legal/` is still a draft — approve them first (see `docs/LEGAL_REVIEW.md`). Then repeat step 3 against https://nextgenintelligence.co.za. Rollback: `npx wrangler rollback` (or redeploy `main`).

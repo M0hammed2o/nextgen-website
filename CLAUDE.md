@@ -17,36 +17,37 @@ Vite + React 18 + TypeScript, Tailwind CSS, shadcn/ui (Button only), react-route
 
 | Path | What |
 |---|---|
-| `src/content/site.ts` | Company facts (email, phone, login URL, founder links, legal name), status labels |
-| `src/content/solutions.ts` | **All product pages** — copy, feature lists, per-feature status, screenshots, SEO |
-| `src/content/navigation.ts` | Solution groups used by menu, footer, homepage, solutions index |
-| `src/content/projects.ts` | Our Work projects |
-| `src/content/founder.ts` | Founder portfolio (skills, case studies) |
-| `src/content/genbridge.ts` | GenBridge relationship copy and platform summaries |
-| `src/content/meta.ts` | Page titles/descriptions (used at runtime and by the build's SEO step) |
-| `src/pages/*` | Pages; `SolutionDetail.tsx` renders every product from `solutions.ts` |
-| `src/components/site/*` | Shared UI (ProductVisual, StatusBadge, Reveal, CtaBand, Seo…) |
-| `worker/` | `/api/contact` (Resend email) + 301 redirects; tests in `worker/contact.test.ts` |
-| `src/lib/contact-schema.ts` | Zod schema shared by the form and the Worker |
-| `scripts/seo/generate-route-html.mjs` | Post-build: per-route HTML meta + `sitemap.xml` |
-| `scripts/brand/*` | Regenerates logo SVG/PNG assets (`npm run brand:build`) |
-| `public/brand/` | Logos (Concept A in use; `concepts/a|b|c` are the three options) |
-| `public/screens/` | Real product screenshots (demo data only) |
-| `public/privacy.html`, `terms.html`, `data-deletion.html` | **Static Meta-review pages served at `/privacy`, `/terms`, `/data-deletion` — do not remove or shadow** |
-| `docs/` | `REDESIGN_REPORT.md`, `CONTACT_FORM_SETUP.md`, `STAGING_DEPLOYMENT.md` |
+| `src/content/types.ts` | The content model (Solution, Service, LegalDoc, Status…) — read first |
+| `src/content/site.ts` | Company facts, **official platform URLs** (`platformUrls`, the only place they are defined), client-login platforms, status labels |
+| `src/content/catalogue/*.ts` | **All product pages** (aggregated by `solutions.ts`) — copy, per-feature status, FAQs, screenshots, SEO |
+| `src/content/services.ts` | Service pages (`/services/:slug`) |
+| `src/content/clients.ts` | **Central client and implementation register** — the only place client names live, with publication permissions |
+| `src/content/projects.ts` | Anonymised projects, proposals and demonstrations (never client names) |
+| `src/content/industryPages.ts` | `/industries/:slug` pages |
+| `src/content/legal/*.ts` | Legal documents — rendered by React **and** as static no-JS HTML at build time (single source of truth) |
+| `src/content/navigation.ts` | Mega-menu groups, services order, company links |
+| `src/content/company.ts`, `faqs.ts`, `illustrations.ts` | Methodology, capabilities, industries, research areas, general FAQs, illustration data |
+| `src/content/redirects.ts` | Legacy 301s — shared by the Worker, the SPA and a test that checks `wrangler.jsonc` |
+| `src/content/register.ts`, `discoverability.ts` | Generate `docs/CAPABILITY_REGISTER.md`, `docs/CLIENT_REGISTER.md`, `docs/BUSINESS_AGENT_KNOWLEDGE.md` (`npm run register`) and `dist/llms.txt` |
+| `scripts/seo/generate.ts` | Post-build (via `scripts/run-ts.mjs`): per-route HTML + JSON-LD, static legal pages, sitemap, `llms.txt`; `--env=staging` = noindex everywhere; `--env=production` refuses draft legal docs |
+| `worker/` | `/api/contact` (Resend) + 301 redirects |
+| `src/lib/contact-schema.ts` | Zod schema shared by the form and the Worker (topics, industries) |
+| `e2e/site-check.cjs` | Browser QA (routes from the built sitemap) |
+| `docs/` | `WEBSITE_GUIDE.md` (start here), registers, `LEGAL_REVIEW.md`, `PUBLIC_SOURCES.md`, contact and staging guides |
 
 ## Must keep working
 
-`/privacy`, `/terms`, `/data-deletion`, `/payment/success`, `/payment/cancelled` (payment-provider return URLs — exact paths), Login link → `https://app.nextgenintelligence.co.za`, and the 301s in `worker/index.ts` (`/industries`, `/how-it-works`, `/innovation`, `/solutions/property-management`, `/solutions/fleet-management`).
+`/privacy`, `/terms`, `/data-deletion` (static no-JS HTML generated from `src/content/legal`), `/payment/success`, `/payment/cancelled` (payment-provider return URLs — exact paths), Login → `https://app.nextgenintelligence.co.za`, and the 301s in `src/content/redirects.ts`.
 
 ## Content rules
 
-- Feature statuses: `live` | `testing` | `development` | `roadmap`. Don't promote a status without the owner's confirmation.
-- **No prices** on the site (a test enforces it). Use "Request pricing" / "Book a demo".
-- **Proplyst, GenBridge Fleet Governance and GenBridge Construction belong to GENBRIDGE (Pty) Ltd** — keep them labelled "GenBridge platform" (`platformOf`). Don't claim NextGen owns them.
-- Uber Eats / Mr D / Xero must never be shown as Live. AI camera security is `development`; drone systems are research (`stageLabel`) — never commercial, no prices or launch dates.
-- Client names allowed (text only, no logos): Muscle Factory, Midlands Builders Supply, MNJ Systems, Mirai Construction, HMH Group. Don't add others or logos without approval.
-- Screenshots must be genuine and use demo data only. To add one: put a `.webp` in `public/screens/` and add it to that product's `screenshots` array (`kind: "phone" | "document" | "desktop"`, with width/height). No component changes needed.
+- Statuses: `live` | `testing` | `development` | `roadmap` | `research`. Never promote without evidence or the owner's written confirmation. `docs/CAPABILITY_REGISTER.md` must stay current (a test checks it).
+- **No prices** on the site (a test checks every route).
+- **Proplyst, GenBridge Fleet Governance and GenBridge Construction belong to GENBRIDGE (Pty) Ltd** — keep `platformOf`. Don't claim NextGen owns them.
+- Uber Eats / Mr D / Xero / voice ordering never Live. Facial recognition, ANPR and watchlists stay `research`. Drone systems are research — never commercial, no prices or launch dates, never "deployed" at clients.
+- **Client names come only from `src/content/clients.ts`** (owner-provided 2026-12-09). Text names only; logos, screenshots and case studies need the matching permission set to `approved`. Never name privately operated gyms or Proplyst users.
+- Screenshots must be genuine and use demo data only.
+- Revised legal documents are drafts (`approval: "draft"`); production builds refuse to run until the owner approves them.
 - Founder portfolio stays at `/founder`, linked only from the About page.
 
 ## Design system
@@ -62,7 +63,8 @@ npm run worker:dev       # build + full site with the Worker on http://127.0.0.1
 npm run check            # typecheck + lint + unit tests + build  — must pass before any commit
 node e2e/site-check.cjs http://127.0.0.1:8787   # browser QA (Playwright + axe); needs Playwright installed
 npm run build:preview-static   # hash-routed static build in dist-static/
-npm run deploy:staging   # separate worker "nextgen-intelligence-site-staging" on workers.dev
+npm run deploy:staging   # noindex build + separate worker "nextgen-intelligence-site-staging" on workers.dev
+npm run register         # regenerate the capability/client registers and Business Agent knowledge doc
 npm run deploy:production      # ONLY with explicit owner approval
 ```
 
