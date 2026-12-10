@@ -54,3 +54,24 @@ npm run build && npx wrangler dev        # http://127.0.0.1:8787
 npx lighthouse http://127.0.0.1:8787/ --only-categories=performance,accessibility,best-practices,seo
 npx lighthouse http://127.0.0.1:8787/ --preset=desktop
 ```
+
+## Round 2 (2026-12-10, commits a59c021 → 8b142e6)
+
+Changes: CSS scroll-driven reveal instead of per-section JavaScript observers (slide only, no fade, so text keeps full contrast); contact-form validation library loaded on first submit (Contact chunk 17 KB → 5 KB gzipped); product pages load only their own catalogue group (e.g. Restaurant POS 6.4 KB instead of the full 37 KB catalogue); homepage restaurant highlights from the generated index (no catalogue download on the homepage).
+
+Medians (performance score; same local lab setup; ranges show this machine's run-to-run variance):
+
+| Page | Mobile before → after | Desktop before → after |
+|---|---|---|
+| Contact | 77 → **97** | 100 → 100 |
+| Proplyst | 79 → **95** | 86 → **100** |
+| AI Camera Security | 91 → 93 | 99 → 99 |
+| Knowledge Centre | 90 → 94 | 99 → 100 |
+| Our Work | 95 → 98 | 100 → 100 |
+| Founder | 97 → 97 | 100 → 100 |
+| Restaurant POS | 77 → **87** (5 runs, range 74–95) | 99 → 98 (5 runs) |
+| Homepage | 89 → **80** (5 runs, range 72–97) | 78 → **97** (5 runs) |
+
+Accessibility, best practices and SEO: 100 on every measured page after the slide-only fix (a fade-in had briefly caused a colour-contrast deduction while text was mid-animation). CLS ≈ 0 everywhere; desktop LCP 0.5–0.7 s; mobile LCP 2.1–2.9 s.
+
+**Remaining gap:** homepage and Restaurant POS on simulated mobile vary widely between runs (72–97 and 74–95). Their median blocking time comes from hydrating long, interactive pages (illustrations, menus) under 4× CPU throttling on a busy development machine. The next step is to measure on the hosted Vercel preview (needs the Protection Bypass secret) before further optimisation; candidate improvements are deferring the homepage illustrations until visible and trimming the homepage to fewer sections above the fold. Field (real-user) Core Web Vitals will only exist after launch.

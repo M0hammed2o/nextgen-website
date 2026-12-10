@@ -23,6 +23,16 @@ const bypassHeaders = BYPASS ? { "x-vercel-protection-bypass": BYPASS, "x-vercel
 const _fetch = globalThis.fetch;
 globalThis.fetch = (url, opts = {}) => _fetch(url, { ...opts, headers: { ...bypassHeaders, ...(opts.headers || {}) } });
 const fail = (entry) => results.failures.push(entry);
+// page.waitForFunction evaluates strings, which the site's CSP (correctly) blocks, so poll with
+// page.evaluate instead. Returns true when the condition held within the timeout.
+const waitUntil = async (page, fn, timeout = 5000) => {
+  const end = Date.now() + timeout;
+  while (Date.now() < end) {
+    if (await page.evaluate(fn).catch(() => false)) return true;
+    await page.waitForTimeout(100);
+  }
+  return false;
+};
 
 (async () => {
   const raw = await chromium.launch();
@@ -201,7 +211,7 @@ const fail = (entry) => results.failures.push(entry);
     await m.screenshot({ path: path.join(OUT, "menu-mobile-390.png") });
     await m.locator('#mobile-menu a[href="/solutions/proplyst"]').click();
     await m.waitForURL("**/solutions/proplyst");
-    await m.waitForFunction(() => !document.getElementById("mobile-menu") && document.body.style.overflow === "", null, { timeout: 10000 }).catch(() => {});
+    await waitUntil(m, () => !document.getElementById("mobile-menu") && document.body.style.overflow === "", 5000);
     const bodyUnlocked = await m.evaluate(() => document.body.style.overflow === "");
     results.checks.mobileMenu = { url: m.url(), bodyUnlocked };
     if (!bodyUnlocked) fail({ mobileMenu: results.checks.mobileMenu });
@@ -225,11 +235,12 @@ const fail = (entry) => results.failures.push(entry);
   await step('contact form', async () => {
     const c = await browser.newPage({ viewport: { width: 1440, height: 900 } });
     await c.goto(BASE + "/contact?topic=proplyst", { waitUntil: "networkidle" });
-    await c.waitForFunction(() => document.querySelector("#contact-topic")?.value === "proplyst", null, { timeout: 5000 }).catch(() => {});
+    await waitUntil(c, () => document.querySelector("#contact-topic")?.value === "proplyst", 5000);
     const preselected = await c.locator("#contact-topic").inputValue();
     const options = await c.locator("#contact-topic option").allTextContents();
     await c.getByRole("button", { name: /send message/i }).click();
-    const clientValidation = await c.getByText("Please enter your name.").isVisible();
+    // Validation library loads on first submit; wait for the message rather than checking instantly.
+    const clientValidation = await c.getByText("Please enter your name.").waitFor({ timeout: 5000 }).then(() => true, () => false);
     await c.waitForTimeout(2600);
     await c.getByLabel(/^Name/).fill("QA Tester");
     await c.getByLabel(/^Email/).fill("qa@example.com");
