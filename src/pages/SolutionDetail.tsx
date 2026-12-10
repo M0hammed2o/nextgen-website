@@ -10,7 +10,6 @@ import { ProductVisual } from "@/components/site/ProductVisual";
 import { FlowIllustration } from "@/components/site/FlowIllustration";
 import { CtaBand } from "@/components/site/CtaBand";
 import { BulletList, Breadcrumbs, ExternalA, FaqList, StepList } from "@/components/site/Blocks";
-import { getSolution } from "@/content/solutions";
 import { resolveRelated, solutionGroups } from "@/content/navigation";
 import type { Solution } from "@/content/types";
 import { ClientList } from "@/components/site/ClientList";
@@ -24,9 +23,10 @@ const verificationNote: Record<Solution["verification"], string> = {
   research: "This is a research initiative, not a commercial product or service.",
 };
 
-const SolutionDetail = () => {
+/** Renders one product page. Receives only its catalogue group (see SolutionRoute) to keep pages light. */
+const SolutionDetail = ({ solutions }: { solutions: Solution[] }) => {
   const { slug = "" } = useParams();
-  const solution = getSolution(slug);
+  const solution = solutions.find((s) => s.slug === slug);
   if (!solution) return <Navigate to="/solutions" replace />;
 
   const group = solutionGroups.find((g) => g.slugs.includes(solution.slug));

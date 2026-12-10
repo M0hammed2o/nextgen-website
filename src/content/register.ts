@@ -23,13 +23,13 @@ export const ownerConfirmations: string[] = [
   "Uber Eats direct order integration remains In testing until Uber Eats' written approval for live orders is confirmed.",
   "Proplyst items labelled Roadmap (AI WhatsApp tenant agent, trust ledger, deposit management, arrears reporting, automated smart-meter collection, consumption alerts): confirm with GenBridge which exist; promote only with evidence.",
   "Proplyst mobile apps: GenBridge's site says web, Android and iOS, but store listings could not be verified — not advertised.",
-  "Smart utility metering: confirm it is a NextGen solution and that any Proplyst integration is agreed with GenBridge.",
+  "Smart utility metering: core dashboard live (owner-confirmed); any Proplyst integration still to be agreed with GenBridge.",
   "AI procurement: delivery-note extraction, invoice-to-delivery matching and related extensions are In development — confirm or promote.",
   "AI agents: controls (human approval, audit trails, escalation) are labelled Roadmap as features; promote if they already ship in the live WhatsApp agent.",
   "Facial recognition, number-plate recognition, watchlists: Research only, pending lawful-processing review (POPIA s 26–33, prior authorisation where applicable).",
   "Industrial AI monitoring: In development; camera foundation implemented (Bevline). Progress recognition, 3D models and P6 integration not yet available.",
   "Drone systems: Research only — no aviation certificates, authorisations or commercial deployments.",
-  "Our Work anonymised stages: event vendor POS (In development), smart metering and cemetery (Proposal) — confirm before upgrading.",
+  "Owner confirmed 2026-12-10 that the anonymised restaurant, event-vendor POS, smart water metering and memorial park implementations are live and running.",
   "WhatsApp onboarding wording: \"currently assisted by our team\" (self-service connection is In testing).",
 ];
 

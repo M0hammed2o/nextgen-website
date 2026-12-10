@@ -5,7 +5,7 @@ import { legalIndex } from "./content/generated/index-data";
 import { spaRedirects } from "./content/redirects";
 
 const Solutions = lazy(() => import("./pages/Solutions"));
-const SolutionDetail = lazy(() => import("./pages/SolutionDetail"));
+import SolutionRoute from "./pages/SolutionRoute";
 const Services = lazy(() => import("./pages/Services"));
 const ServiceDetail = lazy(() => import("./pages/ServiceDetail"));
 const OurWork = lazy(() => import("./pages/OurWork"));
@@ -35,7 +35,7 @@ export const AppRoutes = () => (
     <Routes>
       <Route path="/" element={<Index />} />
       <Route path="/solutions" element={<Solutions />} />
-      <Route path="/solutions/:slug" element={<SolutionDetail />} />
+      <Route path="/solutions/:slug" element={<SolutionRoute />} />
       <Route path="/services" element={<Services />} />
       <Route path="/services/:slug" element={<ServiceDetail />} />
       <Route path="/our-work" element={<OurWork />} />

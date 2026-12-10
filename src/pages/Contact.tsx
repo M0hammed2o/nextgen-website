@@ -5,7 +5,7 @@ import Layout from "@/components/Layout";
 import { Button } from "@/components/ui/button";
 import { Seo } from "@/components/site/Seo";
 import { pageMeta } from "@/content/meta";
-import { contactIndustries, contactSchema, contactTopics, preferredContactOptions, type ContactTopic } from "@/lib/contact-schema";
+import { contactIndustries, contactTopics, preferredContactOptions, type ContactTopic } from "@/lib/contact-options";
 import { site } from "@/content/site";
 import { firstTouch } from "@/lib/referral";
 import { cn } from "@/lib/utils";
@@ -90,6 +90,8 @@ const Contact = () => {
     if (state === "submitting") return;
 
     const payload = { ...fields, website: honeypot, startedAt: startedAt.current, turnstileToken, source: firstTouch() };
+    // Validation library loaded on first submit; the server re-validates with the same schema.
+    const { contactSchema } = await import("@/lib/contact-schema");
     const parsed = contactSchema.safeParse(payload);
     if (!parsed.success) {
       const next: Errors = {};

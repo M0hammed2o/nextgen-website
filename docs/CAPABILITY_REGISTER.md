@@ -18,7 +18,7 @@ Never promote a status without evidence or the owner's written confirmation.
 
 | Live | In testing | In development | Roadmap | Research | No label |
 | --- | --- | --- | --- | --- | --- |
-| 65 | 18 | 39 | 136 | 18 | 71 |
+| 80 | 18 | 39 | 121 | 18 | 71 |
 
 ## Owner confirmations required
 
@@ -27,13 +27,13 @@ Never promote a status without evidence or the owner's written confirmation.
 - [ ] Uber Eats direct order integration remains In testing until Uber Eats' written approval for live orders is confirmed.
 - [ ] Proplyst items labelled Roadmap (AI WhatsApp tenant agent, trust ledger, deposit management, arrears reporting, automated smart-meter collection, consumption alerts): confirm with GenBridge which exist; promote only with evidence.
 - [ ] Proplyst mobile apps: GenBridge's site says web, Android and iOS, but store listings could not be verified — not advertised.
-- [ ] Smart utility metering: confirm it is a NextGen solution and that any Proplyst integration is agreed with GenBridge.
+- [ ] Smart utility metering: core dashboard live (owner-confirmed); any Proplyst integration still to be agreed with GenBridge.
 - [ ] AI procurement: delivery-note extraction, invoice-to-delivery matching and related extensions are In development — confirm or promote.
 - [ ] AI agents: controls (human approval, audit trails, escalation) are labelled Roadmap as features; promote if they already ship in the live WhatsApp agent.
 - [ ] Facial recognition, number-plate recognition, watchlists: Research only, pending lawful-processing review (POPIA s 26–33, prior authorisation where applicable).
 - [ ] Industrial AI monitoring: In development; camera foundation implemented (Bevline). Progress recognition, 3D models and P6 integration not yet available.
 - [ ] Drone systems: Research only — no aviation certificates, authorisations or commercial deployments.
-- [ ] Our Work anonymised stages: event vendor POS (In development), smart metering and cemetery (Proposal) — confirm before upgrading.
+- [ ] Owner confirmed 2026-12-10 that the anonymised restaurant, event-vendor POS, smart water metering and memorial park implementations are live and running.
 - [ ] WhatsApp onboarding wording: "currently assisted by our team" (self-service connection is In testing).
 
 ## Restaurant POS & Hospitality (`/solutions/restaurant-pos`)
@@ -86,7 +86,7 @@ Never promote a status without evidence or the owner's written confirmation.
 | Self-service ordering kiosks | Also on the roadmap | Roadmap |
 | Customer-facing ordering interfaces | Also on the roadmap | Roadmap |
 | AI voice ordering | Also on the roadmap | Roadmap |
-| Event and temporary vendor POS deployments | Also on the roadmap | Roadmap |
+| Event and temporary vendor POS deployments | Also on the roadmap | Live |
 | AI manager assistant | Also on the roadmap | Roadmap |
 | Advanced loyalty automation | Also on the roadmap | Roadmap |
 
@@ -303,17 +303,17 @@ Never promote a status without evidence or the owner's written confirmation.
 ## Smart Utility Metering (`/solutions/smart-utility-metering`)
 
 - Group: Property and infrastructure
-- Product label: Roadmap
-- Evidence: Solution design / proposal — not a deployed product
+- Product label: Live
+- Evidence: Deployments reported by NextGen Intelligence (source not reviewed for the website)
 
 | Capability | Group | Status |
 | --- | --- | --- |
-| Unit meter readings | Reading collection | Roadmap |
-| Main property meter readings | Reading collection | Roadmap |
+| Unit meter readings | Reading collection | Live |
+| Main property meter readings | Reading collection | Live |
 | LoRaWAN-based water meters | Reading collection | Roadmap |
 | Water and electricity consumption | Reading collection | Roadmap |
-| Main meter against unit meters | Analysis and reconciliation | Roadmap |
-| Usage dashboards and monthly consumption reports | Analysis and reconciliation | Roadmap |
+| Main meter against unit meters | Analysis and reconciliation | Live |
+| Usage dashboards and monthly consumption reports | Analysis and reconciliation | Live |
 | Configurable utility charges | Analysis and reconciliation | Roadmap |
 | Municipal account reconciliation | Analysis and reconciliation | Roadmap |
 | Tenant-specific usage visibility | Analysis and reconciliation | Roadmap |
@@ -331,23 +331,23 @@ Never promote a status without evidence or the owner's written confirmation.
 ## Cemetery and Memorial Park Management (`/solutions/cemetery-management`)
 
 - Group: Property and infrastructure
-- Product label: Roadmap
-- Evidence: Solution design / proposal — not a deployed product
+- Product label: Live
+- Evidence: Deployments reported by NextGen Intelligence (source not reviewed for the website)
 
 | Capability | Group | Status |
 | --- | --- | --- |
-| Digital cemetery administration | Plots and records | Roadmap |
-| Plot mapping | Plots and records | Roadmap |
-| Available, reserved and occupied records | Plots and records | Roadmap |
+| Digital cemetery administration | Plots and records | Live |
+| Plot mapping | Plots and records | Live |
+| Available, reserved and occupied records | Plots and records | Live |
 | Family plot packages | Plots and records | Roadmap |
-| Customer and family records | Plots and records | Roadmap |
-| Plot reservation and purchase | Reservations, payments and documents | Roadmap |
-| Digital receipts | Reservations, payments and documents | Roadmap |
-| Title deed or allocation documents | Reservations, payments and documents | Roadmap |
-| Supporting documentation | Reservations, payments and documents | Roadmap |
+| Customer and family records | Plots and records | Live |
+| Plot reservation and purchase | Reservations, payments and documents | Live |
+| Digital receipts | Reservations, payments and documents | Live |
+| Title deed or allocation documents | Reservations, payments and documents | Live |
+| Supporting documentation | Reservations, payments and documents | Live |
 | Financial reporting | Reservations, payments and documents | Roadmap |
-| Burial scheduling | Burials and maintenance | Roadmap |
-| Burial notifications | Burials and maintenance | Roadmap |
+| Burial scheduling | Burials and maintenance | Live |
+| Burial notifications | Burials and maintenance | Live |
 | Plot maintenance subscriptions | Burials and maintenance | Roadmap |
 | Staff operational dashboards | Burials and maintenance | Roadmap |
 | WhatsApp-assisted communication | Families and communication | Roadmap |

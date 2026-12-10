@@ -1,4 +1,3 @@
-import { lazy, Suspense } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import Layout from "@/components/Layout";
@@ -12,9 +11,7 @@ import { CtaBand } from "@/components/site/CtaBand";
 import { EcosystemDiagram } from "@/components/site/EcosystemDiagram";
 import { FlowIllustration } from "@/components/site/FlowIllustration";
 import { StepList } from "@/components/site/Blocks";
-import { solutionIndex } from "@/content/generated/index-data";
-
-const PosHighlights = lazy(() => import("@/components/site/PosHighlights"));
+import { posHighlights, solutionIndex } from "@/content/generated/index-data";
 const getSolution = (slug: string) => solutionIndex.find((s) => s.slug === slug);
 import { projects } from "@/content/projects";
 import { categoryLabels, clients, namedClients } from "@/content/clients";
@@ -28,7 +25,7 @@ const featuredSlugs = ["whatsapp-ordering", "proplyst", "fleet-governance", "con
 const Index = () => {
   const pos = getSolution("restaurant-pos");
   const featured = featuredSlugs.map((s) => getSolution(s)).filter(Boolean) as NonNullable<ReturnType<typeof getSolution>>[];
-  const work = projects.filter((p) => p.stage !== "deployed").slice(0, 3);
+  const work = projects.slice(0, 3);
   const spotlight = ["hmh", "bevline", "paintech"].map((id) => clients.find((c) => c.id === id)!).filter(Boolean);
 
   return (
@@ -168,9 +165,14 @@ const Index = () => {
                 </div>
                 <h3 className="mt-6 text-2xl md:text-3xl">NextGen Restaurant POS</h3>
                 <p className="mt-3 text-[16px] leading-relaxed text-muted-foreground">{pos.tagline}</p>
-                <Suspense fallback={<div className="mt-6 h-[240px]" aria-hidden="true" />}>
-                  <PosHighlights />
-                </Suspense>
+                <ul className="mt-6 divide-y divide-border border-y border-border text-[15px]">
+                  {posHighlights.map((f) => (
+                    <li key={f.name} className="flex items-center justify-between gap-4 py-3">
+                      {f.name}
+                      <StatusBadge status={f.status} />
+                    </li>
+                  ))}
+                </ul>
                 <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2">
                   <Link to="/solutions/restaurant-pos" className="link-ink inline-flex items-center gap-1 text-[15px]">
                     Restaurant POS <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -301,7 +303,7 @@ const Index = () => {
           <Reveal className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <SectionHeading
               eyebrow="Our work"
-              title={<span id="work-title">Implementations, and work in progress — clearly labelled.</span>}
+              title={<span id="work-title">Systems running in real businesses.</span>}
             />
             <Link to="/our-work" className="link-ink inline-flex shrink-0 items-center gap-1 text-[15px]">
               All projects <ArrowRight className="h-4 w-4" aria-hidden="true" />

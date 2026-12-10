@@ -14,6 +14,18 @@ const POPIA_S19: ArticleSource = {
   url: "https://popia.co.za/section-19-security-measures-on-integrity-and-confidentiality-of-personal-information/",
   accessed: ACCESSED,
 };
+const SARS_TAX_INVOICES: ArticleSource = {
+  title: "Tax Invoices",
+  publisher: "South African Revenue Service (SARS)",
+  url: "https://www.sars.gov.za/businesses-and-employers/government/tax-invoices/",
+  accessed: ACCESSED,
+};
+const SARS_RECORD_KEEPING: ArticleSource = {
+  title: "Record keeping",
+  publisher: "South African Revenue Service (SARS)",
+  url: "https://www.sars.gov.za/client-segments/record-keeping/",
+  accessed: ACCESSED,
+};
 const PROPLYST_SITE: ArticleSource = {
   title: "Proplyst: property management for South African landlords, trusts and agencies",
   publisher: "Proplyst (GENBRIDGE (Pty) Ltd)",
@@ -515,7 +527,7 @@ export const propertyArticles: Article[] = [
         heading: "Three-way matching",
         blocks: [
           {
-            p: "Three-way matching compares three documents: what was ordered (the purchase order), what arrived (the delivery note or goods received record), and what is being charged (the invoice). Where quantities and prices agree within an agreed tolerance, the invoice can move forward. Where they do not, the difference is flagged for a person to resolve.",
+            p: "Three-way matching compares three documents: what was ordered (the purchase order), what arrived (the delivery note or goods received record), and what is being charged (the invoice). Where quantities and prices agree within an agreed tolerance, the invoice can move forward. Where they do not, the difference is flagged for a person to resolve. Matching is also a sensible point to check the invoice itself: SARS lists the details a valid VAT tax invoice must show, including the supplier's and recipient's names, addresses and VAT numbers, a serial number and date, a description and quantity of the goods or services, and the value, VAT and total ([SARS: Tax Invoices](https://www.sars.gov.za/businesses-and-employers/government/tax-invoices/)).",
           },
           {
             ul: [
@@ -547,7 +559,7 @@ export const propertyArticles: Article[] = [
             p: "Every step should record who did what and when: who requested, who approved and at what value, who changed an order, who confirmed a delivery, who overrode a matching exception and why. This gives a quantity surveyor, auditor or project manager an answer to most questions without reconstructing events from messages, and makes cost reporting per project possible.",
           },
           {
-            p: "An audit trail is only useful if it cannot be quietly rewritten. Corrections should be recorded as new entries that reference the original, not as edits that replace it. Approvals should be tied to named users with their own sign-in, never to a shared account, so that responsibility is clear when a question is asked months later.",
+            p: "An audit trail is only useful if it cannot be quietly rewritten. Corrections should be recorded as new entries that reference the original, not as edits that replace it. Approvals should be tied to named users with their own sign-in, never to a shared account, so that responsibility is clear when a question is asked months later. Keeping order, delivery and invoice records together also helps with tax record-keeping: SARS generally expects records to be kept for five years from the date a return is submitted, longer in some cases, and electronic records only in the manner SARS prescribes ([SARS: Record keeping](https://www.sars.gov.za/client-segments/record-keeping/)).",
           },
           {
             p: "Procurement documents also carry personal information: supplier contact names, drivers' names and vehicle registrations on delivery notes, and staff details on approvals. Under the Protection of Personal Information Act 4 of 2013, a responsible party must secure the integrity and confidentiality of personal information through appropriate technical and organisational measures ([POPIA section 19](https://popia.co.za/section-19-security-measures-on-integrity-and-confidentiality-of-personal-information/)). Role-based access and the audit trail support that obligation.",
@@ -587,6 +599,6 @@ export const propertyArticles: Article[] = [
         ],
       },
     ],
-    sources: [POPIA_S19],
+    sources: [POPIA_S19, SARS_TAX_INVOICES, SARS_RECORD_KEEPING],
   },
 ];

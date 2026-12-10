@@ -45,8 +45,8 @@ const Founder = () => {
                 ))}
               </div>
               <p className="mt-5 rounded-lg border border-border bg-card px-4 py-3 text-[15px]">
-                <span className="font-medium">Looking for:</span>{" "}
-                <span className="text-muted-foreground">{founderIntro.lookingFor}</span>
+                <span className="font-medium">Role at NextGen:</span>{" "}
+                <span className="text-muted-foreground">{founderIntro.engagement}</span>
               </p>
               <div className="mt-7 flex flex-wrap gap-3">
                 <Button asChild variant="dark">

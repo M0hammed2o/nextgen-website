@@ -85,7 +85,7 @@ export const solutionIndex: SolutionSummary[] = [
     "icon": "droplets",
     "tagline": "Connected water and electricity meters feeding a property's utility records.",
     "benefit": "See utility use by unit and across the property, with fewer manual readings.",
-    "productStatus": "roadmap"
+    "productStatus": "live"
   },
   {
     "slug": "cemetery-management",
@@ -94,7 +94,7 @@ export const solutionIndex: SolutionSummary[] = [
     "icon": "landmark",
     "tagline": "Plot records, reservations, burial scheduling and family communication, handled with care.",
     "benefit": "Clear, dignified administration for cemeteries and memorial parks.",
-    "productStatus": "roadmap"
+    "productStatus": "live"
   },
   {
     "slug": "construction",
@@ -239,5 +239,49 @@ export const legalIndex: { path: string; title: string }[] = [
   {
     "path": "/responsible-ai",
     "title": "Responsible AI Policy"
+  }
+];
+
+/** Which catalogue file each product lives in (lets product pages load one group only). */
+export const catalogueFileBySlug: Record<string, string> = {
+  "restaurant-pos": "hospitality",
+  "whatsapp-ordering": "hospitality",
+  "inventory-management": "operations",
+  "gym-management": "operations",
+  "workforce-payroll": "operations",
+  "proplyst": "property",
+  "smart-utility-metering": "property",
+  "cemetery-management": "property",
+  "construction": "construction",
+  "ai-procurement": "construction",
+  "construction-visualisation": "construction",
+  "fleet-governance": "fleet",
+  "ai-agents": "ai-security",
+  "industrial-ai-monitoring": "ai-security",
+  "ai-vision-security": "ai-security",
+  "drone-systems": "ai-security"
+};
+
+/** First five statused Restaurant POS features, shown on the homepage. */
+export const posHighlights: { name: string; status: Status }[] = [
+  {
+    "name": "Sales and checkout",
+    "status": "live"
+  },
+  {
+    "name": "Owner, manager and staff roles",
+    "status": "live"
+  },
+  {
+    "name": "Transaction history, refunds and voids",
+    "status": "live"
+  },
+  {
+    "name": "Menu administration with images and bulk import",
+    "status": "live"
+  },
+  {
+    "name": "Product options, add-ons and special instructions",
+    "status": "live"
   }
 ];

@@ -181,7 +181,7 @@ export const propertySolutions: Solution[] = [
         id: "utilities",
         title: "Utilities and meter readings",
         intro:
-          "Proplyst lists meter readings so utilities are captured and billed accurately. Connecting smart meters to that record is a separate NextGen concept, described on the Smart Utility Metering page.",
+          "Proplyst lists meter readings so utilities are captured and billed accurately. Connected smart metering is a separate NextGen system, deployed at a residential development and described on the Smart Utility Metering page.",
         features: [
           { name: "Meter readings", detail: "Utility readings captured against units and billed accurately." },
           { name: "Automated reading collection from smart meters", status: "roadmap", detail: "Intended where compatible hardware is installed. Not published by Proplyst today." },
@@ -287,13 +287,13 @@ export const propertySolutions: Solution[] = [
     benefit: "See utility use by unit and across the property, with fewer manual readings.",
     heroTitle: "Know where the water goes.",
     heroLead:
-      "A connected-infrastructure concept for multi-unit properties: a main meter and unit meters reporting to one dashboard, so consumption is visible, recoveries are accurate and unusual usage is investigated sooner.",
-    productStatus: "roadmap",
-    verification: "concept",
-    proof: ["Concept and solution design", "Not a deployed product", "Designed to feed Proplyst"],
+      "Connected metering for multi-unit properties: a main meter and unit meters reporting to one dashboard, so consumption is visible, recoveries are accurate and unusual usage is investigated sooner. Deployed at a residential development.",
+    productStatus: "live",
+    verification: "reported",
+    proof: ["Deployed at a residential development (client name withheld)", "Main and unit meters compared on one dashboard", "Advanced alerts and device monitoring on the roadmap"],
     overview: [
       "In a residential development or commercial building, utilities are usually read by hand and billed later. Mistakes and disputes follow, and a leak can run for weeks before anyone notices.",
-      "This is a NextGen connected-infrastructure solution designed to feed a property-management system such as Proplyst. It is a concept, not a deployed product. Proplyst already lists meter readings, so manual and captured readings are provided there. This page concerns collecting readings automatically from connected meters.",
+      "This is a NextGen connected-infrastructure solution designed to feed a property-management system such as Proplyst. It is deployed at a residential development, where unit and main water meters report into a consumption dashboard. Proplyst separately lists meter readings; any automatic Proplyst integration is agreed with GenBridge.",
       "Where compatible hardware, such as LoRaWAN-based water meters, is installed, readings can be sent to a central dashboard. The aim is better information for administrators, not an automatic verdict about the cause of any difference.",
     ],
     audience: ["Residential developments and sectional-title schemes", "Commercial property owners", "Body corporates and managing agents", "Student and rental accommodation"],
@@ -323,8 +323,8 @@ export const propertySolutions: Solution[] = [
         intro:
           "Manual and captured meter readings are provided by the meter readings capability in Proplyst, and are not claimed here. These items extend that with automatic collection from connected meters.",
         features: [
-          { name: "Unit meter readings", status: "roadmap", detail: "Readings for each unit collected automatically from compatible meters." },
-          { name: "Main property meter readings", status: "roadmap", detail: "The property's incoming supply measured alongside the units." },
+          { name: "Unit meter readings", status: "live", detail: "Readings for each unit collected automatically from compatible meters." },
+          { name: "Main property meter readings", status: "live", detail: "The property's incoming supply measured alongside the units." },
           { name: "LoRaWAN-based water meters", status: "roadmap", detail: "Designed for compatible LoRaWAN meters where the hardware and gateway are installed." },
           { name: "Water and electricity consumption", status: "roadmap", detail: "Both utilities in one dashboard." },
         ],
@@ -335,8 +335,8 @@ export const propertySolutions: Solution[] = [
         intro: "Showing the difference between the main meter and the units gives administrators a place to start looking, not a conclusion.",
         note: "A residual is an estimate of communal or unaccounted-for use. It is not automatically a confirmed leak, garden irrigation or any other specific cause.",
         features: [
-          { name: "Main meter against unit meters", status: "roadmap", detail: "Estimates residual communal or unaccounted-for usage." },
-          { name: "Usage dashboards and monthly consumption reports", status: "roadmap", detail: "Consumption by unit and property over time." },
+          { name: "Main meter against unit meters", status: "live", detail: "Estimates residual communal or unaccounted-for usage." },
+          { name: "Usage dashboards and monthly consumption reports", status: "live", detail: "Consumption by unit and property over time." },
           { name: "Configurable utility charges", status: "roadmap", detail: "Tariffs and charges set to suit the property." },
           { name: "Municipal account reconciliation", status: "roadmap", detail: "Recoveries compared with the municipal bill." },
           { name: "Tenant-specific usage visibility", status: "roadmap", detail: "Tenants can see their own use." },
@@ -367,12 +367,12 @@ export const propertySolutions: Solution[] = [
       { name: "Municipal accounts", status: "roadmap", note: "Reconciliation by capture or upload. No municipal system integration is claimed." },
     ],
     deployment:
-      "This is a concept and solution design. No deployment is claimed. A project would begin with a site survey, a choice of compatible meters and gateway, and an agreed scope for connecting the readings to your property-management system.",
+      "Live: unit and main meter readings, the main-versus-unit comparison and the consumption dashboard are deployed at a residential development (client name withheld). Abnormal-consumption alerts, leak indicators, battery and connectivity monitoring, tenant visibility, charges and municipal reconciliation remain on the roadmap. A new project begins with a site survey, a choice of compatible meters and gateway, and an agreed scope.",
     faqs: [
-      { q: "Is this a product I can buy today?", a: "No. It is a solution concept at the roadmap stage. We can discuss designing one for your property." },
+      { q: "Is this a product I can buy today?", a: "Yes. The core metering dashboard is deployed at a residential development. Each property needs a site survey and compatible meters, so we scope it with you first." },
       { q: "Does a difference between the main meter and unit meters mean a leak?", a: "Not automatically. It is an estimate of communal or unaccounted-for use. Garden use, common-area use, meter error or a leak could each contribute. A person has to investigate." },
       { q: "What hardware is needed?", a: "Compatible smart meters, such as LoRaWAN-based water meters, and a gateway with coverage of the property. Suitability is assessed per site." },
-      { q: "How does it relate to Proplyst?", a: "Proplyst lists meter readings. This concept is designed to supply readings to it automatically. Proplyst belongs to GENBRIDGE (Pty) Ltd, so any integration is agreed with them." },
+      { q: "How does it relate to Proplyst?", a: "Proplyst lists meter readings. A connected-meter feed into Proplyst is possible but not yet built. Proplyst belongs to GENBRIDGE (Pty) Ltd, so any integration is agreed with them." },
       { q: "Can electricity be included?", a: "Yes, as a design goal, subject to compatible electricity meters being installed." },
     ],
     links: [{ label: "Visit Proplyst", href: platformUrls.proplyst }],
@@ -380,7 +380,7 @@ export const propertySolutions: Solution[] = [
     screenshots: [],
     seoTitle: "Smart Utility Metering for Properties - NextGen Intelligence",
     seoDescription:
-      "A concept for connected water and electricity meters feeding property records: unit and main meters, residual usage estimates and device monitoring.",
+      "Connected water meters for residential developments: unit and main meter readings, residual usage estimates and consumption dashboards. Deployed.",
   },
 
   {
@@ -393,12 +393,12 @@ export const propertySolutions: Solution[] = [
     heroTitle: "Careful administration for places of remembrance.",
     heroLead:
       "A specialised extension of property and asset-management technology for cemeteries and memorial parks: accurate plot records, orderly burial scheduling and clear communication with families, at a time when clarity and sensitivity matter most.",
-    productStatus: "roadmap",
-    verification: "concept",
-    proof: ["Concept and solution design", "No operating deployment is claimed"],
+    productStatus: "live",
+    verification: "reported",
+    proof: ["Deployed at a memorial park (client name withheld)", "Plot mapping, reservations, documents and family communication"],
     overview: [
       "Cemetery administration depends on exact records: which plot is available, which is reserved, who holds the right to it and when a burial is scheduled. Paper registers and spreadsheets make errors and delays more likely, and families feel those errors acutely.",
-      "This is a proposed solution built on the same ideas as property and asset management. It is at the roadmap stage. We do not claim that any cemetery operates it today.",
+      "A digital administration system built on the same ideas as property and asset management, deployed at a memorial park (client name withheld).",
       "The design emphasis is dignity. Communication is plain and respectful. Families deal with as few steps as possible, and staff have what they need to be accurate.",
     ],
     audience: ["Municipal and private cemeteries", "Memorial parks", "Religious and community burial societies", "Cemetery administrators and caretakers"],
@@ -410,7 +410,7 @@ export const propertySolutions: Solution[] = [
       "Receipts and allocation documents prepared by hand.",
     ],
     howItWorks: {
-      title: "An intended administration flow",
+      title: "How the administration flow works",
       steps: [
         { title: "Plots are mapped", body: "Each plot is recorded on a map with its status: available, reserved or occupied." },
         { title: "A family reserves or purchases", body: "The family's details and any plot package are recorded, and a digital receipt is issued." },
@@ -426,11 +426,11 @@ export const propertySolutions: Solution[] = [
         title: "Plots and records",
         intro: "One accurate record of every plot reduces double allocation and the stress of correcting it afterwards.",
         features: [
-          { name: "Digital cemetery administration", status: "roadmap", detail: "Plot, family and burial records in one system." },
-          { name: "Plot mapping", status: "roadmap", detail: "Plots shown on a map." },
-          { name: "Available, reserved and occupied records", status: "roadmap", detail: "Status kept current for each plot." },
+          { name: "Digital cemetery administration", status: "live", detail: "Plot, family and burial records in one system." },
+          { name: "Plot mapping", status: "live", detail: "Plots shown on a map." },
+          { name: "Available, reserved and occupied records", status: "live", detail: "Status kept current for each plot." },
           { name: "Family plot packages", status: "roadmap", detail: "Adjoining plots held together for a family." },
-          { name: "Customer and family records", status: "roadmap", detail: "Held under data-protection controls." },
+          { name: "Customer and family records", status: "live", detail: "Held under data-protection controls." },
         ],
       },
       {
@@ -438,10 +438,10 @@ export const propertySolutions: Solution[] = [
         title: "Reservations, payments and documents",
         intro: "Fewer visits and less paperwork for families, and a clear record for the administrator.",
         features: [
-          { name: "Plot reservation and purchase", status: "roadmap", detail: "Handled with a clear audit trail." },
-          { name: "Digital receipts", status: "roadmap", detail: "Issued when payment is recorded." },
-          { name: "Title deed or allocation documents", status: "roadmap", detail: "Generated where applicable." },
-          { name: "Supporting documentation", status: "roadmap", detail: "Stored against the plot and family." },
+          { name: "Plot reservation and purchase", status: "live", detail: "Handled with a clear audit trail." },
+          { name: "Digital receipts", status: "live", detail: "Issued when payment is recorded." },
+          { name: "Title deed or allocation documents", status: "live", detail: "Generated where applicable." },
+          { name: "Supporting documentation", status: "live", detail: "Stored against the plot and family." },
           { name: "Financial reporting", status: "roadmap", detail: "Income and outstanding amounts reported for management." },
         ],
       },
@@ -450,8 +450,8 @@ export const propertySolutions: Solution[] = [
         title: "Burials and maintenance",
         intro: "Staff work from a shared schedule instead of from memory.",
         features: [
-          { name: "Burial scheduling", status: "roadmap", detail: "A shared calendar of burials and plots." },
-          { name: "Burial notifications", status: "roadmap", detail: "Staff and families informed of confirmed arrangements." },
+          { name: "Burial scheduling", status: "live", detail: "A shared calendar of burials and plots." },
+          { name: "Burial notifications", status: "live", detail: "Staff and families informed of confirmed arrangements." },
           { name: "Plot maintenance subscriptions", status: "roadmap", detail: "Recurring maintenance tracked against each plot." },
           { name: "Staff operational dashboards", status: "roadmap", detail: "Daily work visible at a glance." },
         ],
@@ -480,11 +480,11 @@ export const propertySolutions: Solution[] = [
       { name: "Payment providers", status: "roadmap", note: "To be chosen with the operator." },
     ],
     deployment:
-      "This is a concept at the roadmap stage. There is no operating deployment, and no customer is named or implied. A first step would be to understand how your cemetery works today, then agree what to build.",
+      "Live at a memorial park (client name withheld): plot mapping, reservations and allocations, documents and receipts, burial scheduling and family communication. Other capabilities on this page remain on the roadmap. A new project starts by understanding how your cemetery works today.",
     faqs: [
-      { q: "Is this running at any cemetery?", a: "No. It is a proposed solution, and we make no claim of an operating deployment." },
+      { q: "Is this running at any cemetery?", a: "Yes — it is deployed at a memorial park. The client is not named." },
       { q: "How is sensitivity handled?", a: "Through design: few steps for families, plain language, accurate records and staff who can step in. Messaging is written with the operator." },
-      { q: "Is it part of Proplyst?", a: "It uses similar property and asset-management ideas, but is a separate NextGen concept. Proplyst belongs to GENBRIDGE (Pty) Ltd." },
+      { q: "Is it part of Proplyst?", a: "It uses similar property and asset-management ideas, but is a separate NextGen system. Proplyst belongs to GENBRIDGE (Pty) Ltd." },
       { q: "What about personal information?", a: "Family and burial records are personal information. Any build would handle them under POPIA-aligned controls." },
       { q: "Can languages other than English be used?", a: "Multilingual communication is a design goal. The languages are chosen with the operator." },
     ],
@@ -493,6 +493,6 @@ export const propertySolutions: Solution[] = [
     screenshots: [],
     seoTitle: "Cemetery and Memorial Park Management Software Concept",
     seoDescription:
-      "A concept for cemetery administration: plot mapping, reservations, burial scheduling and family communication, designed with dignity. Roadmap, not deployed.",
+      "Cemetery administration software: plot mapping, reservations, burial scheduling and family communication, designed with dignity. Deployed at a memorial park.",
   },
 ];

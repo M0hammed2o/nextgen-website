@@ -15,15 +15,16 @@ export const founderFocus: { title: string; body: string }[] = [
 ];
 
 export const founderIntro = {
-  role: "Software developer · Founder of NextGen Intelligence",
+  role: "Founder of NextGen Intelligence · Software, AI and computer-vision engineer · Technology consultant",
   location: "Durban, South Africa",
   /** Owner to confirm whether completed; wording deliberately describes current studies. */
   study: "Studying BCIS Application Development",
   summary: [
     "I build business software that runs in production — a multi-tenant restaurant platform with AI WhatsApp ordering, POS and payments, plus gym, inventory and construction systems — through NextGen Intelligence, the company I founded. I also work on GenBridge's property, fleet and construction platforms.",
-    "I'm most interested in software engineering, applied AI and automation: turning messy, manual business processes into reliable systems with clear data models, tests and honest operational limits.",
+    "My focus is enterprise software engineering, applied AI, computer vision and business automation: turning manual business processes into reliable systems with clear data models, tests and honest operational limits — and exploring autonomous systems through research with prospective partners. GenBridge's platforms (Proplyst, Fleet Governance, Construction) belong to GENBRIDGE (Pty) Ltd.",
   ],
-  lookingFor: "Software engineering and AI/ML internships and graduate opportunities.",
+  /** How he works with organisations (replaces the earlier job-seeking line, removed at the owner's request). */
+  engagement: "Leads NextGen Intelligence's engineering and consulting: enterprise software, business automation, AI agents and computer vision for organisations across South Africa, alongside research into autonomous systems.",
 };
 
 /** Technologies evidenced in repositories or deployed systems. Add others once evidence is linked. */

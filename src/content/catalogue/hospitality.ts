@@ -176,7 +176,7 @@ export const hospitalitySolutions: Solution[] = [
           { name: "Self-service ordering kiosks", status: "roadmap" },
           { name: "Customer-facing ordering interfaces", status: "roadmap" },
           { name: "AI voice ordering", status: "roadmap" },
-          { name: "Event and temporary vendor POS deployments", status: "roadmap" },
+          { name: "Event and temporary vendor POS deployments", status: "live", detail: "Multi-vendor events: tablet tills, payment links and per-vendor reporting." },
           { name: "AI manager assistant", status: "roadmap" },
           { name: "Advanced loyalty automation", status: "roadmap" },
         ],
@@ -200,7 +200,7 @@ export const hospitalitySolutions: Solution[] = [
       { name: "Xero", status: "roadmap" },
     ],
     deployment:
-      "The core point of sale, order board, manager dashboard and WhatsApp ordering are live and checked against the platform's source code and test suite. Till sessions, split payments, pay-by-link, receipts, printing, stock control and loyalty are built and being tested with real operators before general release. Delivery-platform integrations are in testing or planned, and kiosks, voice ordering and event-vendor POS are planned only. NextGen is not a bank or payment processor; payments are handled by the merchant's own payment-provider accounts.",
+      "The core point of sale, order board, manager dashboard and WhatsApp ordering are live and checked against the platform's source code and test suite. Till sessions, split payments, pay-by-link, receipts, printing, stock control and loyalty are built and being tested with real operators before general release. Delivery-platform integrations are in testing or planned, event-vendor POS deployments are live, and kiosks and voice ordering are planned only. NextGen is not a bank or payment processor; payments are handled by the merchant's own payment-provider accounts.",
     faqs: [
       {
         q: "What devices does it run on?",
@@ -208,7 +208,7 @@ export const hospitalitySolutions: Solution[] = [
       },
       {
         q: "Does it work for bakeries, butcheries and food stalls?",
-        a: "The core till, menu and stock engine suit any food business. Bakery production planning, butchery weight-based pricing and scale integration are on the roadmap, and event or temporary-vendor deployments are planned rather than available.",
+        a: "The core till, menu and stock engine suit any food business. Bakery production planning, butchery weight-based pricing and scale integration are on the roadmap, and event or temporary-vendor deployments are live.",
       },
       {
         q: "Is Uber Eats supported?",

@@ -40,7 +40,7 @@ const OurWork = () => {
       <PageHeader
         eyebrow="Our work"
         title="Technology implemented in real businesses."
-        lead="Client implementations across construction, industrial engineering, manufacturing, retail, property, fleet, fitness and workforce management — plus work in development and proposals, each clearly labelled. We don't publish results we can't verify."
+        lead="Client implementations across construction, industrial engineering, manufacturing, retail, hospitality, property, fleet, fitness and workforce management, each with its status labelled. We don't publish results we can't verify."
       />
 
       <section className="border-b border-border bg-card">
@@ -129,7 +129,7 @@ const OurWork = () => {
 
           {visibleProjects.length > 0 && (
             <>
-              <h2 className="mb-5 mt-14 text-xl">Anonymised projects, work in development and proposals</h2>
+              <h2 className="mb-5 mt-14 text-xl">Anonymised client implementations</h2>
               <ul className="grid gap-5 md:grid-cols-2">
                 {visibleProjects.map((p) => (
                   <li key={p.id} className="card-quiet flex flex-col p-7">

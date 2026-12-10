@@ -77,12 +77,12 @@ Page: https://nextgenintelligence.co.za/solutions/restaurant-pos
 - Uber Eats and Mr D: Uber Eats & Mr D daily report import for stock and reconciliation (In testing); Uber Eats direct order integration (orders into POS and kitchen) (In testing); Mr D direct order integration (Roadmap)
 - Accounting: Order and sales CSV export (Live); Xero accounting integration (Roadmap)
 - Bakeries and butcheries: Recipes and ingredient tracking (shared stock engine) (In testing); Bakery production planning and quantities (Roadmap); Weight-based pricing at checkout for butcheries (Roadmap); Scale integration (Roadmap)
-- Also on the roadmap: Self-service ordering kiosks (Roadmap); Customer-facing ordering interfaces (Roadmap); AI voice ordering (Roadmap); Event and temporary vendor POS deployments (Roadmap); AI manager assistant (Roadmap); Advanced loyalty automation (Roadmap)
+- Also on the roadmap: Self-service ordering kiosks (Roadmap); Customer-facing ordering interfaces (Roadmap); AI voice ordering (Roadmap); Event and temporary vendor POS deployments (Live); AI manager assistant (Roadmap); Advanced loyalty automation (Roadmap)
 - Integrations: Yoco (Live); PayFast (Live); iKhokha (Live); Stitch (Live); Direct EFT (Live); Uber Eats (In testing); Mr D (Roadmap); Xero (Roadmap)
-- Status: The core point of sale, order board, manager dashboard and WhatsApp ordering are live and checked against the platform's source code and test suite. Till sessions, split payments, pay-by-link, receipts, printing, stock control and loyalty are built and being tested with real operators before general release. Delivery-platform integrations are in testing or planned, and kiosks, voice ordering and event-vendor POS are planned only. NextGen is not a bank or payment processor; payments are handled by the merchant's own payment-provider accounts.
+- Status: The core point of sale, order board, manager dashboard and WhatsApp ordering are live and checked against the platform's source code and test suite. Till sessions, split payments, pay-by-link, receipts, printing, stock control and loyalty are built and being tested with real operators before general release. Delivery-platform integrations are in testing or planned, event-vendor POS deployments are live, and kiosks and voice ordering are planned only. NextGen is not a bank or payment processor; payments are handled by the merchant's own payment-provider accounts.
 - Common questions:
   - Q: What devices does it run on? A: It runs in the browser, so it can be used on supported tablets, computers, laptops and phones. Receipt and kitchen-ticket printing needs a compatible thermal printer to be set up.
-  - Q: Does it work for bakeries, butcheries and food stalls? A: The core till, menu and stock engine suit any food business. Bakery production planning, butchery weight-based pricing and scale integration are on the roadmap, and event or temporary-vendor deployments are planned rather than available.
+  - Q: Does it work for bakeries, butcheries and food stalls? A: The core till, menu and stock engine suit any food business. Bakery production planning, butchery weight-based pricing and scale integration are on the roadmap, and event or temporary-vendor deployments are live.
   - Q: Is Uber Eats supported? A: An Uber Eats integration is in testing. Uber Eats requires its own approval before an integration may take live orders, so please do not plan around it until we confirm. A daily report import for stock reconciliation is also in testing. Mr D has no public partner API, so direct integration is on the roadmap only.
   - Q: Are you a payment processor? A: No. NextGen is not a bank or payment processor. Payment links use providers such as Yoco, PayFast, iKhokha and Stitch, and which of them you can use depends on your own merchant account with each provider.
 
@@ -177,39 +177,39 @@ Page: https://nextgenintelligence.co.za/solutions/proplyst
   - Q: Is the WhatsApp tenant agent available? A: Proplyst publishes a shared-number WhatsApp channel for reaching owners and tenants. The AI tenant agent described on this page is not published by Proplyst and is labelled Roadmap. It shows how such an assistant can be designed, with firm limits on what it may disclose or approve.
   - Q: Is Proplyst accredited trust accounting software? A: We do not make that claim. Proplyst describes double-entry accounting for South African landlords, trusts and agencies. If you hold funds that carry specific legal requirements, confirm them with Proplyst and your accountant.
 
-### Smart Utility Metering — Roadmap
+### Smart Utility Metering — Live
 
-A connected-infrastructure concept for multi-unit properties: a main meter and unit meters reporting to one dashboard, so consumption is visible, recoveries are accurate and unusual usage is investigated sooner.
+Connected metering for multi-unit properties: a main meter and unit meters reporting to one dashboard, so consumption is visible, recoveries are accurate and unusual usage is investigated sooner. Deployed at a residential development.
 
 Page: https://nextgenintelligence.co.za/solutions/smart-utility-metering
 
-- Reading collection: Unit meter readings (Roadmap); Main property meter readings (Roadmap); LoRaWAN-based water meters (Roadmap); Water and electricity consumption (Roadmap)
-- Analysis and reconciliation: Main meter against unit meters (Roadmap); Usage dashboards and monthly consumption reports (Roadmap); Configurable utility charges (Roadmap); Municipal account reconciliation (Roadmap); Tenant-specific usage visibility (Roadmap)
+- Reading collection: Unit meter readings (Live); Main property meter readings (Live); LoRaWAN-based water meters (Roadmap); Water and electricity consumption (Roadmap)
+- Analysis and reconciliation: Main meter against unit meters (Live); Usage dashboards and monthly consumption reports (Live); Configurable utility charges (Roadmap); Municipal account reconciliation (Roadmap); Tenant-specific usage visibility (Roadmap)
 - Alerts and device health: Abnormal consumption alerts (Roadmap); Potential leak indicators (Roadmap); Battery monitoring (Roadmap); Connectivity monitoring (Roadmap)
 - Integrations: Proplyst meter readings (Roadmap); LoRaWAN water meters (Roadmap); Municipal accounts (Roadmap)
-- Status: This is a concept and solution design. No deployment is claimed. A project would begin with a site survey, a choice of compatible meters and gateway, and an agreed scope for connecting the readings to your property-management system.
+- Status: Live: unit and main meter readings, the main-versus-unit comparison and the consumption dashboard are deployed at a residential development (client name withheld). Abnormal-consumption alerts, leak indicators, battery and connectivity monitoring, tenant visibility, charges and municipal reconciliation remain on the roadmap. A new project begins with a site survey, a choice of compatible meters and gateway, and an agreed scope.
 - Common questions:
-  - Q: Is this a product I can buy today? A: No. It is a solution concept at the roadmap stage. We can discuss designing one for your property.
+  - Q: Is this a product I can buy today? A: Yes. The core metering dashboard is deployed at a residential development. Each property needs a site survey and compatible meters, so we scope it with you first.
   - Q: Does a difference between the main meter and unit meters mean a leak? A: Not automatically. It is an estimate of communal or unaccounted-for use. Garden use, common-area use, meter error or a leak could each contribute. A person has to investigate.
   - Q: What hardware is needed? A: Compatible smart meters, such as LoRaWAN-based water meters, and a gateway with coverage of the property. Suitability is assessed per site.
-  - Q: How does it relate to Proplyst? A: Proplyst lists meter readings. This concept is designed to supply readings to it automatically. Proplyst belongs to GENBRIDGE (Pty) Ltd, so any integration is agreed with them.
+  - Q: How does it relate to Proplyst? A: Proplyst lists meter readings. A connected-meter feed into Proplyst is possible but not yet built. Proplyst belongs to GENBRIDGE (Pty) Ltd, so any integration is agreed with them.
 
-### Cemetery and Memorial Park Management — Roadmap
+### Cemetery and Memorial Park Management — Live
 
 A specialised extension of property and asset-management technology for cemeteries and memorial parks: accurate plot records, orderly burial scheduling and clear communication with families, at a time when clarity and sensitivity matter most.
 
 Page: https://nextgenintelligence.co.za/solutions/cemetery-management
 
-- Plots and records: Digital cemetery administration (Roadmap); Plot mapping (Roadmap); Available, reserved and occupied records (Roadmap); Family plot packages (Roadmap); Customer and family records (Roadmap)
-- Reservations, payments and documents: Plot reservation and purchase (Roadmap); Digital receipts (Roadmap); Title deed or allocation documents (Roadmap); Supporting documentation (Roadmap); Financial reporting (Roadmap)
-- Burials and maintenance: Burial scheduling (Roadmap); Burial notifications (Roadmap); Plot maintenance subscriptions (Roadmap); Staff operational dashboards (Roadmap)
+- Plots and records: Digital cemetery administration (Live); Plot mapping (Live); Available, reserved and occupied records (Live); Family plot packages (Roadmap); Customer and family records (Live)
+- Reservations, payments and documents: Plot reservation and purchase (Live); Digital receipts (Live); Title deed or allocation documents (Live); Supporting documentation (Live); Financial reporting (Roadmap)
+- Burials and maintenance: Burial scheduling (Live); Burial notifications (Live); Plot maintenance subscriptions (Roadmap); Staff operational dashboards (Roadmap)
 - Families and communication: WhatsApp-assisted communication (Roadmap); Multilingual communication (Roadmap); Digital navigation to a burial plot (Roadmap); Customer portal and cemetery website integration (Roadmap)
 - Integrations: WhatsApp (Roadmap); Payment providers (Roadmap)
-- Status: This is a concept at the roadmap stage. There is no operating deployment, and no customer is named or implied. A first step would be to understand how your cemetery works today, then agree what to build.
+- Status: Live at a memorial park (client name withheld): plot mapping, reservations and allocations, documents and receipts, burial scheduling and family communication. Other capabilities on this page remain on the roadmap. A new project starts by understanding how your cemetery works today.
 - Common questions:
-  - Q: Is this running at any cemetery? A: No. It is a proposed solution, and we make no claim of an operating deployment.
+  - Q: Is this running at any cemetery? A: Yes — it is deployed at a memorial park. The client is not named.
   - Q: How is sensitivity handled? A: Through design: few steps for families, plain language, accurate records and staff who can step in. Messaging is written with the operator.
-  - Q: Is it part of Proplyst? A: It uses similar property and asset-management ideas, but is a separate NextGen concept. Proplyst belongs to GENBRIDGE (Pty) Ltd.
+  - Q: Is it part of Proplyst? A: It uses similar property and asset-management ideas, but is a separate NextGen system. Proplyst belongs to GENBRIDGE (Pty) Ltd.
   - Q: What about personal information? A: Family and burial records are personal information. Any build would handle them under POPIA-aligned controls.
 
 ### Construction Management — Live
