@@ -42,3 +42,10 @@ npx wrangler secret put RESEND_API_KEY
 npm run deploy:production
 ```
 `deploy:production` refuses to build while any legal document in `src/content/legal/` is still a draft — approve them first (see `docs/LEGAL_REVIEW.md`). Then repeat step 3 against https://nextgenintelligence.co.za. Rollback: `npx wrangler rollback` (or redeploy `main`).
+
+## Addendum 2026-12-10 — two staging options
+
+1. **Vercel preview (already happening):** every push to a non-`main` branch creates a Vercel preview deployment, protected by Vercel Authentication. With `vercel.json` the redesign builds with `npm run build:vercel`, which treats previews as staging (noindex) and production as production (legal-approval guard). To let automated QA reach a protected preview, create a *Protection Bypass for Automation* secret in Vercel and share it with the QA run via an environment variable (never commit it).
+2. **Cloudflare staging worker:** `npx wrangler login` (owner) then `npm run deploy:staging` — a separate `*.workers.dev` worker that never touches production. Note that a `workers.dev` URL is public (noindex only) unless Cloudflare Access is added.
+
+Production deploys happen when `main` changes on GitHub (Vercel). Merging the redesign into `main` requires the owner's approval; a production build refuses to run while legal documents are drafts, so the Vercel production deployment would fail safely and the current site would stay live.

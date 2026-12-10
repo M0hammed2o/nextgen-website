@@ -30,3 +30,11 @@ Browser form → `POST /api/contact` (Cloudflare Worker) → validation (shared 
 ## Known limits
 
 The Workers rate limit is per Cloudflare location and approximate (by design). Turnstile adds a stronger bot check if spam appears.
+
+## Addendum 2026-12-10 — hosting and DNS reality
+
+- **Production is on Vercel and DNS is on Vercel DNS** (not Cloudflare). Add the Resend records in **Vercel → Domains → nextgenintelligence.co.za → DNS records**, not in Cloudflare.
+- Add only Resend's records on the `send` subdomain and the `resend._domainkey` DKIM record. **Do not change the root MX records** (`aspmx1/aspmx2.migadu.com`) or the root SPF used by Migadu. If you add DMARC and a `_dmarc` record already exists, edit it carefully rather than adding a second one.
+- On Vercel the form posts to `api/contact.ts` (an Edge Function using the same handler as the Worker). Set **Vercel → Project → Settings → Environment Variables**: `RESEND_API_KEY` (Preview first, Production only after approval), optionally `CONTACT_FROM`, `CONTACT_TO`, `TURNSTILE_SECRET_KEY`. Never paste the key into chat, code or commits.
+- Rate limiting on Vercel uses the in-memory fallback (per instance) rather than the Cloudflare binding; enable Turnstile if spam appears.
+- Status 2026-12-10: no Resend key exists in any environment; the endpoint returns 503 `not_configured` and the form shows an honest error (verified in browser QA). No test enquiry has been sent.

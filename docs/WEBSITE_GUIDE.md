@@ -1,12 +1,14 @@
 # NextGen Intelligence website — architecture and operating guide
 
-Branch `redesign/2026-enterprise` (child of `redesign/2026-brand`). Production is untouched. This guide is the starting point for anyone maintaining the site.
+Branch `redesign/2026-enterprise` (child of `redesign/2026-brand`). This guide is the starting point for anyone maintaining the site.
+
+> **Hosting note (verified 2026-12-10):** production `nextgenintelligence.co.za` is served by **Vercel** from GitHub `main`, with DNS on Vercel DNS — not Cloudflare. The redesign deploys on either: `vercel.json` + `api/contact.ts` (Vercel) or `wrangler.jsonc` + `worker/` (Cloudflare staging worker). The only production change made so far is the Business Hub verification tag (`main` = `2c023a6`). See `docs/AI_DISCOVERABILITY.md` and `docs/PRODUCTION_READINESS.md`.
 
 ## 1. Architecture
 
 - **Stack (unchanged):** Vite + React 18 + TypeScript, Tailwind CSS, React Router, Cloudflare Worker with static assets, Resend for contact email, Vitest, Playwright + axe.
 - **Content-driven:** every page renders plain data from `src/content/`. Components never hold product facts, client names or URLs.
-- **Build:** `vite build` → `scripts/seo/generate.ts` (run through `scripts/run-ts.mjs`, which bundles it with esbuild) writes:
+- **Build:** `vite build` + `vite build --ssr src/entry-server.tsx` (full-content prerendering) → `scripts/seo/generate.ts` (run through `scripts/run-ts.mjs`, which bundles it with esbuild) writes:
   - `dist/<route>.html` for every route, with its own title, description, canonical, Open Graph and JSON-LD (Organization, BreadcrumbList, Service, FAQPage);
   - static, no-JavaScript HTML for the six legal documents;
   - `sitemap.xml` and `llms.txt`;

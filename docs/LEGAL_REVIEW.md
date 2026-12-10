@@ -86,3 +86,11 @@ Search tooling returned result snippets; full statutory text was **not** read en
 - New pages: Cookies, Acceptable Use, Responsible AI.
 - All invented or unverified commercial figures and security specifics were removed (see §3).
 - The old static `public/*.html` pages are **not** changed by this work. Until the build generates them from `src/content/legal/`, they still contain the old claims, including the Meta callback. Whoever owns the generation step must make sure Meta reviewers and visitors see the same text.
+
+## Addendum 2026-12-10 — Meta data-deletion callback: integration verification required
+
+The previously published `data-deletion.html` states that a Meta data-deletion callback is supported. **This website repository contains no such endpoint**, but that does not prove the callback is absent from the wider NextGen platform (for example the restaurant backend or another service may implement it). Those repositories were deliberately not inspected.
+
+- **Owner action:** confirm in the Meta App Dashboard which *Data Deletion* option is configured for each app (instructions URL vs callback URL), and, if a callback URL is configured, which service implements it and whether it has been tested.
+- **Until confirmed**, the redesigned draft describes email-based deletion requests only and makes no callback claim. If a working callback exists, add a factual sentence (and the status-check URL Meta requires) before approving the policy.
+- Current production (Vercel, `main`) serves the old pages at `/privacy.html`, `/terms.html` and `/data-deletion.html` (HTTP 200), while `/privacy`, `/terms` and `/data-deletion` return **404** — check which URLs are registered with Meta. The redesign serves all six policies at the extensionless paths.
