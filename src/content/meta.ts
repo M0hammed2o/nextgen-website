@@ -97,7 +97,7 @@ export const pageMeta: Record<string, PageMeta> = {
     title: "Responsible AI Policy",
     description: "How NextGen Intelligence designs, tests and oversees artificial intelligence in its products and client work.",
   },
-  "/payment/success": { title: "Payment received", description: "Your payment was received.", noindex: true },
+  "/payment/success": { title: "Returned from payment", description: "You have returned from the payment page. Your order is confirmed once the payment provider confirms payment.", noindex: true },
   "/payment/cancelled": { title: "Payment cancelled", description: "Your payment was cancelled.", noindex: true },
   "*": { title: "Page not found", description: "The page you were looking for could not be found.", noindex: true },
   "/founder": {

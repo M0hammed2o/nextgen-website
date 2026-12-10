@@ -17,10 +17,26 @@ const SHOT_WIDTHS = new Set((process.env.SHOT_WIDTHS || "390,768,1440").split(",
 fs.mkdirSync(OUT, { recursive: true });
 
 const results = { base: BASE, pages: [], failures: [], checks: {} };
+// Protected Vercel previews: pass the "Protection Bypass for Automation" secret via VERCEL_BYPASS (never commit it).
+const BYPASS = process.env.VERCEL_BYPASS || "";
+const bypassHeaders = BYPASS ? { "x-vercel-protection-bypass": BYPASS, "x-vercel-set-bypass-cookie": "true" } : {};
+const _fetch = globalThis.fetch;
+globalThis.fetch = (url, opts = {}) => _fetch(url, { ...opts, headers: { ...bypassHeaders, ...(opts.headers || {}) } });
 const fail = (entry) => results.failures.push(entry);
 
 (async () => {
-  const browser = await chromium.launch();
+  const raw = await chromium.launch();
+  // Every page/context carries the bypass header when VERCEL_BYPASS is set.
+  const browser = {
+    newPage: async (o = {}) => {
+      const ctx = await raw.newContext({ ...o, extraHTTPHeaders: bypassHeaders });
+      const page = await ctx.newPage();
+      page.on("close", () => ctx.close().catch(() => {}));
+      return page;
+    },
+    newContext: (o = {}) => raw.newContext({ ...o, extraHTTPHeaders: bypassHeaders }),
+    close: () => raw.close(),
+  };
 
   // ---- route list from sitemap ----
   const sm = await (await fetch(`${BASE}/sitemap.xml`)).text();
