@@ -36,11 +36,19 @@ const Contact = () => {
     email: "",
     phone: "",
     company: "",
-    topic: isTopic(initialTopic) ? initialTopic : "",
+    // Query-string values are applied after mount (below) so hydration of the prerendered page matches.
+    topic: "",
     industry: "",
     preferredContact: "",
-    message: wantsPricing ? "I'd like pricing information for " : "",
+    message: "",
   });
+  useEffect(() => {
+    setFields((f) => ({
+      ...f,
+      topic: f.topic || (isTopic(initialTopic) ? initialTopic : ""),
+      message: f.message || (wantsPricing ? "I'd like pricing information for " : ""),
+    }));
+  }, [initialTopic, wantsPricing]);
   const [honeypot, setHoneypot] = useState("");
   const [errors, setErrors] = useState<Errors>({});
   const [state, setState] = useState<State>("idle");

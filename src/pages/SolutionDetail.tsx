@@ -192,7 +192,7 @@ const SolutionDetail = () => {
                       height={shot.height}
                       loading="lazy"
                       decoding="async"
-                      className="h-auto w-full max-w-[300px] rounded-md bg-white shadow-[0_12px_30px_-16px_rgba(32,36,38,0.4)]"
+                      className="h-auto w-full max-w-[300px] self-start rounded-md bg-white shadow-[0_12px_30px_-16px_rgba(32,36,38,0.4)]"
                     />
                   </div>
                   <figcaption className="border-t border-border bg-card px-5 py-4 text-sm text-muted-foreground">{shot.caption}</figcaption>

@@ -209,6 +209,7 @@ const fail = (entry) => results.failures.push(entry);
   await step('contact form', async () => {
     const c = await browser.newPage({ viewport: { width: 1440, height: 900 } });
     await c.goto(BASE + "/contact?topic=proplyst", { waitUntil: "networkidle" });
+    await c.waitForFunction(() => document.querySelector("#contact-topic")?.value === "proplyst", null, { timeout: 5000 }).catch(() => {});
     const preselected = await c.locator("#contact-topic").inputValue();
     const options = await c.locator("#contact-topic option").allTextContents();
     await c.getByRole("button", { name: /send message/i }).click();
@@ -242,7 +243,8 @@ const fail = (entry) => results.failures.push(entry);
   // ---- interactive illustration controls ----
   await step('interactive illustration controls', async () => {
     const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
-    await page.goto(BASE + "/solutions/whatsapp-ordering", { waitUntil: "networkidle" });
+    await page.goto(BASE + "/solutions/whatsapp-ordering", { waitUntil: "load", timeout: 60000 });
+    await page.waitForSelector("h1");
     const label = await page.getByText("Illustrative · sample data").first().isVisible();
     results.checks.illustration = { labelledIllustrative: label };
     if (!label) fail({ illustration: results.checks.illustration });
