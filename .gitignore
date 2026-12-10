@@ -19,3 +19,5 @@ e2e/screenshots
 .dev.vars
 e2e/qa-run.log
 dist-server
+e2e/screenshots-interactions
+e2e/qa-interactions.log

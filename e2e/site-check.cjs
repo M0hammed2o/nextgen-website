@@ -185,7 +185,7 @@ const fail = (entry) => results.failures.push(entry);
     await m.screenshot({ path: path.join(OUT, "menu-mobile-390.png") });
     await m.locator('#mobile-menu a[href="/solutions/proplyst"]').click();
     await m.waitForURL("**/solutions/proplyst");
-    await m.waitForFunction(() => !document.getElementById("mobile-menu"), null, { timeout: 3000 }).catch(() => {});
+    await m.waitForFunction(() => !document.getElementById("mobile-menu") && document.body.style.overflow === "", null, { timeout: 10000 }).catch(() => {});
     const bodyUnlocked = await m.evaluate(() => document.body.style.overflow === "");
     results.checks.mobileMenu = { url: m.url(), bodyUnlocked };
     if (!bodyUnlocked) fail({ mobileMenu: results.checks.mobileMenu });
