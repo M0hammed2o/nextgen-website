@@ -37,6 +37,7 @@ export const companyLinks = [
   { label: "Our work", to: "/our-work" },
   { label: "Research and innovation", to: "/research" },
   { label: "Strategic partnerships", to: "/partnerships" },
+  { label: "Knowledge Centre", to: "/insights" },
   { label: "GenBridge", to: "/genbridge" },
   { label: "Trust and security", to: "/trust" },
   { label: "Contact us", to: "/contact" },

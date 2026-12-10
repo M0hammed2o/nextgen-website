@@ -78,6 +78,8 @@ export const contactSchema = z.object({
     .trim()
     .min(10, "Please tell us a little more (at least 10 characters).")
     .max(3000, "Message is too long (3000 characters max)."),
+  /** First-touch referral category (src/lib/referral.ts) — analytics only */
+  source: z.string().max(200).optional().default(""),
   /** Honeypot — must stay empty */
   website: z.string().max(0).optional().default(""),
   /** ms timestamp when the form was rendered */

@@ -48,7 +48,7 @@ Vite + React 18 + TypeScript, Tailwind CSS, shadcn/ui (Button only), react-route
 - **Client names come only from `src/content/clients.ts`** (owner-provided 2026-12-09). Text names only; logos, screenshots and case studies need the matching permission set to `approved`. Never name privately operated gyms or Proplyst users.
 - Screenshots must be genuine and use demo data only.
 - Revised legal documents are drafts (`approval: "draft"`); production builds refuse to run until the owner approves them.
-- Founder portfolio stays at `/founder`, linked only from the About page.
+- Founder portfolio at `/founder` (linked from About and the footer). Academic wording: "Studying BCIS Application Development" until the owner confirms completion.
 
 ## Design system
 

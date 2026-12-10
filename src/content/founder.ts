@@ -4,10 +4,21 @@
  * need the founder's confirmation before production.
  */
 
+/** Professional focus areas (shown on /founder and mirrored in the Person structured data). */
+export const founderFocus: { title: string; body: string }[] = [
+  { title: "Enterprise software engineering", body: "Multi-tenant platforms, operational dashboards and integrations built and run through NextGen Intelligence." },
+  { title: "Artificial intelligence and AI agents", body: "Menu-grounded WhatsApp ordering and business-specific agents with human approval and audit trails." },
+  { title: "Computer vision and industrial monitoring", body: "AI camera monitoring implementations in construction and industrial settings, and progress-monitoring research." },
+  { title: "Business transformation", body: "Analysing how organisations operate and replacing manual processes with reliable systems." },
+  { title: "Property and construction technology", body: "Construction procurement automation, and involvement in building GenBridge's Proplyst and construction platforms." },
+  { title: "Autonomous systems research", body: "Early research into drone mission planning and coordination, explored with prospective partners." },
+];
+
 export const founderIntro = {
   role: "Software developer · Founder of NextGen Intelligence",
   location: "Durban, South Africa",
-  study: "BCIS Application Development",
+  /** Owner to confirm whether completed; wording deliberately describes current studies. */
+  study: "Studying BCIS Application Development",
   summary: [
     "I build business software that runs in production — a multi-tenant restaurant platform with AI WhatsApp ordering, POS and payments, plus gym, inventory and construction systems — through NextGen Intelligence, the company I founded. I also work on GenBridge's property, fleet and construction platforms.",
     "I'm most interested in software engineering, applied AI and automation: turning messy, manual business processes into reliable systems with clear data models, tests and honest operational limits.",

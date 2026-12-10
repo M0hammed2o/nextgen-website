@@ -6,7 +6,7 @@ import { Seo } from "@/components/site/Seo";
 import { pageMeta } from "@/content/meta";
 import { LogoMark } from "@/components/brand/Logo";
 import { StageBadge } from "@/components/site/StatusBadge";
-import { caseStudies, founderIntro, skillGroups } from "@/content/founder";
+import { caseStudies, founderFocus, founderIntro, skillGroups } from "@/content/founder";
 import { projects } from "@/content/projects";
 import { site } from "@/content/site";
 
@@ -75,6 +75,23 @@ const Founder = () => {
                 </Button>
               </div>
             </div>
+          </div>
+        </section>
+
+        <section className="section border-b border-border py-16 md:py-20" aria-labelledby="focus-h">
+          <div className="container-site">
+            <h2 id="focus-h" className="text-2xl md:text-3xl">Areas of focus</h2>
+            <p className="mt-2 max-w-2xl text-muted-foreground">
+              Founder of <Link to="/" className="link-ink">NextGen Intelligence</Link>, Durban. Current work and research areas:
+            </p>
+            <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {founderFocus.map((f) => (
+                <li key={f.title} className="card-quiet p-6">
+                  <h3 className="text-base">{f.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{f.body}</p>
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
 

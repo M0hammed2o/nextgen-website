@@ -18,3 +18,4 @@ e2e/screenshots
 .wrangler
 .dev.vars
 e2e/qa-run.log
+dist-server

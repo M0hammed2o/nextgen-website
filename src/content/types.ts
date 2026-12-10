@@ -221,3 +221,35 @@ export interface LegalDoc {
   approval: "draft" | "approved";
   sections: LegalSection[];
 }
+
+/* ---------------- Knowledge Centre ---------------- */
+
+export interface ArticleSource {
+  title: string;
+  publisher: string;
+  url: string;
+  /** ISO date the source was checked */
+  accessed: string;
+}
+
+export interface Article {
+  slug: string;
+  title: string;
+  /** Meta description, ≤160 characters */
+  description: string;
+  /** 2–3 sentence standfirst shown under the title */
+  summary: string;
+  category: "Hospitality" | "Property" | "Construction" | "Industrial AI" | "Fleet" | "AI and automation" | "Security and privacy" | "Software" | "Research";
+  /** ISO dates */
+  published: string;
+  updated: string;
+  readingMinutes: number;
+  /** Organisation byline only — never a personal name without the owner's approval */
+  author: "NextGen Intelligence";
+  schemaType: "Article" | "TechArticle";
+  /** Solution slugs or services/<slug> */
+  related: string[];
+  /** Body uses the same blocks as legal documents (p, h3, ul, ol, callout; inline [text](url) links) */
+  sections: LegalSection[];
+  sources: ArticleSource[];
+}

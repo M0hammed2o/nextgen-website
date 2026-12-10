@@ -37,7 +37,7 @@ const Footer = () => (
           <FooterCol title="Services" items={orderedServices.map((s) => ({ label: s.shortName, to: `/services/${s.slug}` }))} />
           <FooterCol title="Industries" items={industryPages.map((p) => ({ label: p.name, to: `/industries/${p.slug}` }))} />
         </div>
-        <FooterCol title="Company" items={[...companyLinks, { label: "FAQ", to: "/faq" }, { label: "Support", to: "/support" }, { label: "Pricing approach", to: "/pricing" }]} />
+        <FooterCol title="Company" items={[...companyLinks, { label: "Founder", to: "/founder" }, { label: "FAQ", to: "/faq" }, { label: "Support", to: "/support" }, { label: "Pricing approach", to: "/pricing" }]} />
         <div className="space-y-10">
           <FooterCol title="Legal" items={legalIndex.map((d) => ({ label: d.title, to: d.path }))} />
           <nav aria-label="Platforms">

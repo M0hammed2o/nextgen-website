@@ -73,9 +73,6 @@
     text-wrap: balance;
   }
 
-  p {
-    text-wrap: pretty;
-  }
 
   code,
   pre {

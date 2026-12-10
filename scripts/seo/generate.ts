@@ -8,25 +8,36 @@
  *  4. --env=staging: noindex everywhere (meta, robots.txt, X-Robots-Tag header).
  *     --env=production: refuses to build while any legal document is still a draft.
  */
-import { readFileSync, writeFileSync, mkdirSync, appendFileSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync, appendFileSync, existsSync } from "node:fs";
+import { pathToFileURL } from "node:url";
 import { resolve, dirname } from "node:path";
 import { pageMeta } from "../../src/content/meta";
-import { solutions } from "../../src/content/solutions";
-import { services } from "../../src/content/services";
 import { legalDocs } from "../../src/content/legal";
-import { solutionGroups } from "../../src/content/navigation";
-import { industryPages } from "../../src/content/industryPages";
 import { buildLlmsTxt } from "../../src/content/discoverability";
+import { buildGraph, buildRoutes, type SeoRoute } from "../../src/content/seo-graph";
 import { site } from "../../src/content/site";
-import type { Faq, LegalBlock, LegalDoc } from "../../src/content/types";
+import type { LegalBlock, LegalDoc } from "../../src/content/types";
 import { inlineToHtml } from "../../src/lib/legal-inline";
 
-const env = (process.argv.find((a) => a.startsWith("--env="))?.split("=")[1] ?? "local") as "local" | "staging" | "production";
+const envArg = process.argv.find((a) => a.startsWith("--env="))?.split("=")[1] ?? "local";
+// --env=vercel maps Vercel's environment: production deployments get the legal-approval guard,
+// preview deployments are treated as staging (noindex everywhere).
+const env = (envArg === "vercel" ? (process.env.VERCEL_ENV === "production" ? "production" : process.env.VERCEL_ENV === "preview" ? "staging" : "local") : envArg) as
+  | "local"
+  | "staging"
+  | "production";
 const SITE = site.url;
 const BRAND = site.name;
 const root = resolve(process.cwd());
 const dist = resolve(root, "dist");
-const template = readFileSync(resolve(dist, "index.html"), "utf8");
+import { readdirSync } from "node:fs";
+// Preload the primary Latin text font so prerendered text paints with Geist sooner (improves LCP).
+const fontFile = readdirSync(resolve(dist, "assets")).find((f) => /^geist-latin-wght-normal-.*\.woff2$/.test(f));
+const template = readFileSync(resolve(dist, "index.html"), "utf8").replace(
+  "</head>",
+  () => (fontFile ? `  <link rel="preload" href="/assets/${fontFile}" as="font" type="font/woff2" crossorigin>
+  </head>` : "</head>"),
+);
 const noindexAll = env === "staging";
 
 if (env === "production") {
@@ -45,100 +56,21 @@ const fullTitle = (t: string) => (t.includes(BRAND) ? t : `${t} | ${BRAND}`);
 const urlOf = (path: string) => `${SITE}${path === "/" ? "/" : path}`;
 const jsonLd = (data: unknown) => `<script type="application/ld+json">${JSON.stringify(data).replace(/</g, "\\u003c")}</script>`;
 
-interface Route {
-  path: string;
-  title: string;
-  description: string;
-  noindex?: boolean;
-  crumbs?: { name: string; path: string }[];
-  faqs?: Faq[];
-  service?: { name: string; description: string; category?: string };
-}
-
-const legalPaths = new Set(legalDocs.map((d) => d.path));
-const routes: Route[] = Object.entries(pageMeta)
-  .filter(([path]) => path !== "*" && !legalPaths.has(path))
-  .map(([path, m]) => ({ path, ...m, crumbs: path === "/" ? undefined : [{ name: m.title.split(" — ")[0], path }] }));
-
-for (const s of solutions) {
-  routes.push({
-    path: `/solutions/${s.slug}`,
-    title: s.seoTitle,
-    description: s.seoDescription,
-    crumbs: [
-      { name: "Solutions", path: "/solutions" },
-      { name: s.shortName, path: `/solutions/${s.slug}` },
-    ],
-    faqs: s.faqs,
-    service: { name: s.name, description: s.seoDescription, category: solutionGroups.find((g) => g.slugs.includes(s.slug))?.title },
-  });
-}
-for (const s of services) {
-  routes.push({
-    path: `/services/${s.slug}`,
-    title: s.seoTitle,
-    description: s.seoDescription,
-    crumbs: [
-      { name: "Services", path: "/services" },
-      { name: s.shortName, path: `/services/${s.slug}` },
-    ],
-    faqs: s.faqs,
-    service: { name: s.name, description: s.seoDescription },
-  });
-}
-
-for (const p of industryPages) {
-  routes.push({
-    path: `/industries/${p.slug}`,
-    title: p.seoTitle,
-    description: p.seoDescription,
-    crumbs: [
-      { name: "Industries", path: "/solutions" },
-      { name: p.name, path: `/industries/${p.slug}` },
-    ],
-  });
-}
-
-const structured = (r: Route) => {
-  const out: string[] = [];
-  if (r.crumbs) {
-    out.push(
-      jsonLd({
-        "@context": "https://schema.org",
-        "@type": "BreadcrumbList",
-        itemListElement: [{ name: "Home", path: "/" }, ...r.crumbs].map((c, i) => ({ "@type": "ListItem", position: i + 1, name: c.name, item: urlOf(c.path) })),
-      }),
-    );
-  }
-  if (r.service) {
-    out.push(
-      jsonLd({
-        "@context": "https://schema.org",
-        "@type": "Service",
-        name: r.service.name,
-        description: r.service.description,
-        ...(r.service.category ? { category: r.service.category } : {}),
-        areaServed: "ZA",
-        provider: { "@type": "Organization", name: site.legalName, url: SITE },
-        url: urlOf(r.path),
-      }),
-    );
-  }
-  if (r.faqs && r.faqs.length) {
-    out.push(
-      jsonLd({
-        "@context": "https://schema.org",
-        "@type": "FAQPage",
-        mainEntity: r.faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
-      }),
-    );
-  }
-  return out.join("\n    ");
-};
+type Route = SeoRoute;
+const routes: Route[] = buildRoutes();
+const structured = (r: Route) => jsonLd(buildGraph(r));
 
 const robotsValue = (noindex?: boolean) => (noindexAll || noindex ? "noindex, nofollow" : "index, follow");
 
-const render = (r: Route) => {
+// Full-content prerendering (vite build --ssr src/entry-server.tsx --outDir dist-server)
+const ssrEntry = resolve(root, "dist-server/entry-server.js");
+if (!existsSync(ssrEntry)) {
+  console.error("seo: dist-server/entry-server.js missing — run the SSR build first (npm run build).");
+  process.exit(1);
+}
+const { render: renderApp } = (await import(pathToFileURL(ssrEntry).href)) as { render: (url: string) => Promise<string> };
+
+const render = (r: Route, body: string) => {
   const url = urlOf(r.path);
   const t = esc(fullTitle(r.title));
   const d = esc(r.description);
@@ -150,7 +82,9 @@ const render = (r: Route) => {
     .replace(/(<meta property="og:title" content=")[^"]*(")/, `$1${t}$2`)
     .replace(/(<meta property="og:description" content=")[^"]*(")/, `$1${d}$2`)
     .replace(/(<meta property="og:url" content=")[^"]*(")/, `$1${url}$2`)
-    .replace("</head>", `  ${structured(r)}\n  </head>`);
+    // Function replacers: page text may contain "$" sequences that string replacements would interpret.
+    .replace("</head>", () => `  ${structured(r)}\n  </head>`)
+    .replace('<div id="root"></div>', () => `<div id="root" data-prerendered="${r.path}">${body}</div>`);
 };
 
 const fileFor = (path: string) => (path === "/" ? resolve(dist, "index.html") : resolve(dist, `.${path}.html`));
@@ -159,7 +93,12 @@ let count = 0;
 for (const r of routes) {
   const file = fileFor(r.path);
   mkdirSync(dirname(file), { recursive: true });
-  writeFileSync(file, render(r));
+  const body = await renderApp(r.path);
+  if (!body.includes("<h1")) {
+    console.error(`seo: prerender of ${r.path} produced no <h1> — refusing to write an empty page.`);
+    process.exit(1);
+  }
+  writeFileSync(file, render(r, body));
   count++;
 }
 

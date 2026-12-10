@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build && node scripts/run-ts.mjs scripts/seo/generate.ts",
+    "build": "vite build && vite build --ssr src/entry-server.tsx --outDir dist-server && node scripts/run-ts.mjs scripts/seo/generate.ts",
     "build:dev": "vite build --mode development",
     "build:preview-static": "VITE_HASH_ROUTER=1 vite build --base=./ --outDir dist-static",
     "preview": "vite preview",
@@ -17,12 +17,14 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "brand:build": "python3 scripts/brand/build-logos.py && node scripts/brand/rasterize.mjs",
-    "check": "npm run typecheck && npm run lint && npm test && npm run build",
+    "check": "npm run typecheck && npm run lint && npm test && npm run build && node scripts/check-dist.mjs",
     "smoke:contact": "node scripts/smoke-contact.mjs",
-    "build:staging": "vite build && node scripts/run-ts.mjs scripts/seo/generate.ts --env=staging",
-    "build:production": "vite build && node scripts/run-ts.mjs scripts/seo/generate.ts --env=production",
+    "build:staging": "vite build && vite build --ssr src/entry-server.tsx --outDir dist-server && node scripts/run-ts.mjs scripts/seo/generate.ts --env=staging",
+    "build:production": "vite build && vite build --ssr src/entry-server.tsx --outDir dist-server && node scripts/run-ts.mjs scripts/seo/generate.ts --env=production",
     "register": "node scripts/run-ts.mjs scripts/content/write-register.ts",
-    "qa": "node e2e/site-check.cjs"
+    "qa": "node e2e/site-check.cjs",
+    "build:vercel": "vite build && vite build --ssr src/entry-server.tsx --outDir dist-server && node scripts/run-ts.mjs scripts/seo/generate.ts --env=vercel",
+    "check:dist": "node scripts/check-dist.mjs"
   },
   "dependencies": {
     "@fontsource-variable/geist": "^5.3.0",

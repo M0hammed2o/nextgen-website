@@ -16,6 +16,8 @@ const Research = lazy(() => import("./pages/Research"));
 const Partnerships = lazy(() => import("./pages/Partnerships"));
 const IndustryDetail = lazy(() => import("./pages/IndustryDetail"));
 const Trust = lazy(() => import("./pages/Trust"));
+const Insights = lazy(() => import("./pages/Insights"));
+const InsightDetail = lazy(() => import("./pages/InsightDetail"));
 const Faq = lazy(() => import("./pages/Faq"));
 const Support = lazy(() => import("./pages/Support"));
 const Pricing = lazy(() => import("./pages/Pricing"));
@@ -44,6 +46,8 @@ export const AppRoutes = () => (
       <Route path="/partnerships" element={<Partnerships />} />
       <Route path="/industries/:slug" element={<IndustryDetail />} />
       <Route path="/trust" element={<Trust />} />
+      <Route path="/insights" element={<Insights />} />
+      <Route path="/insights/:slug" element={<InsightDetail />} />
       <Route path="/faq" element={<Faq />} />
       <Route path="/support" element={<Support />} />
       <Route path="/pricing" element={<Pricing />} />

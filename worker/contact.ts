@@ -83,6 +83,7 @@ export const buildEmail = (d: ContactData) => {
     ["Topic", topic],
     ["Industry", d.industry || "—"],
     ["Preferred contact", d.preferredContact || "—"],
+    ["Arrived via", d.source || "—"],
   ];
   const text = `${rows.map(([k, v]) => `${k}: ${v}`).join("\n")}\n\n${d.message}\n`;
   const html = `<table cellpadding="6" style="font-family:system-ui,sans-serif;font-size:14px;border-collapse:collapse">${rows

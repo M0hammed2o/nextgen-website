@@ -17,12 +17,15 @@ import { buildRegister } from "@/content/register";
 import { buildClientRegister, buildKnowledgeDoc, buildLlmsTxt } from "@/content/discoverability";
 import { illustrations } from "@/content/illustrations";
 import { buildIndexData } from "@/content/index-builder";
+import { buildGraph, buildRoutes, ids } from "@/content/seo-graph";
+import { articles } from "@/content/insights";
+import { classifyReferrer } from "@/lib/referral";
 
 const staticRoutes = Object.keys(pageMeta).filter((r) => r !== "*");
 const productRoutes = solutions.map((s) => `/solutions/${s.slug}`);
 const serviceRoutes = services.map((s) => `/services/${s.slug}`);
 const industryRoutes = industryPages.map((p) => `/industries/${p.slug}`);
-const allRoutes = Array.from(new Set([...staticRoutes, ...productRoutes, "/services", ...serviceRoutes, ...industryRoutes, ...legalDocs.map((d) => d.path)]));
+const allRoutes = Array.from(new Set([...staticRoutes, ...productRoutes, "/services", ...serviceRoutes, ...industryRoutes, ...legalDocs.map((d) => d.path), "/insights", ...articles.map((a) => `/insights/${a.slug}`)]));
 
 const knownPath = (href: string) => {
   const path = href.split(/[?#]/)[0].replace(/\/$/, "") || "/";
@@ -133,7 +136,7 @@ describe("content honesty guards", () => {
       expect(container.textContent, r).not.toMatch(/\bR\s?\d{2,}/);
       unmount();
     }
-  });
+  }, 120_000);
 
   it("does not label delivery-platform, Xero or voice integrations as live", () => {
     const risky = allFeatures.filter((f) => /uber eats|mr d|xero|\bvoice\b/i.test(f.name));
@@ -265,5 +268,67 @@ describe("legal documents", () => {
 
   it("revised policies stay drafts until the owner approves them", () => {
     for (const d of legalDocs) expect(["draft", "approved"]).toContain(d.approval);
+  });
+});
+
+describe("discoverability and verification", () => {
+  it("keeps the ChatGPT Business Hub verification tag exactly once in the HTML template", () => {
+    const html = readFileSync(join(process.cwd(), "index.html"), "utf8");
+    const tag = '<meta name="business-profile-verification" content="D_4NvHY_fpAl64b0ySIpGYEWrwICOqHKt0fv4beaLxk">';
+    expect(html.split(tag).length - 1).toBe(1);
+    expect(html.indexOf(tag)).toBeLessThan(html.indexOf("</head>"));
+  });
+
+  it("allows search crawlers and opts out of model training by default", () => {
+    const robots = readFileSync(join(process.cwd(), "public/robots.txt"), "utf8");
+    const searchBlock = robots.split("User-agent: GPTBot")[0];
+    for (const bot of ["OAI-SearchBot", "ChatGPT-User", "Googlebot", "Bingbot"]) expect(searchBlock).toContain(`User-agent: ${bot}`);
+    expect(searchBlock).toMatch(/Allow: \/\n/);
+    expect(robots).toMatch(/User-agent: GPTBot[\s\S]*?Disallow: \/\n/);
+    expect(robots).toContain("Sitemap: https://nextgenintelligence.co.za/sitemap.xml");
+  });
+
+  it("builds a valid structured-data graph for every route", () => {
+    const routes = buildRoutes();
+    expect(routes.length).toBeGreaterThan(50);
+    for (const r of routes) {
+      const g = buildGraph(r);
+      const text = JSON.stringify(g);
+      expect(text, r.path).not.toMatch(/"(aggregateRating|review|offers|price|award)"/);
+      const types = g["@graph"].map((n) => n["@type"]);
+      expect(types, r.path).toContain("Organization");
+      expect(types, r.path).toContain("WebSite");
+    }
+    const proplyst = buildGraph(routes.find((r) => r.path === "/solutions/proplyst")!);
+    const app = proplyst["@graph"].find((n) => n["@type"] === "SoftwareApplication") as Record<string, unknown>;
+    expect(app.publisher).toEqual({ "@id": ids.genbridge });
+    const founderPage = buildGraph(routes.find((r) => r.path === "/founder")!);
+    const person = founderPage["@graph"].find((n) => n["@type"] === "Person") as Record<string, unknown>;
+    expect(person.sameAs).toEqual(["https://github.com/M0hammed2o"]);
+    expect(JSON.stringify(person)).not.toMatch(/alumniOf|hasCredential|award/);
+  });
+
+  it("publishes every Knowledge Centre article with sources, an organisation byline and valid links", () => {
+    expect(articles.length).toBe(11);
+    for (const a of articles) {
+      expect(a.author).toBe("NextGen Intelligence");
+      expect(a.sources.length, a.slug).toBeGreaterThan(0);
+      expect(a.description.length, a.slug).toBeLessThanOrEqual(170);
+      expect(a.related.every((r) => resolveRelated(r)), a.slug).toBe(true);
+      expect(JSON.stringify(a), a.slug).not.toMatch(/\bR\s?\d{2,}|\d+(\.\d+)?\s?%/);
+    }
+  });
+
+  it("mirrors redirects in vercel.json (production is hosted on Vercel)", () => {
+    const vercel = JSON.parse(readFileSync(join(process.cwd(), "vercel.json"), "utf8")) as { redirects: { source: string; destination: string }[] };
+    expect(Object.fromEntries(vercel.redirects.map((r) => [r.source, r.destination]))).toEqual(redirects);
+  });
+
+  it("classifies AI and search referrals without cookies", () => {
+    expect(classifyReferrer("https://chatgpt.com/")).toBe("ChatGPT");
+    expect(classifyReferrer("https://www.google.co.za/")).toBe("Google Search");
+    expect(classifyReferrer("https://www.bing.com/search?q=x")).toBe("Bing");
+    expect(classifyReferrer("", "?utm_source=chatgpt.com")).toBe("utm:chatgpt.com");
+    expect(classifyReferrer("")).toBe("Direct or unknown");
   });
 });

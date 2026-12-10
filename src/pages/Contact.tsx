@@ -7,6 +7,7 @@ import { Seo } from "@/components/site/Seo";
 import { pageMeta } from "@/content/meta";
 import { contactIndustries, contactSchema, contactTopics, preferredContactOptions, type ContactTopic } from "@/lib/contact-schema";
 import { site } from "@/content/site";
+import { firstTouch } from "@/lib/referral";
 import { cn } from "@/lib/utils";
 
 type Fields = { name: string; email: string; phone: string; company: string; topic: ContactTopic | ""; industry: string; preferredContact: string; message: string };
@@ -80,7 +81,7 @@ const Contact = () => {
     e.preventDefault();
     if (state === "submitting") return;
 
-    const payload = { ...fields, website: honeypot, startedAt: startedAt.current, turnstileToken };
+    const payload = { ...fields, website: honeypot, startedAt: startedAt.current, turnstileToken, source: firstTouch() };
     const parsed = contactSchema.safeParse(payload);
     if (!parsed.success) {
       const next: Errors = {};

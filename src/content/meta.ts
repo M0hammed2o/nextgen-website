@@ -45,6 +45,11 @@ export const pageMeta: Record<string, PageMeta> = {
     description:
       "Collaborate with NextGen Intelligence on drone systems, computer vision and AI for security, industrial, logistics, medical and infrastructure applications. Research stage.",
   },
+  "/insights": {
+    title: "Knowledge Centre — Software, AI and Operations Guides",
+    description:
+      "Practical, sourced guides from NextGen Intelligence on WhatsApp AI ordering, property technology, smart metering, construction procurement, AI cameras, fleet governance and AI agents.",
+  },
   "/trust": {
     title: "Trust and Security",
     description:
@@ -98,7 +103,7 @@ export const pageMeta: Record<string, PageMeta> = {
   "/founder": {
     title: "Mohammed Moosa — Software Engineering Portfolio",
     description:
-      "Mohammed Moosa: software developer, BCIS Application Development student and founder of NextGen Intelligence. Case studies in multi-tenant SaaS, AI ordering and payment integrations.",
+      "Mohammed Moosa, founder of NextGen Intelligence in Durban: enterprise software, AI agents, computer vision and industrial monitoring. Studying BCIS Application Development.",
   },
   "/genbridge": {
     title: "GenBridge — Proplyst, Fleet Governance & Construction",
