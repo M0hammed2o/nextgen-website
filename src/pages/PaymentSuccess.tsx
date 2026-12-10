@@ -15,10 +15,11 @@ const PaymentSuccess = () => {
             className="text-center"
           >
             <CheckCircle2 className="mx-auto mb-6 h-16 w-16 text-primary" />
-            <h1 className="text-3xl font-extrabold mb-3">Payment Received!</h1>
+            <h1 className="text-3xl font-extrabold mb-3">Thank you</h1>
             <p className="text-muted-foreground mb-8">
-              Thank you — your payment has gone through successfully. We're confirming your
-              order now; check WhatsApp for your order confirmation from the restaurant.
+              You've returned from the payment page. Your order is confirmed only once the
+              payment provider confirms the payment — check WhatsApp for your order
+              confirmation from the restaurant.
             </p>
             <p className="text-sm text-muted-foreground mb-8">
               You can close this page now and return to your WhatsApp chat.
