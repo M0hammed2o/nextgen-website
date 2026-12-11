@@ -70,6 +70,8 @@ const waitUntil = async (page, fn, timeout = 5000) => {
         window.scrollTo(0, 0);
       });
       await page.waitForTimeout(700);
+      // A real 404 page legitimately logs its own 404 response; ignore only that message on the 404 route.
+      if (route === "/no-such-page") for (let i = errors.length - 1; i >= 0; i--) if (/status of 404/.test(errors[i])) errors.splice(i, 1);
       const brokenImages = await page.evaluate(() => Array.from(document.images).filter((i) => i.complete && i.naturalWidth === 0).map((i) => i.src));
       if (brokenImages.length) errors.push("broken images: " + brokenImages.join(", "));
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
@@ -235,6 +237,18 @@ const waitUntil = async (page, fn, timeout = 5000) => {
   await step('contact form', async () => {
     const c = await browser.newPage({ viewport: { width: 1440, height: 900 } });
     await c.goto(BASE + "/contact?topic=proplyst", { waitUntil: "networkidle" });
+    // Email delivery deferred (VITE_CONTACT_ENABLED unset): no form, direct email/phone instead — never a false success.
+    if (await c.getByText(/temporarily unavailable/i).isVisible().catch(() => false)) {
+      const notice = c.locator("[role=status]", { hasText: /temporarily unavailable/i });
+      const mail = await notice.locator('a[href^="mailto:info@nextgenintelligence.co.za"]').count();
+      const tel = await notice.locator('a[href="tel:+27837866021"]').count();
+      const formPresent = await c.getByRole("button", { name: /send message/i }).count();
+      results.checks.contact = { mode: "deferred", mailLink: mail > 0, phoneLink: tel > 0, formPresent: formPresent > 0 };
+      if (!mail || !tel || formPresent) fail({ contact: results.checks.contact });
+      await c.screenshot({ path: path.join(OUT, "contact-deferred.png") });
+      await c.close();
+      return;
+    }
     await waitUntil(c, () => document.querySelector("#contact-topic")?.value === "proplyst", 5000);
     const preselected = await c.locator("#contact-topic").inputValue();
     const options = await c.locator("#contact-topic option").allTextContents();

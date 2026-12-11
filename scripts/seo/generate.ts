@@ -22,7 +22,8 @@ import { inlineToHtml } from "../../src/lib/legal-inline";
 const envArg = process.argv.find((a) => a.startsWith("--env="))?.split("=")[1] ?? "local";
 // --env=vercel maps Vercel's environment: production deployments get the legal-approval guard,
 // preview deployments are treated as staging (noindex everywhere).
-const env = (envArg === "vercel" ? (process.env.VERCEL_ENV === "production" ? "production" : process.env.VERCEL_ENV === "preview" ? "staging" : "local") : envArg) as
+// --env=render reads NEXTGEN_SITE_ENV (set in render.yaml); anything other than "production" builds as staging.
+const env = (envArg === "render" ? (process.env.NEXTGEN_SITE_ENV === "production" ? "production" : "staging") : envArg === "vercel" ? (process.env.VERCEL_ENV === "production" ? "production" : process.env.VERCEL_ENV === "preview" ? "staging" : "local") : envArg) as
   | "local"
   | "staging"
   | "production";
@@ -190,6 +191,13 @@ ${indexable.map((p) => `  <url><loc>${urlOf(p)}</loc><lastmod>${today}</lastmod>
 );
 
 writeFileSync(resolve(dist, "llms.txt"), buildLlmsTxt());
+
+// Static 404 page (hosts such as Render serve it for unknown URLs with a real 404 status).
+{
+  const body = await renderApp("/__not-found__");
+  const nf = { path: "/404", title: "Page not found", description: "The page you were looking for could not be found.", noindex: true, kind: "page" as const };
+  writeFileSync(resolve(dist, "404.html"), render(nf, body).replace(`data-prerendered="/404"`, `data-prerendered="/__not-found__"`));
+}
 
 if (noindexAll) {
   writeFileSync(resolve(dist, "robots.txt"), "# Staging — do not index\nUser-agent: *\nDisallow: /\n");

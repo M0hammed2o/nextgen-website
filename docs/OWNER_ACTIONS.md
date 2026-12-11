@@ -2,47 +2,43 @@
 
 Last updated 2026-12-10. Everything else in the redesign is implemented and tested locally. Nothing below has been done on your behalf, and no credentials were created.
 
-## A. Information needed for the legal documents
+## A. Legal documents — what is genuinely still needed
 
-Please provide (or confirm) — none of this will be invented:
+Already in place and reused (owner confirmed 2026-12-11 that company information is unchanged): company name **NextGen Intelligence (Pty) Ltd**, info@nextgenintelligence.co.za, 083 786 6021, Durban, KwaZulu-Natal, founder Mohammed Moosa. Searching the current site, the old published policies and all repository documents found **no** registration number, street address or Information Officer — these are the only mandatory facts missing:
 
-1. **Registered company name** — currently "NextGen Intelligence (Pty) Ltd" (from the old Privacy Policy). Confirm exact CIPC name.
-2. **Company registration number** (CIPC) — required by ECTA s 43.
-3. **Physical address** for legal notices (ECTA s 43) — a business or registered address; it will be published.
-4. **Information Officer** — name and contact (POPIA). If not yet registered with the Information Regulator, we recommend registering.
-5. **Privacy contact** — confirm info@nextgenintelligence.co.za, or provide a dedicated address.
-6. **Directors / office bearers** to list (ECTA s 43 asks for "office bearers").
-7. **Commercial terms you actually use** — or confirm that all paying customers sign an order form/service agreement (the Terms defer to it for fees, SLAs, notice periods, refunds and liability caps).
-8. **Data retention** — how long account data, order records and enquiry emails are kept after a customer leaves (the old policy said 12 months; carried over only if you confirm).
-9. **Meta data-deletion callback** — in the Meta App Dashboard, which Data Deletion option is set for each app (instructions URL or callback URL); if a callback, which service implements it and whether it was tested.
-10. **Service providers and hosting locations** — e.g. Vercel, Supabase/Render (or others), Meta, OpenAI, payment providers, Resend — for the cross-border transfer section.
-11. **Legal professional review** of the items flagged in `docs/LEGAL_REVIEW.md` (CPA/ECTA rights, liability carve-outs, dispute forum, operator vs responsible party per product, s 57 prior authorisation for biometrics, PAIA manual).
-12. Then: approve each policy (set `approval: "approved"` and record the approval in `docs/LEGAL_REVIEW.md`). Production builds refuse to run until this is done.
+1. **CIPC registration number** (ECTA s 43).
+2. **Physical address for legal notices** (ECTA s 43; it will be published).
+3. **Information Officer** name and contact (POPIA; registered with the Information Regulator).
+4. **Meta data-deletion setting** — confirm in the Meta App Dashboard whether an instructions URL or a callback URL is configured (the old page claimed a callback; none exists in this repository).
 
-Signed client agreements are unaffected: the Terms state that a signed agreement prevails.
+Then review the six drafts (`/terms`, `/privacy`, `/data-deletion`, `/cookies`, `/acceptable-use`, `/responsible-ai` — viewable now on the local preview) and the material changes listed in `docs/LEGAL_REVIEW.md` (incl. items for a legal professional). Your approval of each policy removes the production safeguard; confirming company details does not.
 
 ## B. Client publication approval checklist
 
-Names are published as text only. For each business, confirm the items you have permission for (default: name only).
+**Names: approved by the owner on 2026-12-11 for every business below.** Logos, screenshots and detailed case studies remain unapproved and unpublished.
 
 | Business | Name on website | Logo | Screenshots | Detailed case study |
 |---|---|---|---|---|
-| Minerat Construction (confirm registered spelling) | ☐ | ☐ | ☐ | ☐ |
-| Kukhanya Kabusha | ☐ | ☐ | ☐ | ☐ |
-| Premium Structures | ☐ | ☐ | ☐ | ☐ |
-| Ophezulu | ☐ | ☐ | ☐ | ☐ |
-| HMH Group | ☐ | ☐ | ☐ | ☐ (pending) |
-| Bevline | ☐ | ☐ | ☐ | ☐ (pending; also any animation stills) |
-| Muscle Factory | ☐ | ☐ | ☐ | ☐ |
-| Marburg Sweets | ☐ | ☐ | ☐ | ☐ |
-| South Coast Wire | ☐ | ☐ | ☐ | ☐ |
-| Paintech | ☐ | ☐ | ☐ | ☐ |
-| Midlands Builders Supply | ☐ | ☐ | ☐ | ☐ |
-| MNJ Systems | ☐ | ☐ | ☐ | ☐ |
+| Minerat Construction | ✅ | ☐ | ☐ | ☐ |
+| Kukhanya Kabusha | ✅ | ☐ | ☐ | ☐ |
+| Premium Structures | ✅ | ☐ | ☐ | ☐ |
+| Ophezulu | ✅ | ☐ | ☐ | ☐ |
+| HMH Group | ✅ | ☐ | ☐ | ☐ |
+| Bevline | ✅ | ☐ | ☐ | ☐ (and any animation stills) |
+| Muscle Factory | ✅ | ☐ | ☐ | ☐ |
+| Marburg Sweets | ✅ | ☐ | ☐ | ☐ |
+| South Coast Wire | ✅ | ☐ | ☐ | ☐ |
+| Paintech | ✅ | ☐ | ☐ | ☐ |
+| Midlands Builders Supply | ✅ | ☐ | ☐ | ☐ |
+| MNJ Systems | ✅ | ☐ | ☐ | ☐ |
 
 Privately operated gyms, Proplyst users and the anonymised restaurant, event-vendor, smart-metering and memorial-park clients stay unnamed. If a business declines, set its `permissions.name` to "pending" in `src/content/clients.ts` and it is removed from every page automatically.
 
-## C. Contact form email — recommendation: Resend (free tier)
+## C. Contact form email — deferred by the owner (2026-12-11)
+
+Until configured, the contact page shows "Our online form is temporarily unavailable" with email and phone buttons — it can never report a false success. The form, validation and endpoint are preserved; enable by setting `VITE_CONTACT_ENABLED=1` at build time once delivery works. A WhatsApp link was not added because it is not confirmed that 083 786 6021 is a WhatsApp number — confirm if you want one.
+
+Recommendation when you configure it: Resend (free tier)
 
 | | Resend (current design) | Migadu SMTP (existing mailbox) |
 |---|---|---|
@@ -63,11 +59,9 @@ Migadu's guides don't explicitly address application sending, and the SMTP route
 6. **Vercel → Project → Settings → Environment Variables**: add `RESEND_API_KEY` for **Preview** first. (Optional: `CONTACT_TO`, `CONTACT_FROM`, `TURNSTILE_SECRET_KEY`.) Never paste the key into chat or commit it.
 7. Tell us; we send one controlled test enquiry to the preview and you confirm it arrived (and not in spam). Then add the key for **Production** when the redesign is approved.
 
-## D. Vercel plan and hosting costs
+## D. Hosting — Render (owner decision 2026-12-11)
 
-- Vercel's Terms: "You shall only use the Services under a **Hobby** plan for your personal or non-commercial use." A company website needs **Pro: US$20 per developer seat per month** (viewer seats free). Please check your plan in Vercel → Settings → Billing. If it is Hobby, upgrading is the only required hosting cost; we have not purchased anything.
-- Everything else is free: static hosting, the Edge Function for the contact form (well within included limits), Resend free tier, Google Search Console, Bing Webmaster Tools.
-- Cloudflare is not needed. `wrangler.jsonc` remains for optional Cloudflare staging only.
+No paid Vercel plan. The marketing site moves to a **free Render Static Site** — configuration, costs, staging caveat, DNS steps and rollback: `docs/RENDER_DEPLOYMENT.md`. Note that `app.nextgenintelligence.co.za` is also hosted on Vercel; Vercel's Hobby terms (personal/non-commercial) apply to it too — outside this website project, but worth reviewing.
 
 ## E. Access to the protected Vercel preview (for hosted QA)
 

@@ -22,7 +22,6 @@ Never promote a status without evidence or the owner's written confirmation.
 
 ## Owner confirmations required
 
-- [ ] Construction client name: owner supplied "Minerat Construction" (replacing "Mirai Construction") — confirm the registered name.
 - [ ] AI camera monitoring core capabilities are Live per the owner's 2026-12-09 update (implementations with Bevline, Kukhanya Kabusha, Premium Structures, Ophezulu); advanced recognition stays In development / Research.
 - [ ] Uber Eats direct order integration remains In testing until Uber Eats' written approval for live orders is confirmed.
 - [ ] Proplyst items labelled Roadmap (AI WhatsApp tenant agent, trust ledger, deposit management, arrears reporting, automated smart-meter collection, consumption alerts): confirm with GenBridge which exist; promote only with evidence.

@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import Contact from "@/pages/Contact";
@@ -82,5 +82,24 @@ describe("Contact form", () => {
     await waitFor(() => expect(screen.getByRole("button", { name: /sending/i })).toBeDisabled());
     resolve(new Response(JSON.stringify({ ok: true })));
     expect(await screen.findByText(/your message has been sent/i)).toBeInTheDocument();
+  });
+});
+
+describe("Contact form while email delivery is not configured", () => {
+  it("offers direct email and phone instead of a form that could falsely succeed", async () => {
+    vi.stubEnv("VITE_CONTACT_ENABLED", "");
+    vi.resetModules();
+    const { default: ContactDisabled } = await import("@/pages/Contact");
+    render(
+      <MemoryRouter initialEntries={["/contact"]}>
+        <ContactDisabled />
+      </MemoryRouter>,
+    );
+    const notice = screen.getByText(/temporarily unavailable/i).closest("[role=status]") as HTMLElement;
+    expect(notice).not.toBeNull();
+    expect(within(notice).getByRole("link", { name: /email info@nextgenintelligence\.co\.za/i })).toHaveAttribute("href", expect.stringContaining("mailto:info@nextgenintelligence.co.za"));
+    expect(within(notice).getByRole("link", { name: /call 083 786 6021/i })).toHaveAttribute("href", "tel:+27837866021");
+    expect(screen.queryByRole("button", { name: /send message/i })).toBeNull();
+    vi.unstubAllEnvs();
   });
 });

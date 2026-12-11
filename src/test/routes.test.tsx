@@ -17,6 +17,7 @@ import { buildRegister } from "@/content/register";
 import { buildClientRegister, buildKnowledgeDoc, buildLlmsTxt } from "@/content/discoverability";
 import { illustrations } from "@/content/illustrations";
 import { buildIndexData } from "@/content/index-builder";
+import { buildRenderYaml } from "@/content/render-config";
 import { buildGraph, buildRoutes, ids } from "@/content/seo-graph";
 import { articles } from "@/content/insights";
 import { classifyReferrer } from "@/lib/referral";
@@ -236,6 +237,7 @@ describe("generated documents are current", () => {
     ["docs/CLIENT_REGISTER.md", buildClientRegister],
     ["docs/BUSINESS_AGENT_KNOWLEDGE.md", buildKnowledgeDoc],
     ["src/content/generated/index-data.ts", buildIndexData],
+    ["render.yaml", buildRenderYaml],
   ])("%s matches the content (run `npm run register`)", (file, build) => {
     expect(readFileSync(join(process.cwd(), file), "utf8")).toBe(build());
   });
@@ -330,5 +332,21 @@ describe("discoverability and verification", () => {
     expect(classifyReferrer("https://www.bing.com/search?q=x")).toBe("Bing");
     expect(classifyReferrer("", "?utm_source=chatgpt.com")).toBe("utm:chatgpt.com");
     expect(classifyReferrer("")).toBe("Direct or unknown");
+  });
+});
+
+describe("Render static hosting", () => {
+  const yaml = buildRenderYaml();
+  const NL = String.fromCharCode(10);
+  it("rewrites every prerendered page to its own HTML file, with no blanket SPA rewrite", () => {
+    for (const p of ["/about", "/privacy", "/terms", "/data-deletion", "/payment/success", "/payment/cancelled", "/solutions/proplyst", "/insights/responsible-ai-surveillance-privacy"])
+      expect(yaml, p).toContain(`source: ${p}${NL}        destination: ${p}.html`);
+    expect(yaml.includes(`source: /*${NL}`)).toBe(false);
+  });
+  it("keeps legacy redirects, security headers and the staging default", () => {
+    for (const from of Object.keys(redirects)) expect(yaml).toContain(`type: redirect${NL}        source: ${from}${NL}`);
+    expect(yaml).toContain("Content-Security-Policy");
+    expect(yaml).toContain(`key: NEXTGEN_SITE_ENV${NL}        value: staging`);
+    expect(yaml).toContain("staticPublishPath: ./dist");
   });
 });

@@ -6,7 +6,8 @@ Marketing website for **NextGen Intelligence (Pty) Ltd**, Durban, South Africa �
 
 - This repo is **only the company website**. Do not modify, audit or investigate other NextGen products (restaurant POS backend/frontends, Proplyst, GenBridge, fleet, gym, construction apps).
 - **Never deploy to production** (`npm run deploy:production`, `wrangler deploy` without `--env staging`) unless the owner explicitly approves in the current conversation.
-- **Never merge to `main`** without approval — Cloudflare may auto-deploy `main`.
+- **Never merge to `main`** without approval — Vercel auto-deploys `main` to the current production site.
+- **Hosting (owner decision 2026-12-11):** production today is Vercel (`main`); the redesign will move to a **free Render Static Site** (`render.yaml`, `docs/RENDER_DEPLOYMENT.md`). No paid plans. DNS stays on Vercel DNS; only the apex/`www` records change, and only with approval. Never touch `app.` (Vercel app) or `api.` (Render backend) records.
 - Explain your plan before large changes.
 
 ## Stack
@@ -63,9 +64,10 @@ npm run worker:dev       # build + full site with the Worker on http://127.0.0.1
 npm run check            # typecheck + lint + unit tests + build  — must pass before any commit
 node e2e/site-check.cjs http://127.0.0.1:8787   # browser QA (Playwright + axe); needs Playwright installed
 npm run build:preview-static   # hash-routed static build in dist-static/
+npm run preview:render   # local emulation of the Render static site (after npm run build:render)
 npm run deploy:staging   # noindex build + separate worker "nextgen-intelligence-site-staging" on workers.dev
 npm run register         # regenerate the capability/client registers and Business Agent knowledge doc
 npm run deploy:production      # ONLY with explicit owner approval
 ```
 
-Contact form secrets: `RESEND_API_KEY` (required), `TURNSTILE_SECRET_KEY` (optional) via `npx wrangler secret put … [--env staging]`. Never commit secrets. Without the key the API returns 503 and the form shows an honest error — don't change that behaviour.
+Contact form: **deferred** — the page shows direct email/phone until the build sets `VITE_CONTACT_ENABLED=1` (static hosting has no `/api/contact`). Contact form secrets: `RESEND_API_KEY` (required), `TURNSTILE_SECRET_KEY` (optional) via `npx wrangler secret put … [--env staging]`. Never commit secrets. Without the key the API returns 503 and the form shows an honest error — don't change that behaviour.

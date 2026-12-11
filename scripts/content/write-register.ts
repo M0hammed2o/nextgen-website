@@ -2,8 +2,10 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { buildRegister } from "../../src/content/register";
 import { buildClientRegister, buildKnowledgeDoc } from "../../src/content/discoverability";
 import { buildIndexData } from "../../src/content/index-builder";
+import { buildRenderYaml } from "../../src/content/render-config";
 
 writeFileSync("src/content/generated/index-data.ts", buildIndexData());
+writeFileSync("render.yaml", buildRenderYaml());
 writeFileSync("docs/CAPABILITY_REGISTER.md", buildRegister());
 writeFileSync("docs/CLIENT_REGISTER.md", buildClientRegister());
 writeFileSync("docs/BUSINESS_AGENT_KNOWLEDGE.md", buildKnowledgeDoc());

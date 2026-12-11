@@ -15,6 +15,12 @@ type Errors = Partial<Record<keyof Fields | "form", string>>;
 type State = "idle" | "submitting" | "success" | "error";
 
 const TURNSTILE_SITE_KEY = import.meta.env.VITE_TURNSTILE_SITE_KEY as string | undefined;
+/**
+ * Email delivery is configured separately (Resend). Until VITE_CONTACT_ENABLED=1 is set at build time the
+ * form is not offered, so it can never appear to succeed; visitors get direct email and phone instead.
+ * The form, validation and /api/contact handler stay in place for activation.
+ */
+const CONTACT_ENABLED = import.meta.env.VITE_CONTACT_ENABLED === "1";
 
 const errorMessages: Record<string, string> = {
   rate_limited: "You've sent several messages in a short time. Please wait a minute and try again.",
@@ -187,7 +193,27 @@ const Contact = () => {
           </div>
 
           <div className="card-quiet p-6 shadow-[0_24px_60px_-36px_rgba(32,36,38,0.35)] sm:p-8">
-            {state === "success" ? (
+            {!CONTACT_ENABLED ? (
+              <div role="status" className="py-2">
+                <h2 className="text-2xl">Our online form is temporarily unavailable</h2>
+                <p className="mt-3 text-[15px] leading-relaxed text-muted-foreground">
+                  We're finishing the email set-up for this form. Please contact us directly — we read every enquiry and respond as
+                  soon as we can. Tell us a little about your business and what you'd like to improve.
+                </p>
+                <div className="mt-7 flex flex-wrap gap-3 [&_a]:h-auto [&_a]:min-h-11 [&_a]:max-w-full [&_a]:whitespace-normal [&_a]:break-all [&_a]:py-2.5 [&_a]:text-left sm:[&_a]:break-normal">
+                  <Button asChild size="lg">
+                    <a href={`mailto:${site.email}?subject=${encodeURIComponent("Website enquiry")}`}>
+                      <Mail className="h-4 w-4" aria-hidden="true" /> Email {site.email}
+                    </a>
+                  </Button>
+                  <Button asChild size="lg" variant="outline">
+                    <a href={site.phoneHref}>
+                      <Phone className="h-4 w-4" aria-hidden="true" /> Call {site.phoneDisplay}
+                    </a>
+                  </Button>
+                </div>
+              </div>
+            ) : state === "success" ? (
               <div ref={statusRef} tabIndex={-1} role="status" className="py-10 text-center outline-none">
                 <CheckCircle2 className="mx-auto h-12 w-12 text-primary" aria-hidden="true" />
                 <h2 className="mt-5 text-2xl">Thanks — your message has been sent.</h2>

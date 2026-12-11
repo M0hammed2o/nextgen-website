@@ -3,7 +3,8 @@
  * Homepage showcase, Our Work, product pages, industry pages, statistics, llms.txt and the
  * Business Agent knowledge document all read from here, so client information cannot drift.
  *
- * Source: owner-provided update (founder, 2026-12-09). Names are published as text only.
+ * Source: owner-provided update (founder, 2026-12-09); the owner confirmed on 2026-12-11 that every named
+ * business has given permission for its name to appear. Names are published as text only.
  * `permissions` records what has been approved for PUBLIC use; anything not "approved" is
  * flagged in docs/CLIENT_REGISTER.md and must be confirmed before production.
  */
@@ -75,7 +76,7 @@ export const clients: Client[] = [
     publicDescription: "Minerat Construction works with NextGen Intelligence's construction management technology.",
     caseStudy: false,
     permissions: { ...ownerNamed },
-    notes: "Replaces the earlier uncertain reference \"Mirai Construction\". Spelling as supplied by the owner; confirm the registered name.",
+    notes: "Replaces the earlier uncertain reference \"Mirai Construction\". Spelling as supplied and confirmed by the owner.",
   },
   {
     id: "kukhanya-kabusha",
