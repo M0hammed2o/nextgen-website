@@ -61,6 +61,14 @@ if (!staging) {
 }
 if (!existsSync(resolve(dist, "llms.txt"))) problems.push("llms.txt missing");
 
+// Withheld-legal builds (public staging) must not ship the policy renderer or draft text.
+if (read("privacy.html").includes("not published on this preview")) {
+  const { readdirSync } = await import("node:fs");
+  if (readdirSync(resolve(dist, "assets")).some((f) => /^LegalDocPage/.test(f))) problems.push("withheld build still bundles LegalDocPage (draft policy text)");
+  for (const p of ["privacy", "terms", "data-deletion", "cookies", "acceptable-use", "responsible-ai"])
+    if (!read(`${p}.html`).includes("not published on this preview")) problems.push(`${p}.html not withheld`);
+}
+
 // vercel.json redirects mirror src/content/redirects.ts
 const vercel = JSON.parse(readFileSync("vercel.json", "utf8"));
 const red = readFileSync("src/content/redirects.ts", "utf8");

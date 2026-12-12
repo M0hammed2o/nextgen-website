@@ -39,37 +39,51 @@ No AAAA record exists on the apex. The Render workspace contents, plan and other
 
 **Tested locally with `npm run preview:render`**, an emulation of Render's documented rules driven by `render.yaml`: every route returns its own page with HTTP 200, legacy URLs 301, unknown URLs 404, headers applied, query strings preserved. Behaviour on Render itself must still be confirmed on a real Render deployment.
 
-## 4. Staging on Render — access caveat
+## 4. Staging on Render without exposing draft policies
 
-Render static sites (including previews) have **no password protection** on the free plan (IP allow-lists need Scale/Enterprise). A Render staging URL would be **public** (but noindex). Options:
+Render static sites (including previews) have no password protection on the free plan. The staging configuration therefore builds with **`VITE_WITHHOLD_DRAFT_LEGAL=1`**: the draft policy text and its renderer are left out of the build entirely (verified by scanning every built file; `check-dist` fails the build if the renderer is bundled), and `/privacy`, `/terms`, `/data-deletion`, `/cookies`, `/acceptable-use` and `/responsible-ai` show a short "under review" notice linking to the current live policies. Everything else on staging is approved public content (client names approved 2026-12-11), served with `noindex` and `robots.txt` `Disallow: /`. The `onrender.com` URL is public but not indexed.
 
-1. **Recommended:** create the Render site only after the legal policies are approved, test it on its `onrender.com` URL (noindex), then switch DNS.
-2. Create it now for testing, accepting that the draft content is publicly reachable at an unguessable `onrender.com` address, and delete or suspend it afterwards.
-3. Keep reviewing locally (`http://127.0.0.1:4173` via `npm run preview:render`, or the Vercel preview behind Vercel login).
+For launch, the production build removes `VITE_WITHHOLD_DRAFT_LEGAL` and sets `NEXTGEN_SITE_ENV=production`, which refuses to build until the policies are approved.
 
-## 5. Steps to create the Render site (owner, in the Render dashboard)
+## 5. Owner steps in the Render dashboard (no CLI or API key is available in this session)
 
-1. Render → **New → Blueprint** → connect `M0hammed2o/nextgen-website` → branch `redesign/2026-enterprise` → Render reads `render.yaml` → **Apply**. (Or New → Static Site with the same build command, publish directory `dist`, and env vars.)
-2. Wait for the build; open the `https://nextgen-intelligence-site.onrender.com` URL (exact name shown by Render).
-3. Tell us the URL; we run `node e2e/site-check.cjs <url>` (full six-width suite) and Lighthouse against it.
+**Check the workspace first (nothing is created by these steps):**
+1. Log in at dashboard.render.com and select the workspace that hosts `nextgen-backend` (the API).
+2. **Billing / Workspace settings → Plan**: confirm it is Hobby (free) and note any paid services already running (the backend may be a paid instance — the static site does not change that).
+3. **Billing → Usage** (or Workspace → Usage): note this month's **outbound bandwidth** (Hobby includes 5 GB) and **pipeline/build minutes** (500 included). The backend's traffic counts towards the same bandwidth allowance.
+4. **Custom domains**: Hobby includes 2. Check whether any custom domains are already used (e.g. if `api.nextgenintelligence.co.za` is attached to the backend, that already uses one; the site needs two more — `nextgenintelligence.co.za` and `www` — which would exceed the allowance by one at US$0.25/month). Tell us what you see.
 
-## 6. DNS changes for the production switch (only after approval)
+**Create the static site (free):**
+5. **New → Blueprint** → connect GitHub `M0hammed2o/nextgen-website` → choose branch `redesign/2026-enterprise` → Render reads `render.yaml` (one static site: `nextgen-intelligence-site`) → confirm the plan shows **Free / static** → **Apply**.
+   - If Render asks for a payment method or shows a price, stop and tell us.
+6. Wait for "Deploy live" and copy the URL (`https://nextgen-intelligence-site.onrender.com` or similar).
+7. Tell us the URL. We then run `node scripts/check-hosted.mjs <url>` (HTTP routing, headers, redirects, 404s) and the full browser suite `node e2e/site-check.cjs <url>` against the real Render deployment.
 
-Order matters so that Vercel releases the domain cleanly:
+## 6. Production cutover (only after approval) — sequence and DNS
 
-1. On Render, set `branch: main` and `NEXTGEN_SITE_ENV: production` after the redesign is merged (or keep the redesign branch if you prefer to launch from it), and confirm a successful production build (requires approved legal documents).
-2. Render → the static site → **Settings → Custom Domains → Add** `nextgenintelligence.co.za` and `www.nextgenintelligence.co.za`. Render shows the target hostname (`<service>.onrender.com`).
-3. Vercel → the **marketing website project** → Settings → Domains → **remove** `nextgenintelligence.co.za` and `www` from that project only. Do **not** touch the project that serves `app.nextgenintelligence.co.za`.
-4. Vercel → **Domains → nextgenintelligence.co.za → DNS Records** — change only:
-   - apex `@`: replace the Vercel A record with **A `216.24.57.1`** (or an ALIAS to `<service>.onrender.com` if offered)
-   - `www`: replace the A record with **CNAME `<service>.onrender.com`**
-5. Leave untouched: `app` (Vercel), `api` (Render backend), MX, SPF, DKIM, DMARC, any verification TXT records.
-6. In Render, click **Verify** on both domains; Render issues TLS certificates automatically.
-7. We verify production: every route 200 with its own HTML, legal pages, `/payment/success?…`, `/payment/cancelled?…`, redirects, 404s, headers, sitemap, robots, llms.txt, Business Hub tag; and that `app.` and `api.` still work.
+**Current values (record kept for rollback, verified 2026-12-11):**
 
-Expected interruption: a few minutes between steps 3 and 6 for the marketing site only (DNS propagation can take longer for some visitors). The app, API and email are unaffected.
+| Record | Current value | Action at cutover |
+|---|---|---|
+| `nextgenintelligence.co.za` A | `64.29.17.1` (Vercel) | → `216.24.57.1` (Render) |
+| `www.nextgenintelligence.co.za` A | `216.198.79.1` (Vercel) | → CNAME `<service>.onrender.com` |
+| `app.nextgenintelligence.co.za` | A `64.29.17.1` (Vercel app) | **unchanged** |
+| `api.nextgenintelligence.co.za` | CNAME `nextgen-backend-l2zx.onrender.com` | **unchanged** |
+| MX | `aspmx1/aspmx2.migadu.com` | **unchanged** |
+| SPF / DKIM / DMARC / verification TXT | as is (`v=spf1 include:spf.migadu.com -all`; `v=DMARC1; p=quarantine;`) | **unchanged** |
+| Nameservers | `ns1/ns2.vercel-dns.com` | **unchanged** |
+
+**Sequence:**
+1. Policies approved → insert the three company facts → set approvals → merge the redesign into `main` (with approval) or point Render at the approved branch.
+2. Render: remove `VITE_WITHHOLD_DRAFT_LEGAL`, set `NEXTGEN_SITE_ENV=production`, redeploy, and run `node scripts/check-hosted.mjs <onrender-url>` (production checks run after the domain moves).
+3. Render → Settings → **Custom Domains → Add** `nextgenintelligence.co.za` and `www.nextgenintelligence.co.za` (they wait for DNS; nothing changes yet). The live site stays on Vercel.
+4. **Cutover window** (marketing site only): Vercel → Domains → DNS records for `nextgenintelligence.co.za` → change the apex A and `www` records as in the table. If Vercel does not allow editing those records while the domain is assigned to the marketing project, remove the apex and `www` assignment from **that project only** at this moment (never the `app` project), then edit the records.
+5. Render → **Verify** both domains; Render issues TLS certificates.
+6. Verify: `node scripts/check-hosted.mjs https://nextgenintelligence.co.za --production`, then the browser suite; confirm `app.` and `api.` still respond.
+
+**Interruption:** expect a short gap — DNS propagation (minutes, occasionally longer for some networks) and certificate issuance. Zero downtime cannot be promised. The app, API and email are not affected.
 
 ## 7. Rollback
 
-- Re-add `nextgenintelligence.co.za` and `www` to the Vercel marketing project and restore the previous records (apex A `64.29.17.1`, www A `216.198.79.1` — Vercel recreates its records when the domain is re-added). The old Vercel deployment (`main` = `2ff7241`) is still there and serves immediately.
-- Keep the Vercel marketing project (and `main`) unchanged until the Render site has run correctly for a few days.
+- Restore the two records from the table (apex A `64.29.17.1`, `www` A `216.198.79.1`) and, if it was removed, re-add the domain to the Vercel marketing project. The old site (`main` = `2ff7241`) is still deployed on Vercel and serves immediately once DNS points back.
+- Keep the Vercel marketing project untouched until the Render site has run correctly for a few days.

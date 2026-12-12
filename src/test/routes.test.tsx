@@ -350,3 +350,24 @@ describe("Render static hosting", () => {
     expect(yaml).toContain("staticPublishPath: ./dist");
   });
 });
+
+describe("public staging withholds draft legal policies", () => {
+  it("render.yaml sets the withhold flag for staging", () => {
+    expect(buildRenderYaml()).toContain("key: VITE_WITHHOLD_DRAFT_LEGAL");
+  });
+  it("shows a holding notice instead of the draft text when the flag is set", async () => {
+    const { vi } = await import("vitest");
+    vi.stubEnv("VITE_WITHHOLD_DRAFT_LEGAL", "1");
+    vi.resetModules();
+    const { default: LegalPageWithheld } = await import("@/pages/LegalPage");
+    const { container } = render(
+      <MemoryRouter initialEntries={["/privacy"]}>
+        <LegalPageWithheld path="/privacy" />
+      </MemoryRouter>,
+    );
+    expect(container.textContent).toMatch(/not published on this preview/);
+    expect(container.querySelector('a[href="https://nextgenintelligence.co.za/privacy.html"]')).not.toBeNull();
+    expect(container.textContent).not.toMatch(/special personal information/i);
+    vi.unstubAllEnvs();
+  });
+});

@@ -171,10 +171,43 @@ ${doc.sections.map((s) => `<section id="${s.id}"><h2>${esc(s.heading)}</h2>${s.b
 `;
 };
 
+// Public staging builds (VITE_WITHHOLD_DRAFT_LEGAL=1) never publish unapproved policy text.
+const withholdDrafts = process.env.VITE_WITHHOLD_DRAFT_LEGAL === "1";
+const currentPolicyUrl: Record<string, string> = {
+  "/privacy": `${SITE}/privacy.html`,
+  "/terms": `${SITE}/terms.html`,
+  "/data-deletion": `${SITE}/data-deletion.html`,
+};
+const renderWithheld = (doc: LegalDoc) => {
+  const current = currentPolicyUrl[doc.path];
+  return `<!doctype html>
+<html lang="en-ZA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(fullTitle(doc.title))}</title>
+<meta name="robots" content="noindex, nofollow">
+<style>${legalCss}</style>
+</head>
+<body>
+<header><div class="bar"><a class="brand" href="/">${esc(BRAND)}</a></div></header>
+<main>
+<h1>${esc(doc.title)}</h1>
+<p class="summary">This updated policy is under review and is not published on this preview.</p>
+<p>${current ? `The current version is available at <a href="${current}">${current}</a>.` : "It will be published when the website launches."}</p>
+<p>Questions: <a href="mailto:${site.email}">${site.email}</a></p>
+</main>
+</body>
+</html>
+`;
+};
+
 for (const doc of legalDocs) {
-  writeFileSync(fileFor(doc.path), renderLegal(doc));
+  const withhold = withholdDrafts && doc.approval !== "approved";
+  writeFileSync(fileFor(doc.path), withhold ? renderWithheld(doc) : renderLegal(doc));
   count++;
 }
+if (withholdDrafts) console.log("seo: draft legal policies withheld (VITE_WITHHOLD_DRAFT_LEGAL=1)");
 
 /* ---------- sitemap, robots, staging headers ---------- */
 

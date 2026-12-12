@@ -21,6 +21,11 @@ const TURNSTILE_SITE_KEY = import.meta.env.VITE_TURNSTILE_SITE_KEY as string | u
  * The form, validation and /api/contact handler stay in place for activation.
  */
 const CONTACT_ENABLED = import.meta.env.VITE_CONTACT_ENABLED === "1";
+/**
+ * Where the form posts. Same-origin /api/contact on Cloudflare/Vercel; on a static host (Render) set
+ * VITE_CONTACT_ENDPOINT to an HTTPS backend URL (see docs/CONTACT_BACKEND.md). Never put secrets here.
+ */
+const CONTACT_ENDPOINT = (import.meta.env.VITE_CONTACT_ENDPOINT as string | undefined) || "/api/contact";
 
 const errorMessages: Record<string, string> = {
   rate_limited: "You've sent several messages in a short time. Please wait a minute and try again.",
@@ -118,7 +123,7 @@ const Contact = () => {
     setState("submitting");
     setErrors({});
     try {
-      const res = await fetch("/api/contact", {
+      const res = await fetch(CONTACT_ENDPOINT, {
         method: "POST",
         headers: { "content-type": "application/json" },
         body: JSON.stringify(payload),

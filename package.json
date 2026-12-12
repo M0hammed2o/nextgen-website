@@ -26,7 +26,8 @@
     "build:vercel": "vite build && vite build --ssr src/entry-server.tsx --outDir dist-server && node scripts/run-ts.mjs scripts/seo/generate.ts --env=vercel",
     "check:dist": "node scripts/check-dist.mjs",
     "build:render": "vite build && vite build --ssr src/entry-server.tsx --outDir dist-server && node scripts/run-ts.mjs scripts/seo/generate.ts --env=render",
-    "preview:render": "node scripts/render-preview.mjs"
+    "preview:render": "node scripts/render-preview.mjs",
+    "legal:review": "node scripts/run-ts.mjs scripts/content/write-legal-review.ts"
   },
   "dependencies": {
     "@fontsource-variable/geist": "^5.3.0",

@@ -1,69 +1,56 @@
-import { Link } from "react-router-dom";
+import { lazy } from "react";
 import Layout from "@/components/Layout";
 import { Seo } from "@/components/site/Seo";
-import { pageMeta } from "@/content/meta";
-import { getLegalDoc, legalDocs } from "@/content/legal";
-import type { LegalDoc } from "@/content/types";
-import { Block, formatDate } from "@/components/site/RichBlocks";
+import { legalIndex } from "@/content/generated/index-data";
+import { site } from "@/content/site";
 
-/** Renders a legal document from src/content/legal. The build renders the same data to static HTML. */
-const LegalPage = ({ path }: { path: string }) => {
-  const doc = getLegalDoc(path) as LegalDoc;
-  return (
-  <Layout>
-    <Seo {...(pageMeta[doc.path] ?? { title: doc.title, description: doc.summary })} />
-    <section className="section">
-      <div className="container-site grid gap-12 lg:grid-cols-[220px_1fr] lg:gap-16">
-        <nav aria-label="Contents" className="hidden lg:sticky lg:top-24 lg:block lg:self-start">
-          <p className="eyebrow mb-4">Contents</p>
-          <ol className="space-y-2 text-sm">
-            {doc.sections.map((s) => (
-              <li key={s.id}>
-                <a href={`#${s.id}`} className="text-muted-foreground hover:text-foreground">
-                  {s.heading}
-                </a>
-              </li>
-            ))}
-          </ol>
-          <p className="eyebrow mb-3 mt-10">Policies</p>
-          <ul className="space-y-2 text-sm">
-            {legalDocs.map((d) => (
-              <li key={d.path}>
-                <Link to={d.path} className={d.path === doc.path ? "font-medium text-foreground" : "text-muted-foreground hover:text-foreground"}>
-                  {d.title}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
-        <article className="min-w-0 max-w-3xl">
-          {doc.approval === "draft" && (
-            <p role="note" className="mb-8 rounded-xl border border-[#B7791F]/40 bg-[#FBF3E6] px-4 py-3 text-sm text-[#5C3A08]">
-              <strong>Draft for review.</strong> This version has not yet been approved for publication.
-            </p>
-          )}
-          <h1 className="text-4xl md:text-[2.75rem]">{doc.title}</h1>
-          <p className="mt-4 text-lg leading-relaxed text-muted-foreground">{doc.summary}</p>
-          <p className="mt-4 font-mono text-xs text-muted-foreground">
-            Effective {formatDate(doc.effectiveDate)} · Version {doc.version}
-          </p>
-          <div className="mt-10 space-y-10 text-[15.5px] leading-relaxed text-muted-foreground">
-            {doc.sections.map((s) => (
-              <section key={s.id} id={s.id} aria-labelledby={`${s.id}-h`} className="scroll-mt-24 space-y-4">
-                <h2 id={`${s.id}-h`} className="text-xl text-foreground md:text-2xl">
-                  {s.heading}
-                </h2>
-                {s.blocks.map((b, i) => (
-                  <Block key={i} b={b} />
-                ))}
-              </section>
-            ))}
-          </div>
-        </article>
-      </div>
-    </section>
-  </Layout>
-);
+/**
+ * Public staging builds set VITE_WITHHOLD_DRAFT_LEGAL=1 so unapproved policy text is not published on
+ * an unprotected URL. The value is replaced at build time, so in that mode the policy renderer and all
+ * draft text are left out of the JavaScript bundle entirely (the dynamic import below is never built).
+ */
+const WITHHOLD = import.meta.env.VITE_WITHHOLD_DRAFT_LEGAL === "1";
+const LegalDocPage = WITHHOLD ? null : lazy(() => import("./LegalDocPage"));
+
+/** Current policies already published on the production website (old site). */
+const currentPolicy: Record<string, string> = {
+  "/privacy": `${site.url}/privacy.html`,
+  "/terms": `${site.url}/terms.html`,
+  "/data-deletion": `${site.url}/data-deletion.html`,
 };
+
+const LegalWithheld = ({ path }: { path: string }) => {
+  const title = legalIndex.find((d) => d.path === path)?.title ?? "Policy";
+  const current = currentPolicy[path];
+  return (
+    <Layout>
+      <Seo title={title} description={`${title} — under review.`} noindex />
+      <section className="section">
+        <div className="container-site max-w-2xl">
+          <h1 className="text-4xl">{title}</h1>
+          <p className="mt-5 text-lg leading-relaxed text-muted-foreground">
+            This updated policy is under review and is not published on this preview.
+          </p>
+          {current ? (
+            <p className="mt-4 text-[15px] text-muted-foreground">
+              The current version is available at{" "}
+              <a className="link-ink" href={current}>
+                {current}
+              </a>
+              .
+            </p>
+          ) : (
+            <p className="mt-4 text-[15px] text-muted-foreground">It will be published when the website launches.</p>
+          )}
+          <p className="mt-4 text-[15px] text-muted-foreground">
+            Questions: <a className="link-ink" href={`mailto:${site.email}`}>{site.email}</a>
+          </p>
+        </div>
+      </section>
+    </Layout>
+  );
+};
+
+const LegalPage = ({ path }: { path: string }) => (LegalDocPage ? <LegalDocPage path={path} /> : <LegalWithheld path={path} />);
 
 export default LegalPage;

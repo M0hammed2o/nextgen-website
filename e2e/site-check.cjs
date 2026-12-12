@@ -165,7 +165,9 @@ const waitUntil = async (page, fn, timeout = 5000) => {
     const reactHeadings = await js.locator("article h2").allTextContents();
     await js.close();
     const same = JSON.stringify(headings) === JSON.stringify(reactHeadings);
-    const ok = res.status() === 200 && !!h1 && headings.length > 2 && email && same;
+    // Public staging withholds draft policies: both renderings must then show the same holding notice.
+    const withheld = (await page.content()).includes("not published on this preview");
+    const ok = res.status() === 200 && !!h1 && email && (withheld || (headings.length > 2 && same));
     results.checks.legal[p] = { status: res.status(), h1, sections: headings.length, contactShown: email, matchesReact: same, ok };
     if (!ok) fail({ legal: p, ...results.checks.legal[p] });
     await page.close();

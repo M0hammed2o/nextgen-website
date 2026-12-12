@@ -15,6 +15,9 @@ services:
         value: "22"
       - key: NEXTGEN_SITE_ENV
         value: staging
+      # Public staging: keep unapproved policy text out of the build entirely. Remove for production.
+      - key: VITE_WITHHOLD_DRAFT_LEGAL
+        value: "1"
     headers:
       - path: /*
         name: X-Content-Type-Options
