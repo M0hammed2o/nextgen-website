@@ -1,7 +1,7 @@
 import type { LegalDoc } from "../types";
 
 /**
- * Terms of Service — DRAFT. Every commercial term defers to the customer's signed agreement.
+ * Terms of Service — approved by the owner 2026-12-13. Every commercial term defers to the customer's signed agreement.
  * Owner and legal review items: docs/LEGAL_REVIEW.md.
  */
 export const terms: LegalDoc = {
@@ -9,16 +9,16 @@ export const terms: LegalDoc = {
   title: "Terms of Service",
   summary:
     "The general terms for using the NextGen Intelligence website and, where no signed agreement says otherwise, our software, development and consulting services.",
-  effectiveDate: "2026-12-09",
-  version: "2.0-draft",
-  approval: "draft",
+  effectiveDate: "2026-12-13",
+  version: "2.0",
+  approval: "approved", // owner approval 2026-12-13 (docs/LEGAL_REVIEW.md),
   sections: [
     {
       id: "company-information-and-definitions",
       heading: "1. Company information and definitions",
       blocks: [
         {
-          p: "These terms are issued by NextGen Intelligence (Pty) Ltd, a private company based in Durban, KwaZulu-Natal, South Africa (\"NextGen Intelligence\", \"we\", \"us\" or \"our\"). You can reach us at [info@nextgenintelligence.co.za](mailto:info@nextgenintelligence.co.za) or on +27 83 786 6021.",
+          p: "These terms are issued by NextGen Intelligence (Pty) Ltd, a private company based in Durban, KwaZulu-Natal, South Africa, registration number 2025/617826/07, with its physical address at 34 Peter Mokaba Ridge, Durban, KwaZulu-Natal (\"NextGen Intelligence\", \"we\", \"us\" or \"our\"). You can reach us at [info@nextgenintelligence.co.za](mailto:info@nextgenintelligence.co.za) or on +27 83 786 6021.",
         },
         { p: "In these terms:" },
         {
@@ -357,7 +357,8 @@ export const terms: LegalDoc = {
         {
           ul: [
             "NextGen Intelligence (Pty) Ltd",
-            "Durban, KwaZulu-Natal, South Africa",
+            "Registration number: 2025/617826/07",
+            "Physical address: 34 Peter Mokaba Ridge, Durban, KwaZulu-Natal, South Africa",
             "Email: [info@nextgenintelligence.co.za](mailto:info@nextgenintelligence.co.za)",
             "Phone: +27 83 786 6021",
           ],

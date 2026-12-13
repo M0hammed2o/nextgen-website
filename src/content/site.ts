@@ -16,6 +16,10 @@ export const site = {
   city: "Durban",
   region: "KwaZulu-Natal",
   country: "South Africa",
+  /** Owner-confirmed 2026-12-13. Street line only; locality is city/region/country above. No postal code supplied. */
+  registrationNumber: "2025/617826/07",
+  streetAddress: "34 Peter Mokaba Ridge",
+  informationOfficer: "Mohammed Moosa",
   appLoginUrl: "https://app.nextgenintelligence.co.za",
   githubUrl: "https://github.com/M0hammed2o/nextgen-website",
 

@@ -1,13 +1,13 @@
 import type { LegalDoc } from "../types";
 
-/** Cookie Policy — DRAFT. Based on the verified site: no analytics, no cookies set by our code, self-hosted fonts. */
+/** Cookie Policy — approved by the owner 2026-12-13. Based on the verified site: no analytics, no cookies set by our code, self-hosted fonts. */
 export const cookies: LegalDoc = {
   path: "/cookies",
   title: "Cookie Policy",
   summary: "What cookies and similar technologies this website uses — in short, almost none, and no tracking.",
-  effectiveDate: "2026-12-09",
-  version: "1.0-draft",
-  approval: "draft",
+  effectiveDate: "2026-12-13",
+  version: "1.0",
+  approval: "approved", // owner approval 2026-12-13 (docs/LEGAL_REVIEW.md),
   sections: [
     {
       id: "summary",

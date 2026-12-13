@@ -73,7 +73,8 @@ const organization = {
   logo: { "@type": "ImageObject", url: `${SITE}/brand/nextgen-icon.png` },
   email: site.email,
   telephone: "+27-83-786-6021",
-  address: { "@type": "PostalAddress", addressLocality: site.city, addressRegion: site.region, addressCountry: "ZA" },
+  identifier: { "@type": "PropertyValue", propertyID: "CIPC registration number", value: site.registrationNumber },
+  address: { "@type": "PostalAddress", streetAddress: site.streetAddress, addressLocality: site.city, addressRegion: site.region, addressCountry: "ZA" },
   areaServed: { "@type": "Country", name: "South Africa" },
   founder: { "@type": "Person", "@id": ids.founder, name: site.founder.name, url: urlOf("/founder") },
   knowsAbout: [

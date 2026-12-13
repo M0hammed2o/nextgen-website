@@ -1,7 +1,7 @@
 import type { LegalDoc } from "../types";
 
 /**
- * Privacy Policy — DRAFT. Website data flow verified against worker/contact.ts and public/_headers
+ * Privacy Policy — approved by the owner 2026-12-13. Website data flow verified against worker/contact.ts and public/_headers
  * (contact form -> Cloudflare Worker -> Resend email; no analytics; self-hosted fonts).
  * Owner and legal review items: docs/LEGAL_REVIEW.md.
  */
@@ -10,16 +10,16 @@ export const privacy: LegalDoc = {
   title: "Privacy Policy",
   summary:
     "How NextGen Intelligence handles personal information on this website and in the software we provide to businesses, and how to exercise your rights under POPIA.",
-  effectiveDate: "2026-12-09",
-  version: "2.0-draft",
-  approval: "draft",
+  effectiveDate: "2026-12-13",
+  version: "2.0",
+  approval: "approved", // owner approval 2026-12-13 (docs/LEGAL_REVIEW.md),
   sections: [
     {
       id: "who-we-are",
       heading: "1. Who we are and what this policy covers",
       blocks: [
         {
-          p: "NextGen Intelligence (Pty) Ltd (\"NextGen Intelligence\", \"we\", \"us\") is a software company based in Durban, KwaZulu-Natal, South Africa. We build business software, including restaurant point of sale and AI WhatsApp ordering, and provide custom development and consulting.",
+          p: "NextGen Intelligence (Pty) Ltd (\"NextGen Intelligence\", \"we\", \"us\") is a software company based in Durban, KwaZulu-Natal, South Africa (registration number 2025/617826/07; physical address 34 Peter Mokaba Ridge, Durban, KwaZulu-Natal). We build business software, including restaurant point of sale and AI WhatsApp ordering, and provide custom development and consulting.",
         },
         { p: "This policy has two parts, because we handle personal information in two different ways:" },
         {
@@ -293,9 +293,11 @@ export const privacy: LegalDoc = {
         {
           ul: [
             "NextGen Intelligence (Pty) Ltd",
-            "Durban, KwaZulu-Natal, South Africa",
+            "Registration number: 2025/617826/07",
+            "Physical address: 34 Peter Mokaba Ridge, Durban, KwaZulu-Natal, South Africa",
             "Email: [info@nextgenintelligence.co.za](mailto:info@nextgenintelligence.co.za)",
             "Phone: +27 83 786 6021",
+            "Information Officer: Mohammed Moosa — [info@nextgenintelligence.co.za](mailto:info@nextgenintelligence.co.za), +27 83 786 6021",
           ],
         },
       ],

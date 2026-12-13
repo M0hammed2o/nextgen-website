@@ -1,13 +1,13 @@
 import type { LegalDoc } from "../types";
 
-/** Acceptable Use Policy — DRAFT. Forms part of the Terms of Service. */
+/** Acceptable Use Policy — approved by the owner 2026-12-13. Forms part of the Terms of Service. */
 export const acceptableUse: LegalDoc = {
   path: "/acceptable-use",
   title: "Acceptable Use Policy",
   summary: "What you may not do with the NextGen Intelligence website and services.",
-  effectiveDate: "2026-12-09",
-  version: "1.0-draft",
-  approval: "draft",
+  effectiveDate: "2026-12-13",
+  version: "1.0",
+  approval: "approved", // owner approval 2026-12-13 (docs/LEGAL_REVIEW.md),
   sections: [
     {
       id: "purpose",

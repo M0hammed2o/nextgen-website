@@ -1,7 +1,7 @@
 import type { LegalDoc } from "../types";
 
 /**
- * Data Deletion — DRAFT. Used as the data deletion instructions URL for Meta app review.
+ * Data Deletion — approved by the owner 2026-12-13. Used as the data deletion instructions URL for Meta app review.
  * No Meta data-deletion callback endpoint exists; do not claim one.
  */
 export const dataDeletion: LegalDoc = {
@@ -9,9 +9,9 @@ export const dataDeletion: LegalDoc = {
   title: "Data Deletion",
   summary:
     "How to ask NextGen Intelligence to delete your personal information, including if you have messaged a business through WhatsApp.",
-  effectiveDate: "2026-12-09",
-  version: "2.0-draft",
-  approval: "draft",
+  effectiveDate: "2026-12-13",
+  version: "2.0",
+  approval: "approved", // owner approval 2026-12-13 (docs/LEGAL_REVIEW.md),
   sections: [
     {
       id: "your-right",
@@ -146,9 +146,11 @@ export const dataDeletion: LegalDoc = {
         {
           ul: [
             "NextGen Intelligence (Pty) Ltd",
-            "Durban, KwaZulu-Natal, South Africa",
+            "Registration number: 2025/617826/07",
+            "Physical address: 34 Peter Mokaba Ridge, Durban, KwaZulu-Natal, South Africa",
             "Email: [info@nextgenintelligence.co.za](mailto:info@nextgenintelligence.co.za)",
             "Phone: +27 83 786 6021",
+            "Information Officer: Mohammed Moosa — [info@nextgenintelligence.co.za](mailto:info@nextgenintelligence.co.za), +27 83 786 6021",
           ],
         },
       ],

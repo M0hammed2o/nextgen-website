@@ -14,7 +14,7 @@ Version generated from the website content. Website: https://nextgenintelligence
 
 ## Company
 
-- NextGen Intelligence (Pty) Ltd, Durban, KwaZulu-Natal, South Africa. A technology development and business transformation company: software engineering, artificial intelligence, automation, computer vision and consulting.
+- NextGen Intelligence (Pty) Ltd (CIPC registration number 2025/617826/07), 34 Peter Mokaba Ridge, Durban, KwaZulu-Natal, South Africa. Founder and Information Officer: Mohammed Moosa. A technology development and business transformation company: software engineering, artificial intelligence, automation, computer vision and consulting.
 - Mission: To help businesses operate more intelligently through practical software engineering, artificial intelligence and connected technology.
 - Vision: To build a technology company that develops intelligent systems capable of transforming how businesses operate across industries in South Africa and beyond.
 - Contact: info@nextgenintelligence.co.za · 083 786 6021 · https://nextgenintelligence.co.za/contact

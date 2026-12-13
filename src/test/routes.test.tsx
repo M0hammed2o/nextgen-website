@@ -343,17 +343,26 @@ describe("Render static hosting", () => {
       expect(yaml, p).toContain(`source: ${p}${NL}        destination: ${p}.html`);
     expect(yaml.includes(`source: /*${NL}`)).toBe(false);
   });
-  it("keeps legacy redirects, security headers and the staging default", () => {
+  it("keeps legacy redirects, security headers and the production build", () => {
     for (const from of Object.keys(redirects)) expect(yaml).toContain(`type: redirect${NL}        source: ${from}${NL}`);
     expect(yaml).toContain("Content-Security-Policy");
-    expect(yaml).toContain(`key: NEXTGEN_SITE_ENV${NL}        value: staging`);
+    expect(yaml).toContain(`key: NEXTGEN_SITE_ENV${NL}        value: production`);
+    expect(yaml).not.toContain("VITE_WITHHOLD_DRAFT_LEGAL");
     expect(yaml).toContain("staticPublishPath: ./dist");
   });
 });
 
 describe("public staging withholds draft legal policies", () => {
-  it("render.yaml sets the withhold flag for staging", () => {
-    expect(buildRenderYaml()).toContain("key: VITE_WITHHOLD_DRAFT_LEGAL");
+  it("all six policies are owner-approved and carry the confirmed company facts", async () => {
+    const { legalDocs } = await import("@/content/legal");
+    expect(legalDocs).toHaveLength(6);
+    for (const d of legalDocs) expect(d.approval, d.path).toBe("approved");
+    const text = (p: string) => JSON.stringify(legalDocs.find((d) => d.path === p));
+    for (const p of ["/terms", "/privacy", "/data-deletion"]) {
+      expect(text(p), p).toContain("2025/617826/07");
+      expect(text(p), p).toContain("34 Peter Mokaba Ridge");
+    }
+    for (const p of ["/privacy", "/data-deletion"]) expect(text(p), p).toContain("Information Officer: Mohammed Moosa");
   });
   it("shows a holding notice instead of the draft text when the flag is set", async () => {
     const { vi } = await import("vitest");

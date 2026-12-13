@@ -1,13 +1,13 @@
 import type { LegalDoc } from "../types";
 
-/** Responsible AI Policy — DRAFT. Principles and practices; no certification or training-data guarantees. */
+/** Responsible AI Policy — approved by the owner 2026-12-13. Principles and practices; no certification or training-data guarantees. */
 export const responsibleAi: LegalDoc = {
   path: "/responsible-ai",
   title: "Responsible AI Policy",
   summary: "How NextGen Intelligence designs and deploys AI features, and what we expect of the businesses that use them.",
-  effectiveDate: "2026-12-09",
-  version: "1.0-draft",
-  approval: "draft",
+  effectiveDate: "2026-12-13",
+  version: "1.0",
+  approval: "approved", // owner approval 2026-12-13 (docs/LEGAL_REVIEW.md),
   sections: [
     {
       id: "our-approach",

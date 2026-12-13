@@ -105,7 +105,7 @@ export const buildKnowledgeDoc = (standalone = false) => {
     "",
     "## Company",
     "",
-    `- ${site.legalName}, ${site.city}, ${site.region}, ${site.country}. A technology development and business transformation company: software engineering, artificial intelligence, automation, computer vision and consulting.`,
+    `- ${site.legalName} (CIPC registration number ${site.registrationNumber}), ${site.streetAddress}, ${site.city}, ${site.region}, ${site.country}. Founder and Information Officer: ${site.informationOfficer}. A technology development and business transformation company: software engineering, artificial intelligence, automation, computer vision and consulting.`,
     `- Mission: ${mission}`,
     `- Vision: ${vision}`,
     `- Contact: ${site.email} · ${site.phoneDisplay} · ${site.url}/contact`,

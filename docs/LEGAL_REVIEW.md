@@ -1,15 +1,19 @@
-# Legal review — website policies v2.0-draft (2026-12-09)
+# Legal review — website policies (approved 2026-12-13)
 
-Status: **DRAFT. Not approved by the owner and not reviewed by a legal professional.** All six documents in `src/content/legal/` have `approval: "draft"`. To approve one: set `approval: "approved"` and record here who approved it, the date and the version.
+Status: **APPROVED BY THE OWNER (Mohammed Moosa, director) on 13 December 2026.** Not reviewed by an independent legal professional; no legal certification is claimed. All six documents in `src/content/legal/` have `approval: "approved"`, effective 2026-12-13. The production build still refuses to run if any document is set back to `"draft"`, so a future unapproved revision cannot be published by accident. To revise a policy: set it to `"draft"`, bump the version, get owner approval, and record it in the table below.
+
+Company facts supplied by the owner on 2026-12-13 and inserted (Terms §1 and §30, Privacy §1 and §19, Data Deletion §11): CIPC registration number 2025/617826/07; physical address 34 Peter Mokaba Ridge, Durban, KwaZulu-Natal (no postal code supplied, none invented); Information Officer: Mohammed Moosa. Information Regulator registration of the Information Officer is **not** asserted on the site (unverified). Meta data deletion: the policy gives manual instructions only; no callback endpoint is claimed.
 
 | Doc | Path | Version | Approval |
 |---|---|---|---|
-| Terms of Service | /terms | 2.0-draft | draft |
-| Privacy Policy | /privacy | 2.0-draft | draft |
-| Data Deletion | /data-deletion | 2.0-draft | draft |
-| Cookie Policy | /cookies | 1.0-draft | draft |
-| Acceptable Use Policy | /acceptable-use | 1.0-draft | draft |
-| Responsible AI Policy | /responsible-ai | 1.0-draft | draft |
+| Terms of Service | /terms | 2.0 | Owner, 2026-12-13 |
+| Privacy Policy | /privacy | 2.0 | Owner, 2026-12-13 |
+| Data Deletion | /data-deletion | 2.0 | Owner, 2026-12-13 |
+| Cookie Policy | /cookies | 1.0 | Owner, 2026-12-13 |
+| Acceptable Use Policy | /acceptable-use | 1.0 | Owner, 2026-12-13 |
+| Responsible AI Policy | /responsible-ai | 1.0 | Owner, 2026-12-13 |
+
+Items below marked O/L remain recommendations for a future legal-professional review; they did not block owner approval.
 
 ## 1. Sources (all retrieved 2026-12-09)
 
