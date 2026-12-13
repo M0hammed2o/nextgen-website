@@ -16,6 +16,8 @@ import { legalDocs } from "../../src/content/legal";
 import { buildLlmsTxt } from "../../src/content/discoverability";
 import { buildGraph, buildRoutes, type SeoRoute } from "../../src/content/seo-graph";
 import { site } from "../../src/content/site";
+import { securityHeaders } from "../../src/content/render-config";
+import { redirects } from "../../src/content/redirects";
 import type { LegalBlock, LegalDoc } from "../../src/content/types";
 import { inlineToHtml } from "../../src/lib/legal-inline";
 
@@ -210,6 +212,13 @@ for (const doc of legalDocs) {
 if (withholdDrafts) console.log("seo: draft legal policies withheld (VITE_WITHHOLD_DRAFT_LEGAL=1)");
 
 /* ---------- sitemap, robots, staging headers ---------- */
+
+// Hosting manifest for servers that are not Cloudflare/Vercel/Render (the NextGen backend can serve dist/
+// for the marketing hostnames). Same sources as render.yaml and _headers, so the rules cannot drift.
+writeFileSync(
+  resolve(dist, "hosting.json"),
+  JSON.stringify({ securityHeaders, redirects, immutablePrefixes: ["/assets/"], generatedAt: new Date().toISOString() }, null, 2) + "\n",
+);
 
 const today = new Date().toISOString().slice(0, 10);
 const indexable = [...routes.filter((r) => !r.noindex).map((r) => r.path), ...legalDocs.map((d) => d.path)];
