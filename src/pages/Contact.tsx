@@ -38,6 +38,16 @@ const errorMessages: Record<string, string> = {
   forbidden_origin: "This form can only be submitted from our website.",
 };
 
+/** UUID v4. crypto.randomUUID needs a secure context and Safari 15.4+, so fall back to getRandomValues. */
+const newKey = (): string => {
+  if (typeof crypto.randomUUID === "function") return crypto.randomUUID();
+  const b = crypto.getRandomValues(new Uint8Array(16));
+  b[6] = (b[6] & 0x0f) | 0x40;
+  b[8] = (b[8] & 0x3f) | 0x80;
+  const h = Array.from(b, (x) => x.toString(16).padStart(2, "0")).join("");
+  return `${h.slice(0, 8)}-${h.slice(8, 12)}-${h.slice(12, 16)}-${h.slice(16, 20)}-${h.slice(20)}`;
+};
+
 const isTopic = (v: string | null): v is ContactTopic => !!v && contactTopics.some((t) => t.value === v);
 
 const Contact = () => {
@@ -107,7 +117,7 @@ const Contact = () => {
     e.preventDefault();
     if (state === "submitting") return;
 
-    if (!idempotencyKey.current) idempotencyKey.current = crypto.randomUUID();
+    if (!idempotencyKey.current) idempotencyKey.current = newKey();
     const payload = {
       ...fields,
       consultation,
