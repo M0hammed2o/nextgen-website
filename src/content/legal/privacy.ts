@@ -1,8 +1,11 @@
 import type { LegalDoc } from "../types";
 
 /**
- * Privacy Policy — approved by the owner 2026-12-13. Website data flow verified against worker/contact.ts and public/_headers
- * (contact form -> Cloudflare Worker -> Resend email; no analytics; self-hosted fonts).
+ * Privacy Policy 2.1 — DRAFT for owner approval (2.0 approved 2026-12-13). Website data flow verified against the
+ * NextGen backend (nextgen-backend: backend/app/marketing/*, backend/app/marketing_site.py): contact form ->
+ * NextGen application server -> database; email via the business email provider (Migadu); automated
+ * acknowledgement from Mia (AI assistant); no analytics; self-hosted fonts. Locations are deliberately not named
+ * here; §10 covers transfers. Review pack: docs/legal/PROPOSED_PRIVACY_2.1_CONTACT_FORM.md.
  * Owner and legal review items: docs/LEGAL_REVIEW.md.
  */
 export const privacy: LegalDoc = {
@@ -10,9 +13,9 @@ export const privacy: LegalDoc = {
   title: "Privacy Policy",
   summary:
     "How NextGen Intelligence handles personal information on this website and in the software we provide to businesses, and how to exercise your rights under POPIA.",
-  effectiveDate: "2026-12-13",
-  version: "2.0",
-  approval: "approved", // owner approval 2026-12-13 (docs/LEGAL_REVIEW.md),
+  effectiveDate: "2026-12-13", // set to the approval date
+  version: "2.1-draft",
+  approval: "draft",
   sections: [
     {
       id: "who-we-are",
@@ -41,11 +44,14 @@ export const privacy: LegalDoc = {
       blocks: [
         { h3: "Contact form and enquiries" },
         {
-          p: "When you send an enquiry through our contact form, we collect your name, email address, and optionally your phone number and company name, the topic you choose and your message. The form is processed by a server function hosted on Cloudflare and delivered to our inbox at info@nextgenintelligence.co.za by an email delivery provider (Resend). We use this information to reply to you and, if you become a customer, to set up the relationship. If you email or phone us directly, we receive the details you give us.",
+          p: "When you send an enquiry through our contact form, we collect your name and email address and, if you give them, your phone number, company name, industry, preferred contact method, the service you are interested in, your business requirements and whether you would like a free consultation. We store your enquiry in our own systems (our application server and database, hosted by our cloud providers) and send it to our team by email through our business email provider. You will receive an automated acknowledgement from Mia, NextGen Intelligence's AI assistant; a member of our team then replies to you personally. We use this information to reply to you and, if you become a customer, to set up the relationship. If you email or phone us directly, we receive the details you give us.",
+        },
+        {
+          p: "Agreeing to receive marketing emails is a separate, optional choice on the form. We record whether you agreed, when, and the wording you agreed to. Sending an enquiry is not consent to marketing. You can withdraw consent at any time by replying \"unsubscribe\" or emailing [info@nextgenintelligence.co.za](mailto:info@nextgenintelligence.co.za).",
         },
         { h3: "Spam and abuse protection" },
         {
-          p: "To protect the form from abuse, your IP address is used to limit how many submissions can be sent in a short period, and the form may use Cloudflare Turnstile, a check that confirms a person is submitting it. Turnstile is provided by Cloudflare and processes technical information about your browser for that purpose.",
+          p: "To protect the form from abuse, your IP address is used to limit how many submissions can be sent in a short period, and we keep a one-way, keyed fingerprint of it (not the address itself) with your enquiry. The form may also use Cloudflare Turnstile, a check that confirms a person is submitting it. Turnstile is provided by Cloudflare and processes technical information about your browser for that purpose.",
         },
         { h3: "Technical information" },
         {
@@ -201,7 +207,7 @@ export const privacy: LegalDoc = {
       heading: "11. How long we keep information",
       blocks: [
         {
-          p: "We keep personal information only for as long as we need it for the purpose it was collected, unless a longer period is required or allowed by law, by our agreement with a business customer, or for the establishment or defence of legal claims (POPIA section 14). Website enquiries are kept for as long as needed to deal with them and any resulting relationship. Information we process for a business customer is kept according to that customer's instructions and our agreement with it. When information is no longer needed, we delete, destroy or de-identify it.",
+          p: "We keep personal information only for as long as we need it for the purpose it was collected, unless a longer period is required or allowed by law, by our agreement with a business customer, or for the establishment or defence of legal claims (POPIA section 14). Website enquiries are kept for as long as needed to deal with them and any resulting relationship. Records of marketing consent and of opt-outs are kept for as long as needed to show that we respected your choice. Information we process for a business customer is kept according to that customer's instructions and our agreement with it. When information is no longer needed, we delete, destroy or de-identify it.",
         },
       ],
     },
