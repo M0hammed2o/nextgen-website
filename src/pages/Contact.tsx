@@ -14,6 +14,9 @@ type Fields = { name: string; email: string; phone: string; company: string; top
 type Errors = Partial<Record<keyof Fields | "form", string>>;
 type State = "idle" | "submitting" | "success" | "error";
 
+/** Must match backend/app/marketing/contact.py MARKETING_CONSENT_WORDING (stored as consent evidence). */
+const MARKETING_CONSENT_WORDING =
+  "I would like to receive occasional emails from NextGen Intelligence about relevant products and services. I can unsubscribe at any time.";
 const TURNSTILE_SITE_KEY = import.meta.env.VITE_TURNSTILE_SITE_KEY as string | undefined;
 /**
  * Email delivery is configured separately (Resend). Until VITE_CONTACT_ENABLED=1 is set at build time the
@@ -61,6 +64,10 @@ const Contact = () => {
     }));
   }, [initialTopic, wantsPricing]);
   const [honeypot, setHoneypot] = useState("");
+  const [consultation, setConsultation] = useState(false);
+  const [marketingConsent, setMarketingConsent] = useState(false);
+  // One key per form instance: a double click or network retry can never create two enquiries.
+  const idempotencyKey = useRef("");
   const [errors, setErrors] = useState<Errors>({});
   const [state, setState] = useState<State>("idle");
   const startedAt = useRef(Date.now());
@@ -100,7 +107,17 @@ const Contact = () => {
     e.preventDefault();
     if (state === "submitting") return;
 
-    const payload = { ...fields, website: honeypot, startedAt: startedAt.current, turnstileToken, source: firstTouch() };
+    if (!idempotencyKey.current) idempotencyKey.current = crypto.randomUUID();
+    const payload = {
+      ...fields,
+      consultation,
+      marketingConsent,
+      idempotencyKey: idempotencyKey.current,
+      website: honeypot,
+      startedAt: startedAt.current,
+      turnstileToken,
+      source: firstTouch(),
+    };
     // Validation library loaded on first submit; the server re-validates with the same schema.
     const { contactSchema } = await import("@/lib/contact-schema");
     const parsed = contactSchema.safeParse(payload);
@@ -136,7 +153,7 @@ const Contact = () => {
       if (data.fields) setErrors(data.fields);
       setErrors((prev) => ({
         ...prev,
-        form: errorMessages[data.error ?? ""] ?? (data.fields ? "Please check the highlighted fields." : "Something went wrong sending your message."),
+        form: errorMessages[res.status === 429 ? "rate_limited" : (data.error ?? "")] ?? (data.fields ? "Please check the highlighted fields." : "Something went wrong sending your message."),
       }));
       setState("error");
     } catch {
@@ -374,7 +391,7 @@ const Contact = () => {
                   </Field>
                 </div>
 
-                <Field id="message" label="Message" error={errors.message} required>
+                <Field id="message" label="Your business requirements" error={errors.message} required>
                   <textarea
                     id="contact-message"
                     name="message"
@@ -386,6 +403,33 @@ const Contact = () => {
                     className={cn(inputClass(errors.message), "h-auto resize-y py-3")}
                   />
                 </Field>
+
+                <div className="space-y-3">
+                  <label htmlFor="contact-consultation" className="flex items-start gap-3 text-sm leading-relaxed">
+                    <input
+                      id="contact-consultation"
+                      name="consultation"
+                      type="checkbox"
+                      checked={consultation}
+                      onChange={(e) => setConsultation(e.target.checked)}
+                      className="mt-1 h-4 w-4 shrink-0 accent-[#047857]"
+                    />
+                    <span>I'd like a free, no-obligation consultation.</span>
+                  </label>
+                  <label htmlFor="contact-marketingConsent" className="flex items-start gap-3 text-sm leading-relaxed">
+                    <input
+                      id="contact-marketingConsent"
+                      name="marketingConsent"
+                      type="checkbox"
+                      checked={marketingConsent}
+                      onChange={(e) => setMarketingConsent(e.target.checked)}
+                      className="mt-1 h-4 w-4 shrink-0 accent-[#047857]"
+                    />
+                    <span>
+                      {MARKETING_CONSENT_WORDING} <span className="text-muted-foreground">(Optional.)</span>
+                    </span>
+                  </label>
+                </div>
 
                 {/* Honeypot: hidden from people and assistive tech */}
                 <div aria-hidden="true" className="absolute -left-[10000px] h-px w-px overflow-hidden">
@@ -404,7 +448,7 @@ const Contact = () => {
 
                 <div className="flex flex-col gap-4 pt-1 sm:flex-row sm:items-center sm:justify-between">
                   <p id="contact-form-note" className="text-xs leading-relaxed text-muted-foreground">
-                    We use your details only to reply. See our{" "}
+                    We use your details to reply to you. We only send marketing emails if you tick the box above. See our{" "}
                     <Link to="/privacy" className="link-ink">
                       Privacy Policy
                     </Link>

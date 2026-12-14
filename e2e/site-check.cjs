@@ -35,7 +35,7 @@ const waitUntil = async (page, fn, timeout = 5000) => {
 };
 
 (async () => {
-  const raw = await chromium.launch();
+  const raw = await chromium.launch(process.env.HOST_RESOLVER_RULES ? { args: [`--host-resolver-rules=${process.env.HOST_RESOLVER_RULES}`] } : undefined);
   // Every page/context carries the bypass header when VERCEL_BYPASS is set.
   const browser = {
     newPage: async (o = {}) => {

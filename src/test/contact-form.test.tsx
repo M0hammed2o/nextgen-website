@@ -14,7 +14,7 @@ const fill = () => {
   fireEvent.change(screen.getByLabelText(/^name/i), { target: { value: "Sipho Dlamini" } });
   fireEvent.change(screen.getByLabelText(/^email/i), { target: { value: "sipho@example.co.za" } });
   fireEvent.change(screen.getByLabelText(/what can we help with/i), { target: { value: "gym-management" } });
-  fireEvent.change(screen.getByLabelText(/^message/i), { target: { value: "Please show me the gym system." } });
+  fireEvent.change(screen.getByLabelText(/business requirements/i), { target: { value: "Please show me the gym system." } });
 };
 
 let fetchMock: ReturnType<typeof vi.fn>;
@@ -47,7 +47,21 @@ describe("Contact form", () => {
     const [url, init] = fetchMock.mock.calls[0];
     expect(url).toBe("/api/contact");
     const body = JSON.parse(init.body);
-    expect(body).toMatchObject({ name: "Sipho Dlamini", topic: "gym-management", website: "" });
+    expect(body).toMatchObject({ name: "Sipho Dlamini", topic: "gym-management", website: "", consultation: false, marketingConsent: false });
+    expect(body.idempotencyKey).toMatch(/^[0-9a-f-]{36}$/);
+  });
+
+  it("sends consultation and marketing consent separately, never pre-ticked", async () => {
+    fetchMock.mockResolvedValue(new Response(JSON.stringify({ ok: true }), { status: 200 }));
+    renderForm();
+    const consent = screen.getByLabelText(/receive occasional emails/i) as HTMLInputElement;
+    expect(consent.checked).toBe(false);
+    fill();
+    fireEvent.click(screen.getByLabelText(/free, no-obligation consultation/i));
+    fireEvent.click(screen.getByRole("button", { name: /send message/i }));
+    await screen.findByText(/your message has been sent/i);
+    const body = JSON.parse(fetchMock.mock.calls[0][1].body);
+    expect(body).toMatchObject({ consultation: true, marketingConsent: false });
   });
 
   it("shows an error with direct contact details when delivery fails", async () => {
