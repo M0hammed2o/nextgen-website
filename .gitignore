@@ -12,3 +12,12 @@ yarn-error.log*
 # editor
 .vscode
 .idea
+# Redesign
+dist-static
+e2e/screenshots
+.wrangler
+.dev.vars
+e2e/qa-run.log
+dist-server
+e2e/screenshots-interactions
+e2e/qa-interactions.log

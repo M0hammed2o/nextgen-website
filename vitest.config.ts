@@ -8,7 +8,9 @@ export default defineConfig({
     environment: "jsdom",
     globals: true,
     setupFiles: ["./src/test/setup.ts"],
-    include: ["src/**/*.{test,spec}.{ts,tsx}"],
+    // The contact form tests exercise the enabled form; the disabled state has its own test.
+    env: { VITE_CONTACT_ENABLED: "1" },
+    include: ["src/**/*.{test,spec}.{ts,tsx}", "worker/**/*.test.ts"],
   },
   resolve: {
     alias: { "@": path.resolve(__dirname, "./src") },

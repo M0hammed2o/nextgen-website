@@ -1,76 +1,84 @@
 import { Link } from "react-router-dom";
-import { Mail, Phone } from "lucide-react";
-import logo from "@/assets/logo.jpeg";
+import { Logo } from "@/components/brand/Logo";
+import { companyLinks, industryPages, orderedServices, orderedSolutions } from "@/content/navigation";
+import { legalIndex } from "@/content/generated/index-data";
+import { platformUrls, site } from "@/content/site";
 
-const Footer = () => {
-  return (
-    <footer className="border-t border-border bg-card">
-      <div className="container-narrow px-4 md:px-8 py-16">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
-          {/* Brand */}
-          <div className="space-y-4">
-            <div className="flex items-center gap-2">
-              <img src={logo} alt="NextGen Intelligence" className="h-10 w-auto" />
-            </div>
-            <p className="text-sm text-muted-foreground leading-relaxed">
-              Building intelligent automation systems for real businesses across South Africa.
-            </p>
-          </div>
+const external = [
+  { label: "Restaurant POS login", href: site.appLoginUrl },
+  { label: "Proplyst", href: platformUrls.proplyst },
+  { label: "GenBridge", href: platformUrls.genbridge },
+];
 
-          {/* Solutions */}
-          <div className="space-y-4">
-            <h4 className="text-sm font-semibold text-foreground uppercase tracking-wider">Solutions</h4>
-            <div className="flex flex-col gap-2">
-              <Link to="/solutions" className="text-sm text-muted-foreground hover:text-primary transition-colors">WhatsApp AI Assistants</Link>
-              <Link to="/solutions" className="text-sm text-muted-foreground hover:text-primary transition-colors">Custom Dashboards</Link>
-              <Link to="/solutions" className="text-sm text-muted-foreground hover:text-primary transition-colors">Staff Management</Link>
-              <Link to="/solutions" className="text-sm text-muted-foreground hover:text-primary transition-colors">Retail Tools</Link>
-            </div>
-          </div>
-
-          {/* Company */}
-          <div className="space-y-4">
-            <h4 className="text-sm font-semibold text-foreground uppercase tracking-wider">Company</h4>
-            <div className="flex flex-col gap-2">
-              <Link to="/our-work" className="text-sm text-muted-foreground hover:text-primary transition-colors">Our Work</Link>
-              <Link to="/how-it-works" className="text-sm text-muted-foreground hover:text-primary transition-colors">How It Works</Link>
-              <Link to="/pricing" className="text-sm text-muted-foreground hover:text-primary transition-colors">Pricing</Link>
-              <Link to="/privacy" className="text-sm text-muted-foreground hover:text-primary transition-colors">Privacy Policy</Link>
-              <Link to="/terms" className="text-sm text-muted-foreground hover:text-primary transition-colors">Terms & Conditions</Link>
-              <Link to="/data-deletion" className="text-sm text-muted-foreground hover:text-primary transition-colors">Data Deletion</Link>
-            </div>
-          </div>
-
-          {/* Contact */}
-          <div className="space-y-4">
-            <h4 className="text-sm font-semibold text-foreground uppercase tracking-wider">Contact</h4>
-            <div className="flex flex-col gap-3">
-              <a href="mailto:info@nextgenintelligence.co.za" className="flex items-center gap-2 text-sm text-muted-foreground hover:text-primary transition-colors">
-                <Mail size={14} />
-                info@nextgenintelligence.co.za
-              </a>
-              <a href="tel:0837866021" className="flex items-center gap-2 text-sm text-muted-foreground hover:text-primary transition-colors">
-                <Phone size={14} />
-                083 786 6021
-              </a>
-              <p className="text-sm text-muted-foreground">South Africa</p>
-            </div>
-          </div>
+const Footer = () => (
+  <footer className="dark-surface border-t border-white/5 bg-charcoal-deep">
+    <div className="container-site py-16">
+      <div className="grid gap-12 sm:grid-cols-2 lg:grid-cols-[1.15fr_1.45fr_1fr_1fr_1fr] lg:gap-10">
+        <div className="max-w-xs space-y-5">
+          <Logo tone="dark" />
+          <p className="text-sm leading-relaxed text-neutral">
+            Intelligent software, artificial intelligence and automation for South African businesses. Built in {site.city}.
+          </p>
+          <address className="space-y-1.5 text-sm not-italic">
+            <a href={`mailto:${site.email}`} className="block text-[#E9ECEA] hover:text-white">
+              {site.email}
+            </a>
+            <a href={site.phoneHref} className="block text-[#E9ECEA] hover:text-white">
+              {site.phoneDisplay}
+            </a>
+            <span className="block text-neutral">
+              {site.city}, {site.region}, {site.country}
+            </span>
+          </address>
         </div>
 
-        <div className="mt-12 pt-8 border-t border-border flex flex-col md:flex-row items-center justify-between gap-4">
-          <p className="text-xs text-muted-foreground">
-            © {new Date().getFullYear()} NextGen Intelligence. All rights reserved.
-          </p>
-          <div className="flex items-center gap-4">
-            <Link to="/privacy" className="text-xs text-muted-foreground hover:text-primary transition-colors">Privacy Policy</Link>
-            <Link to="/terms" className="text-xs text-muted-foreground hover:text-primary transition-colors">Terms & Conditions</Link>
-            <Link to="/data-deletion" className="text-xs text-muted-foreground hover:text-primary transition-colors">Data Deletion</Link>
-          </div>
+        <FooterCol title="Solutions" items={orderedSolutions.map((s) => ({ label: s.shortName, to: `/solutions/${s.slug}` }))} twoCol />
+        <div className="space-y-10">
+          <FooterCol title="Services" items={orderedServices.map((s) => ({ label: s.shortName, to: `/services/${s.slug}` }))} />
+          <FooterCol title="Industries" items={industryPages.map((p) => ({ label: p.name, to: `/industries/${p.slug}` }))} />
+        </div>
+        <FooterCol title="Company" items={[...companyLinks, { label: "Founder", to: "/founder" }, { label: "FAQ", to: "/faq" }, { label: "Support", to: "/support" }, { label: "Pricing approach", to: "/pricing" }]} />
+        <div className="space-y-10">
+          <FooterCol title="Legal" items={legalIndex.map((d) => ({ label: d.title, to: d.path }))} />
+          <nav aria-label="Platforms">
+            <h2 className="mb-3 font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-neutral">Platforms</h2>
+            <ul className="space-y-2.5">
+              {external.map((e) => (
+                <li key={e.href}>
+                  <a href={e.href} target="_blank" rel="noopener noreferrer" className="text-sm text-[#E9ECEA] hover:text-white">
+                    {e.label} <span aria-hidden="true">↗</span>
+                    <span className="sr-only">(opens in a new tab)</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
         </div>
       </div>
-    </footer>
-  );
-};
+
+      <div className="mt-14 flex flex-col gap-4 border-t border-white/10 pt-8 text-xs text-neutral md:flex-row md:items-center md:justify-between">
+        <p>
+          © {new Date().getFullYear()} {site.legalName}. All rights reserved.
+        </p>
+        <p>Proplyst, GenBridge Fleet Governance and GenBridge Construction are platforms of GENBRIDGE (Pty) Ltd.</p>
+      </div>
+    </div>
+  </footer>
+);
+
+const FooterCol = ({ title, items, twoCol }: { title: string; items: { label: string; to: string }[]; twoCol?: boolean }) => (
+  <nav aria-label={title}>
+    <h2 className="mb-3 font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-neutral">{title}</h2>
+    <ul className={twoCol ? "grid grid-cols-2 gap-x-4 gap-y-2.5 sm:grid-cols-1 lg:grid-cols-2" : "space-y-2.5"}>
+      {items.map((i) => (
+        <li key={i.to}>
+          <Link to={i.to} className="text-sm text-[#E9ECEA] transition-colors hover:text-white">
+            {i.label}
+          </Link>
+        </li>
+      ))}
+    </ul>
+  </nav>
+);
 
 export default Footer;

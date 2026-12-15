@@ -1,92 +1,182 @@
-import { motion } from "framer-motion";
-import { ArrowRight, ExternalLink } from "lucide-react";
-import Layout from "@/components/Layout";
+import { useState } from "react";
 import { Link } from "react-router-dom";
-import { Button } from "@/components/ui/button";
+import { ArrowRight } from "lucide-react";
+import Layout from "@/components/Layout";
+import { Seo } from "@/components/site/Seo";
+import { pageMeta } from "@/content/meta";
+import { PageHeader } from "@/components/site/PageHeader";
+import { StageBadge } from "@/components/site/StatusBadge";
+import { CtaBand } from "@/components/site/CtaBand";
+import { projects, stageMeta, type ProjectStage } from "@/content/projects";
+import { categoryLabels, clients, portfolioStats, type ClientCategory } from "@/content/clients";
+import { resolveRelated } from "@/content/navigation";
+import { cn } from "@/lib/utils";
 
-const projects = [
-  {
-    name: "Midlands Builders Supply",
-    type: "Retail Support System",
-    desc: "A comprehensive retail support system custom-built for a building supply business. The system includes product price checking, lookup tools, and operational workflow automation that replaced slow manual processes.",
-    tech: ["Web Dashboard", "Product Database", "Search & Lookup", "Workflow Automation"],
-    status: "Deployed",
-  },
-  {
-    name: "Muscle Factory Gym",
-    type: "Gym Management System",
-    desc: "Full gym management platform handling member registrations, check-ins, membership tracking, and communication tools. Designed to streamline daily operations and reduce administrative overhead.",
-    tech: ["Membership Management", "Check-in System", "Member Portal", "Reporting"],
-    status: "Deployed",
-  },
-  {
-    name: "MNJ Systems",
-    type: "Attendance & Payroll Support",
-    desc: "Digital attendance tracking and payroll-support tool replacing paper-based systems. Staff clock in/out digitally, with data exported to support payroll calculations.",
-    tech: ["Digital Attendance", "Payroll Export", "Shift Tracking", "Admin Dashboard"],
-    status: "Deployed",
-  },
-  {
-    name: "AI Camera & Vision Systems",
-    type: "AI-Powered Monitoring",
-    desc: "Intelligent camera and computer-vision systems designed for security monitoring, activity detection, and operational analytics. Currently in active development and testing.",
-    tech: ["Computer Vision", "Object Detection", "Alert System", "Analytics"],
-    status: "In Development",
-  },
+type Filter = "all" | ClientCategory | "hospitality";
+
+const filters: { id: Filter; label: string }[] = [
+  { id: "all", label: "All projects" },
+  { id: "construction", label: "Construction" },
+  { id: "industrial-ai", label: "Industrial AI" },
+  { id: "property", label: "Property technology" },
+  { id: "inventory", label: "Inventory management" },
+  { id: "fleet", label: "Fleet governance" },
+  { id: "gym", label: "Gym management" },
+  { id: "custom-software", label: "Custom software" },
+  { id: "workforce", label: "Workforce management" },
+  { id: "visualisation", label: "Engineering visualisation" },
+  { id: "hospitality", label: "Hospitality" },
 ];
 
 const OurWork = () => {
+  const [filter, setFilter] = useState<Filter>("all");
+  const visibleClients = clients.filter((c) => filter === "all" || c.categories.includes(filter as ClientCategory));
+  const visibleProjects = projects.filter((p) => filter === "all" || p.categories.includes(filter));
+  const stats = portfolioStats();
+
   return (
     <Layout>
-      <section className="section-padding">
-        <div className="container-narrow">
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="text-center mb-16">
-            <h1 className="text-4xl md:text-5xl font-extrabold mb-4">Our Work</h1>
-            <p className="text-muted-foreground max-w-2xl mx-auto text-lg">Real systems built and deployed for real businesses. Every project listed here is a system we designed, built, and support.</p>
-          </motion.div>
-          <div className="space-y-8">
-            {projects.map((p, i) => (
-              <motion.div
-                key={p.name}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.1 }}
-                className="bg-gradient-card border border-border rounded-xl p-8 md:p-10 hover:border-primary/30 transition-all duration-300"
+      <Seo {...pageMeta["/our-work"]} />
+      <PageHeader
+        eyebrow="Our work"
+        title="Technology implemented in real businesses."
+        lead="Client implementations across construction, industrial engineering, manufacturing, retail, hospitality, property, fleet, fitness and workforce management, each with its status labelled. We don't publish results we can't verify."
+      />
+
+      <section className="border-b border-border bg-card">
+        <dl className="container-site grid grid-cols-2 gap-6 py-10 md:grid-cols-4">
+          {[
+            [stats.uniqueNamedBusinesses, "named businesses using our technology"],
+            [stats.construction, "construction businesses using our construction technology"],
+            [stats.cameraMonitoring, "businesses with AI camera monitoring implementations"],
+            [stats.inventory, "businesses using our inventory management"],
+          ].map(([n, label]) => (
+            <div key={label as string}>
+              <dt className="sr-only">{label}</dt>
+              <dd>
+                <span className="block font-mono text-3xl font-medium text-foreground">{n}</span>
+                <span className="mt-1 block text-sm leading-snug text-muted-foreground">{label}</span>
+              </dd>
+            </div>
+          ))}
+        </dl>
+        <p className="container-site pb-8 text-xs text-muted-foreground">
+          Counted from our client register; each business is counted once. Privately operated gyms and Proplyst users are not included in these numbers.
+        </p>
+      </section>
+
+      <section className="section pt-12 md:pt-14">
+        <div className="container-site">
+          <div role="group" aria-label="Filter by technology" className="mb-10 flex flex-wrap gap-2">
+            {filters.map((f) => (
+              <button
+                key={f.id}
+                type="button"
+                onClick={() => setFilter(f.id)}
+                aria-pressed={filter === f.id}
+                className={cn(
+                  "min-h-[44px] rounded-full border px-4 text-sm font-medium transition-colors",
+                  filter === f.id ? "border-charcoal bg-charcoal text-white" : "border-border bg-card text-muted-foreground hover:border-foreground/30 hover:text-foreground",
+                )}
               >
-                <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4 mb-4">
-                  <div>
-                    <span className="text-xs font-medium text-primary uppercase tracking-wider">{p.type}</span>
-                    <h3 className="font-bold text-2xl mt-1">{p.name}</h3>
-                  </div>
-                  <span className={`inline-flex items-center text-xs font-semibold uppercase tracking-wider px-3 py-1 rounded-full border ${
-                    p.status === "Deployed"
-                      ? "bg-accent/10 text-accent border-accent/20"
-                      : "bg-primary/10 text-primary border-primary/20"
-                  }`}>
-                    {p.status}
-                  </span>
-                </div>
-                <p className="text-muted-foreground leading-relaxed mb-6">{p.desc}</p>
-                <div className="flex flex-wrap gap-2">
-                  {p.tech.map((t) => (
-                    <span key={t} className="text-xs px-3 py-1 rounded-full bg-secondary text-secondary-foreground">
-                      {t}
-                    </span>
-                  ))}
-                </div>
-              </motion.div>
+                {f.label}
+              </button>
             ))}
           </div>
-          <div className="text-center mt-16">
-            <Link to="/contact">
-              <Button size="lg" className="gap-2 px-8">
-                Start Your Project <ArrowRight size={16} />
-              </Button>
-            </Link>
-          </div>
+
+          {visibleClients.length > 0 && (
+            <>
+              <h2 className="mb-5 text-xl">Client implementations</h2>
+              <ul className="grid gap-5 md:grid-cols-2">
+                {visibleClients.map((c) => (
+                  <li key={c.id} id={c.id} className="card-quiet flex scroll-mt-24 flex-col p-7">
+                    <div className="flex flex-wrap items-center justify-between gap-3">
+                      <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-muted-foreground">{c.industry}</span>
+                      <StageBadge stage={c.implementations.some((i) => i.status === "implemented") ? "deployed" : "development"} />
+                    </div>
+                    <h3 className="mt-5 text-2xl">{c.name}</h3>
+                    {!c.named && <p className="mt-1 text-xs text-muted-foreground">Names not published</p>}
+                    <p className="mt-4 text-[15px] leading-relaxed text-muted-foreground">{c.publicDescription}</p>
+                    <ul className="mt-5 space-y-2" aria-label="Technology implemented">
+                      {c.implementations.map((i) => {
+                        const link = resolveRelated(i.product);
+                        return (
+                          <li key={i.product} className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 border-t border-border pt-2 text-sm">
+                            {link ? (
+                              <Link to={link.to} className="link-ink">
+                                {i.description}
+                              </Link>
+                            ) : (
+                              <span>{i.description}</span>
+                            )}
+                            <span className="text-xs text-muted-foreground">{i.status === "implemented" ? "Implemented" : "In progress"}</span>
+                          </li>
+                        );
+                      })}
+                    </ul>
+                    <ul className="mt-5 flex flex-wrap gap-2" aria-label="Categories">
+                      {c.categories.map((cat) => (
+                        <li key={cat} className="rounded-md bg-secondary px-2.5 py-1 font-mono text-[11px] text-charcoal/80">
+                          {categoryLabels[cat]}
+                        </li>
+                      ))}
+                    </ul>
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
+
+          {visibleProjects.length > 0 && (
+            <>
+              <h2 className="mb-5 mt-14 text-xl">Anonymised client implementations</h2>
+              <ul className="grid gap-5 md:grid-cols-2">
+                {visibleProjects.map((p) => (
+                  <li key={p.id} className="card-quiet flex flex-col p-7">
+                    <div className="flex items-center justify-between gap-3">
+                      <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-muted-foreground">{p.industry}</span>
+                      <StageBadge stage={p.stage} />
+                    </div>
+                    <h3 className="mt-5 text-xl">{p.name}</h3>
+                    <p className="mt-1 text-xs text-muted-foreground">Client name withheld</p>
+                    <dl className="mt-5 space-y-4 text-[15px] leading-relaxed">
+                      <div>
+                        <dt className="text-sm font-semibold">Challenge</dt>
+                        <dd className="mt-1 text-muted-foreground">{p.challenge}</dd>
+                      </div>
+                      <div>
+                        <dt className="text-sm font-semibold">{p.stage === "proposal" ? "Proposed solution" : "What we built"}</dt>
+                        <dd className="mt-1 text-muted-foreground">{p.solution}</dd>
+                      </div>
+                      <div>
+                        <dt className="text-sm font-semibold">How it works</dt>
+                        <dd className="mt-1 text-muted-foreground">{p.workflow}</dd>
+                      </div>
+                    </dl>
+                    {p.solutionSlug && (
+                      <Link to={`/solutions/${p.solutionSlug}`} className="link-ink mt-auto inline-flex items-center gap-1 pt-6 text-sm">
+                        Related solution <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                      </Link>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
+
+          <dl className="mt-14 grid gap-4 rounded-xl border border-border bg-secondary/60 p-5 text-sm sm:grid-cols-2 lg:grid-cols-5">
+            {(Object.keys(stageMeta) as ProjectStage[]).map((s) => (
+              <div key={s} className="flex flex-col gap-1.5">
+                <dt>
+                  <StageBadge stage={s} />
+                </dt>
+                <dd className="text-muted-foreground">{stageMeta[s].description}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </section>
+      <CtaBand title="Have a process that should be software?" />
     </Layout>
   );
 };

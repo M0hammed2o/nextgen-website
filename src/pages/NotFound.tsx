@@ -1,24 +1,28 @@
-import { useLocation } from "react-router-dom";
-import { useEffect } from "react";
+import { Link } from "react-router-dom";
+import Layout from "@/components/Layout";
+import { Button } from "@/components/ui/button";
+import { Seo } from "@/components/site/Seo";
+import { pageMeta } from "@/content/meta";
 
-const NotFound = () => {
-  const location = useLocation();
-
-  useEffect(() => {
-    console.error("404 Error: User attempted to access non-existent route:", location.pathname);
-  }, [location.pathname]);
-
-  return (
-    <div className="flex min-h-screen items-center justify-center bg-muted">
-      <div className="text-center">
-        <h1 className="mb-4 text-4xl font-bold">404</h1>
-        <p className="mb-4 text-xl text-muted-foreground">Oops! Page not found</p>
-        <a href="/" className="text-primary underline hover:text-primary/90">
-          Return to Home
-        </a>
+const NotFound = () => (
+  <Layout>
+    <Seo {...pageMeta["*"]} />
+    <section className="section">
+      <div className="container-site max-w-xl text-center">
+        <p className="font-mono text-sm text-muted-foreground">404</p>
+        <h1 className="mt-3 text-4xl">This page doesn't exist.</h1>
+        <p className="mt-4 text-muted-foreground">It may have moved during our redesign.</p>
+        <div className="mt-8 flex justify-center gap-3">
+          <Button asChild>
+            <Link to="/">Go home</Link>
+          </Button>
+          <Button asChild variant="outline">
+            <Link to="/solutions">View solutions</Link>
+          </Button>
+        </div>
       </div>
-    </div>
-  );
-};
+    </section>
+  </Layout>
+);
 
 export default NotFound;

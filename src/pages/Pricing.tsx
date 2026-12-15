@@ -1,72 +1,59 @@
-import { motion } from "framer-motion";
-import { MessageCircle, ArrowRight, Phone, Mail, Sparkles } from "lucide-react";
-import Layout from "@/components/Layout";
 import { Link } from "react-router-dom";
+import { ArrowRight } from "lucide-react";
+import Layout from "@/components/Layout";
 import { Button } from "@/components/ui/button";
+import { Seo } from "@/components/site/Seo";
+import { pageMeta } from "@/content/meta";
+import { PageHeader } from "@/components/site/PageHeader";
+import { site } from "@/content/site";
 
-const Pricing = () => {
-  return (
-    <Layout>
-      <section className="section-padding">
-        <div className="container-narrow">
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="text-center mb-16">
-            <h1 className="text-4xl md:text-5xl font-extrabold mb-4">Pricing</h1>
-            <p className="text-muted-foreground max-w-2xl mx-auto text-lg">
-              Every system we build is custom-designed for your business, so pricing depends on your unique requirements and scope.
-            </p>
-          </motion.div>
+const points = [
+  { title: "Free consultation", body: "We start with a no-obligation conversation about your business and what would help." },
+  { title: "Quoted for your setup", body: "Pricing depends on the product, the number of locations and any integrations you need." },
+  { title: "Built to be affordable", body: "Our mission is to put sophisticated software within reach of independent businesses." },
+];
 
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="max-w-2xl mx-auto"
-          >
-            <div className="bg-gradient-card border border-primary/30 rounded-2xl p-10 md:p-14 text-center glow-border">
-              <div className="h-14 w-14 rounded-xl bg-primary/10 flex items-center justify-center mx-auto mb-6">
-                <Sparkles size={28} className="text-primary" />
-              </div>
-              <h2 className="text-2xl md:text-3xl font-extrabold mb-3">Free Consultation</h2>
-              <p className="text-muted-foreground leading-relaxed mb-8 max-w-lg mx-auto">
-                We offer a <span className="text-primary font-semibold">free consultation</span> to understand your business needs and recommend the right solution. No obligations, no hidden fees — just an honest conversation about how we can help.
-              </p>
-
-              <div className="flex flex-col sm:flex-row gap-3 justify-center mb-10">
-                <Link to="/contact">
-                  <Button size="lg" className="gap-2 px-8">
-                    Book a Free Consultation <ArrowRight size={16} />
-                  </Button>
-                </Link>
-              </div>
-
-              <div className="border-t border-border pt-8 space-y-4">
-                <p className="text-sm font-medium text-foreground">Get in touch directly</p>
-                <div className="flex flex-col sm:flex-row items-center justify-center gap-4 text-sm text-muted-foreground">
-                  <a href="tel:0837866021" className="flex items-center gap-2 hover:text-primary transition-colors">
-                    <Phone size={14} />
-                    083 786 6021
-                  </a>
-                  <a href="mailto:info@nextgenintelligence.co.za" className="flex items-center gap-2 hover:text-primary transition-colors">
-                    <Mail size={14} />
-                    info@nextgenintelligence.co.za
-                  </a>
-                </div>
-              </div>
-            </div>
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={{ once: true }}
-            className="text-center text-sm text-muted-foreground mt-10 max-w-lg mx-auto"
-          >
-            We'll provide a tailored quote after understanding your requirements. All prices in ZAR. Monthly hosting and maintenance fees may apply.
-          </motion.div>
-        </div>
-      </section>
-    </Layout>
-  );
-};
+const Pricing = () => (
+  <Layout>
+    <Seo {...pageMeta["/pricing"]} />
+    <PageHeader
+      eyebrow="Pricing"
+      title="Sophisticated software, priced for real businesses."
+      lead="We don't publish one-size-fits-all prices. We'd rather understand your business and quote honestly for what you need."
+    >
+      <Button asChild size="lg">
+        <Link to="/contact?type=pricing">
+          Request pricing <ArrowRight className="h-4 w-4" aria-hidden="true" />
+        </Link>
+      </Button>
+      <Button asChild size="lg" variant="outline">
+        <Link to="/contact?topic=demo">Book a free consultation</Link>
+      </Button>
+    </PageHeader>
+    <section className="section">
+      <div className="container-site">
+        <ul className="grid gap-4 md:grid-cols-3">
+          {points.map((p) => (
+            <li key={p.title} className="card-quiet p-7">
+              <h2 className="text-lg">{p.title}</h2>
+              <p className="mt-2 text-[15px] leading-relaxed text-muted-foreground">{p.body}</p>
+            </li>
+          ))}
+        </ul>
+        <p className="mt-10 text-muted-foreground">
+          Prefer to talk now? Call{" "}
+          <a href={site.phoneHref} className="link-ink">
+            {site.phoneDisplay}
+          </a>{" "}
+          or email{" "}
+          <a href={`mailto:${site.email}`} className="link-ink">
+            {site.email}
+          </a>
+          .
+        </p>
+      </div>
+    </section>
+  </Layout>
+);
 
 export default Pricing;

@@ -1,48 +1,76 @@
-import { Toaster } from "@/components/ui/toaster";
-import { Toaster as Sonner } from "@/components/ui/sonner";
-import { TooltipProvider } from "@/components/ui/tooltip";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { lazy, Suspense } from "react";
+import { BrowserRouter, HashRouter, Navigate, Route, Routes } from "react-router-dom";
 import Index from "./pages/Index";
-import Solutions from "./pages/Solutions";
-import OurWork from "./pages/OurWork";
-import Industries from "./pages/Industries";
-import HowItWorks from "./pages/HowItWorks";
-import Pricing from "./pages/Pricing";
-import Contact from "./pages/Contact";
-import Privacy from "./pages/Privacy";
-import Terms from "./pages/Terms";
-import DataDeletion from "./pages/DataDeletion";
-import PaymentSuccess from "./pages/PaymentSuccess";
-import PaymentCancelled from "./pages/PaymentCancelled";
-import NotFound from "./pages/NotFound";
+import { legalIndex } from "./content/generated/index-data";
+import { spaRedirects } from "./content/redirects";
 
-const queryClient = new QueryClient();
+const Solutions = lazy(() => import("./pages/Solutions"));
+import SolutionRoute from "./pages/SolutionRoute";
+const Services = lazy(() => import("./pages/Services"));
+const ServiceDetail = lazy(() => import("./pages/ServiceDetail"));
+const OurWork = lazy(() => import("./pages/OurWork"));
+const About = lazy(() => import("./pages/About"));
+const Founder = lazy(() => import("./pages/Founder"));
+const GenBridge = lazy(() => import("./pages/GenBridge"));
+const Research = lazy(() => import("./pages/Research"));
+const Partnerships = lazy(() => import("./pages/Partnerships"));
+const IndustryDetail = lazy(() => import("./pages/IndustryDetail"));
+const Trust = lazy(() => import("./pages/Trust"));
+const Insights = lazy(() => import("./pages/Insights"));
+const InsightDetail = lazy(() => import("./pages/InsightDetail"));
+const Faq = lazy(() => import("./pages/Faq"));
+const Support = lazy(() => import("./pages/Support"));
+const Pricing = lazy(() => import("./pages/Pricing"));
+const Contact = lazy(() => import("./pages/Contact"));
+const LegalPage = lazy(() => import("./pages/LegalPage"));
+const PaymentSuccess = lazy(() => import("./pages/PaymentSuccess"));
+const PaymentCancelled = lazy(() => import("./pages/PaymentCancelled"));
+const NotFound = lazy(() => import("./pages/NotFound"));
+
+/** Static preview builds (no server rewrites) use hash routing. */
+const Router = import.meta.env.VITE_HASH_ROUTER === "1" ? HashRouter : BrowserRouter;
+
+export const AppRoutes = () => (
+  <Suspense fallback={<div className="min-h-screen" aria-busy="true" />}>
+    <Routes>
+      <Route path="/" element={<Index />} />
+      <Route path="/solutions" element={<Solutions />} />
+      <Route path="/solutions/:slug" element={<SolutionRoute />} />
+      <Route path="/services" element={<Services />} />
+      <Route path="/services/:slug" element={<ServiceDetail />} />
+      <Route path="/our-work" element={<OurWork />} />
+      <Route path="/about" element={<About />} />
+      <Route path="/founder" element={<Founder />} />
+      <Route path="/genbridge" element={<GenBridge />} />
+      <Route path="/research" element={<Research />} />
+      <Route path="/partnerships" element={<Partnerships />} />
+      <Route path="/industries/:slug" element={<IndustryDetail />} />
+      <Route path="/trust" element={<Trust />} />
+      <Route path="/insights" element={<Insights />} />
+      <Route path="/insights/:slug" element={<InsightDetail />} />
+      <Route path="/faq" element={<Faq />} />
+      <Route path="/support" element={<Support />} />
+      <Route path="/pricing" element={<Pricing />} />
+      <Route path="/contact" element={<Contact />} />
+      {/* /privacy, /terms, /data-deletion, /cookies, /acceptable-use, /responsible-ai — same data as the static HTML pages */}
+      {legalIndex.map((d) => (
+        <Route key={d.path} path={d.path} element={<LegalPage path={d.path} />} />
+      ))}
+      <Route path="/payment/success" element={<PaymentSuccess />} />
+      <Route path="/payment/cancelled" element={<PaymentCancelled />} />
+      {/* Legacy URLs (also 301-redirected by the Worker in production) */}
+      {Object.entries(spaRedirects).map(([from, to]) => (
+        <Route key={from} path={from} element={<Navigate to={to} replace />} />
+      ))}
+      <Route path="*" element={<NotFound />} />
+    </Routes>
+  </Suspense>
+);
 
 const App = () => (
-  <QueryClientProvider client={queryClient}>
-    <TooltipProvider>
-      <Toaster />
-      <Sonner />
-      <BrowserRouter>
-        <Routes>
-          <Route path="/" element={<Index />} />
-          <Route path="/solutions" element={<Solutions />} />
-          <Route path="/our-work" element={<OurWork />} />
-          <Route path="/industries" element={<Industries />} />
-          <Route path="/how-it-works" element={<HowItWorks />} />
-          <Route path="/pricing" element={<Pricing />} />
-          <Route path="/contact" element={<Contact />} />
-          <Route path="/privacy" element={<Privacy />} />
-          <Route path="/terms" element={<Terms />} />
-          <Route path="/data-deletion" element={<DataDeletion />} />
-          <Route path="/payment/success" element={<PaymentSuccess />} />
-          <Route path="/payment/cancelled" element={<PaymentCancelled />} />
-          <Route path="*" element={<NotFound />} />
-        </Routes>
-      </BrowserRouter>
-    </TooltipProvider>
-  </QueryClientProvider>
+  <Router>
+    <AppRoutes />
+  </Router>
 );
 
 export default App;
